@@ -10,7 +10,7 @@ interface Definition {
   namespace?: string
   method: string
   path: string
-  input?: { properties?: Record<string, Record<string, unknown>> }
+  input?: { properties?: Record<string, Record<string, unknown>>, 'x-urls'?: Array<{ path: string, methods: string[] }> }
 }
 
 // Eagerly import every generated API definition file across all tool trees.
@@ -22,6 +22,12 @@ const modules = {
 
 function pathParams (path: string): Set<string> {
   return new Set([...path.matchAll(/\{([^}]+)\}/g)].map(m => m[1]!))
+}
+
+// Params of def.path plus those of any x-urls variant for the method; registry.selectPath routes among them.
+function routablePathParams (def: Definition): Set<string> {
+  const urls = (def.input?.['x-urls'] ?? []).filter(u => u.methods.includes(def.method))
+  return new Set([def.path, ...urls.map(u => u.path)].flatMap(p => [...pathParams(p)]))
 }
 
 function schemaPathProps (def: Definition): Set<string> {
@@ -42,7 +48,10 @@ describe('path parameters match x-found-in:"path" schema properties', () => {
         const label = `${file}#${exportName}: ${def.namespace != null ? `${def.namespace}.` : ''}${def.name}`
 
         it(label, () => {
-          expect(schemaPathProps(def)).toEqual(pathParams(def.path))
+          const schemaProps = schemaPathProps(def)
+          const routable = routablePathParams(def)
+          for (const param of pathParams(def.path)) expect(schemaProps).toContain(param)
+          for (const prop of schemaProps) expect(routable).toContain(prop)
         })
       }
     }
