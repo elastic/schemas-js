@@ -24,6 +24,7 @@ import _deployment_apm_reset_secret_tokenSchemaRaw from '../../../cloud/json/dep
 import _get_deployment_appsearch_resource_infoSchemaRaw from '../../../cloud/json/get_deployment_appsearch_resource_info.request.json' with { type: 'json' }
 import _get_appsearch_read_only_modeSchemaRaw from '../../../cloud/json/get_appsearch_read_only_mode.request.json' with { type: 'json' }
 import _set_appsearch_read_only_modeSchemaRaw from '../../../cloud/json/set_appsearch_read_only_mode.request.json' with { type: 'json' }
+import _migrate_deployment_byokSchemaRaw from '../../../cloud/json/migrate_deployment_byok.request.json' with { type: 'json' }
 import _get_deployment_certificate_authoritySchemaRaw from '../../../cloud/json/get_deployment_certificate_authority.request.json' with { type: 'json' }
 import _get_deployment_es_resource_infoSchemaRaw from '../../../cloud/json/get_deployment_es_resource_info.request.json' with { type: 'json' }
 import _enable_deployment_resource_ccrSchemaRaw from '../../../cloud/json/enable_deployment_resource_ccr.request.json' with { type: 'json' }
@@ -77,6 +78,7 @@ const _deployment_apm_reset_secret_tokenSchema = _deployment_apm_reset_secret_to
 const _get_deployment_appsearch_resource_infoSchema = _get_deployment_appsearch_resource_infoSchemaRaw as unknown as JsonSchemaObject
 const _get_appsearch_read_only_modeSchema = _get_appsearch_read_only_modeSchemaRaw as unknown as JsonSchemaObject
 const _set_appsearch_read_only_modeSchema = _set_appsearch_read_only_modeSchemaRaw as unknown as JsonSchemaObject
+const _migrate_deployment_byokSchema = _migrate_deployment_byokSchemaRaw as unknown as JsonSchemaObject
 const _get_deployment_certificate_authoritySchema = _get_deployment_certificate_authoritySchemaRaw as unknown as JsonSchemaObject
 const _get_deployment_es_resource_infoSchema = _get_deployment_es_resource_infoSchemaRaw as unknown as JsonSchemaObject
 const _enable_deployment_resource_ccrSchema = _enable_deployment_resource_ccrSchemaRaw as unknown as JsonSchemaObject
@@ -247,6 +249,16 @@ export const deploymentsDefinitions: CloudApiDefinition[] = [
     destructive: true,
     readOnly: false,
     input: _set_appsearch_read_only_modeSchema,
+  },
+  {
+    name: 'migrate-deployment-byok',
+    namespace: 'deployments',
+    description: 'Migrate Deployment BYOK',
+    method: 'POST',
+    path: '/api/v1/deployments/{deployment_id}/byok-migration',
+    destructive: true,
+    readOnly: false,
+    input: _migrate_deployment_byokSchema,
   },
   {
     name: 'get-deployment-certificate-authority',

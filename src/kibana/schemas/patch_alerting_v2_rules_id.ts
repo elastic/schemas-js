@@ -72,6 +72,9 @@ export const Kibana_HTTP_APIs_alerting_update_rule = z.object({
   metadata: Kibana_HTTP_APIs_alerting_rule_metadata_patch.optional(),
   no_data: Kibana_HTTP_APIs_alerting_rule_no_data.nullable().optional(),
   query: Kibana_HTTP_APIs_alerting_rule_query_patch.optional(),
+  reason: z.object({
+    template: z.string()
+  }).nullable().optional(),
   recovery: Kibana_HTTP_APIs_alerting_rule_recovery.nullable().optional(),
   schedule: Kibana_HTTP_APIs_alerting_rule_schedule_patch.optional(),
   state_transition: Kibana_HTTP_APIs_alerting_rule_state_transition_patch.nullable().optional(),

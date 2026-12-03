@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.reset-slo-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.reset-slo.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const reset_slo_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'reset-slo-op',
+    name: 'reset-slo',
     namespace: 'slo',
     description: 'Reset an SLO',
     method: 'POST',

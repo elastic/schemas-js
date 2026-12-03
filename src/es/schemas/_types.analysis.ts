@@ -11,17 +11,6 @@ import { Script, ScriptSource, VersionString, integer } from './_types.js'
 import type { ScriptSourceShape } from './_types.js'
 import { AnalysisIcuCollationAlternate, AnalysisIcuCollationCaseFirst, AnalysisIcuCollationDecomposition, AnalysisIcuCollationStrength } from './indices.put_mapping.js'
 
-export const AnalysisStopWordLanguage = z.enum(['_arabic_', '_armenian_', '_basque_', '_bengali_', '_brazilian_', '_bulgarian_', '_catalan_', '_cjk_', '_czech_', '_danish_', '_dutch_', '_english_', '_estonian_', '_finnish_', '_french_', '_galician_', '_german_', '_greek_', '_hindi_', '_hungarian_', '_indonesian_', '_irish_', '_italian_', '_latvian_', '_lithuanian_', '_norwegian_', '_persian_', '_portuguese_', '_romanian_', '_russian_', '_serbian_', '_sorani_', '_spanish_', '_swedish_', '_thai_', '_turkish_', '_none_']).meta({ id: 'AnalysisStopWordLanguage' })
-export type AnalysisStopWordLanguage = z.infer<typeof AnalysisStopWordLanguage>
-
-/**
- * Language value, such as _arabic_ or _thai_. Defaults to _english_.
- * Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.
- * Also accepts an array of stop words.
- */
-export const AnalysisStopWords = z.union([AnalysisStopWordLanguage, z.array(z.string())]).meta({ id: 'AnalysisStopWords' })
-export type AnalysisStopWords = z.infer<typeof AnalysisStopWords>
-
 export const AnalysisCustomAnalyzer = z.object({
   type: z.literal('custom'),
   char_filter: z.union([z.string(), z.array(z.string())]).optional(),
@@ -32,12 +21,23 @@ export const AnalysisCustomAnalyzer = z.object({
 }).meta({ id: 'AnalysisCustomAnalyzer' })
 export type AnalysisCustomAnalyzer = z.infer<typeof AnalysisCustomAnalyzer>
 
+export const AnalysisStopWordLanguage = z.union([z.enum(['_arabic_', '_armenian_', '_basque_', '_bengali_', '_brazilian_', '_bulgarian_', '_catalan_', '_czech_', '_danish_', '_dutch_', '_english_', '_estonian_', '_finnish_', '_french_', '_galician_', '_german_', '_greek_', '_hindi_', '_hungarian_', '_indonesian_', '_irish_', '_italian_', '_latvian_', '_lithuanian_', '_norwegian_', '_persian_', '_portuguese_', '_romanian_', '_russian_', '_serbian_', '_sorani_', '_spanish_', '_swedish_', '_thai_', '_turkish_', '_none_']), z.string()]).meta({ id: 'AnalysisStopWordLanguage' })
+export type AnalysisStopWordLanguage = z.infer<typeof AnalysisStopWordLanguage>
+
+/**
+ * Language value, such as _arabic_ or _thai_. Defaults to _english_.
+ * Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.
+ * Also accepts a single custom stop word, or an array of stop words that can include predefined lists.
+ */
+export const AnalysisStopWords = z.union([AnalysisStopWordLanguage, z.array(z.string())]).meta({ id: 'AnalysisStopWords' })
+export type AnalysisStopWords = z.infer<typeof AnalysisStopWords>
+
 export const AnalysisFingerprintAnalyzer = z.object({
   type: z.literal('fingerprint'),
   version: z.lazy(() => VersionString).optional(),
   max_output_size: z.lazy(() => integer).describe('The maximum token size to emit. Tokens larger than this size will be discarded. Defaults to `255`').optional(),
   separator: z.string().describe('The character to use to concatenate the terms. Defaults to a space.').optional(),
-  stopwords: z.lazy(() => AnalysisStopWords).describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
+  stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
   stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
 }).meta({ id: 'AnalysisFingerprintAnalyzer' })
 export type AnalysisFingerprintAnalyzer = z.infer<typeof AnalysisFingerprintAnalyzer>
@@ -66,7 +66,7 @@ export const AnalysisPatternAnalyzer = z.object({
   flags: z.string().describe('Java regular expression flags. Flags should be pipe-separated, eg "CASE_INSENSITIVE|COMMENTS".').optional(),
   lowercase: z.boolean().describe('Should terms be lowercased or not. Defaults to `true`.').optional(),
   pattern: z.string().describe('A Java regular expression. Defaults to `W+`.').optional(),
-  stopwords: z.lazy(() => AnalysisStopWords).describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
+  stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
   stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
 }).meta({ id: 'AnalysisPatternAnalyzer' })
 export type AnalysisPatternAnalyzer = z.infer<typeof AnalysisPatternAnalyzer>
@@ -80,7 +80,7 @@ export type AnalysisSimpleAnalyzer = z.infer<typeof AnalysisSimpleAnalyzer>
 export const AnalysisStandardAnalyzer = z.object({
   type: z.literal('standard'),
   max_token_length: z.lazy(() => integer).describe('The maximum token length. If a token is seen that exceeds this length then it is split at `max_token_length` intervals. Defaults to `255`.').optional(),
-  stopwords: z.lazy(() => AnalysisStopWords).describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
+  stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
   stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
 }).meta({ id: 'AnalysisStandardAnalyzer' })
 export type AnalysisStandardAnalyzer = z.infer<typeof AnalysisStandardAnalyzer>
@@ -88,7 +88,7 @@ export type AnalysisStandardAnalyzer = z.infer<typeof AnalysisStandardAnalyzer>
 export const AnalysisStopAnalyzer = z.object({
   type: z.literal('stop'),
   version: z.lazy(() => VersionString).optional(),
-  stopwords: z.lazy(() => AnalysisStopWords).describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
+  stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
   stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
 }).meta({ id: 'AnalysisStopAnalyzer' })
 export type AnalysisStopAnalyzer = z.infer<typeof AnalysisStopAnalyzer>
@@ -112,6 +112,15 @@ export const AnalysisIcuAnalyzer = z.object({
 }).meta({ id: 'AnalysisIcuAnalyzer' })
 export type AnalysisIcuAnalyzer = z.infer<typeof AnalysisIcuAnalyzer>
 
+/**
+ * An analyzer for Polish text, provided by the `analysis-stempel` plugin.
+ * The analyzer is not configurable.
+ */
+export const AnalysisPolishAnalyzer = z.object({
+  type: z.literal('polish')
+}).meta({ id: 'AnalysisPolishAnalyzer' })
+export type AnalysisPolishAnalyzer = z.infer<typeof AnalysisPolishAnalyzer>
+
 export const AnalysisKuromojiTokenizationMode = z.enum(['normal', 'search', 'extended']).meta({ id: 'AnalysisKuromojiTokenizationMode' })
 export type AnalysisKuromojiTokenizationMode = z.infer<typeof AnalysisKuromojiTokenizationMode>
 
@@ -122,6 +131,16 @@ export const AnalysisKuromojiAnalyzer = z.object({
 }).meta({ id: 'AnalysisKuromojiAnalyzer' })
 export type AnalysisKuromojiAnalyzer = z.infer<typeof AnalysisKuromojiAnalyzer>
 
+/**
+ * An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.
+ * It uses probabilistic knowledge to find the optimal word segmentation.
+ * The analyzer is not configurable.
+ */
+export const AnalysisSmartcnAnalyzer = z.object({
+  type: z.literal('smartcn')
+}).meta({ id: 'AnalysisSmartcnAnalyzer' })
+export type AnalysisSmartcnAnalyzer = z.infer<typeof AnalysisSmartcnAnalyzer>
+
 export const AnalysisSnowballLanguage = z.enum(['Arabic', 'Armenian', 'Basque', 'Catalan', 'Danish', 'Dutch', 'English', 'Estonian', 'Finnish', 'French', 'German', 'German2', 'Hungarian', 'Italian', 'Irish', 'Kp', 'Lithuanian', 'Lovins', 'Norwegian', 'Porter', 'Portuguese', 'Romanian', 'Russian', 'Serbian', 'Spanish', 'Swedish', 'Turkish']).meta({ id: 'AnalysisSnowballLanguage' })
 export type AnalysisSnowballLanguage = z.infer<typeof AnalysisSnowballLanguage>
 
@@ -129,13 +148,13 @@ export const AnalysisSnowballAnalyzer = z.object({
   type: z.literal('snowball'),
   version: z.lazy(() => VersionString).optional(),
   language: AnalysisSnowballLanguage,
-  stopwords: z.lazy(() => AnalysisStopWords).optional()
+  stopwords: AnalysisStopWords.optional()
 }).meta({ id: 'AnalysisSnowballAnalyzer' })
 export type AnalysisSnowballAnalyzer = z.infer<typeof AnalysisSnowballAnalyzer>
 
 export const AnalysisArabicAnalyzer = z.object({
   type: z.literal('arabic'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisArabicAnalyzer' })
@@ -143,7 +162,7 @@ export type AnalysisArabicAnalyzer = z.infer<typeof AnalysisArabicAnalyzer>
 
 export const AnalysisArmenianAnalyzer = z.object({
   type: z.literal('armenian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisArmenianAnalyzer' })
@@ -151,7 +170,7 @@ export type AnalysisArmenianAnalyzer = z.infer<typeof AnalysisArmenianAnalyzer>
 
 export const AnalysisBasqueAnalyzer = z.object({
   type: z.literal('basque'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBasqueAnalyzer' })
@@ -159,7 +178,7 @@ export type AnalysisBasqueAnalyzer = z.infer<typeof AnalysisBasqueAnalyzer>
 
 export const AnalysisBengaliAnalyzer = z.object({
   type: z.literal('bengali'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBengaliAnalyzer' })
@@ -167,14 +186,14 @@ export type AnalysisBengaliAnalyzer = z.infer<typeof AnalysisBengaliAnalyzer>
 
 export const AnalysisBrazilianAnalyzer = z.object({
   type: z.literal('brazilian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisBrazilianAnalyzer' })
 export type AnalysisBrazilianAnalyzer = z.infer<typeof AnalysisBrazilianAnalyzer>
 
 export const AnalysisBulgarianAnalyzer = z.object({
   type: z.literal('bulgarian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBulgarianAnalyzer' })
@@ -182,7 +201,7 @@ export type AnalysisBulgarianAnalyzer = z.infer<typeof AnalysisBulgarianAnalyzer
 
 export const AnalysisCatalanAnalyzer = z.object({
   type: z.literal('catalan'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisCatalanAnalyzer' })
@@ -190,21 +209,21 @@ export type AnalysisCatalanAnalyzer = z.infer<typeof AnalysisCatalanAnalyzer>
 
 export const AnalysisChineseAnalyzer = z.object({
   type: z.literal('chinese'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisChineseAnalyzer' })
 export type AnalysisChineseAnalyzer = z.infer<typeof AnalysisChineseAnalyzer>
 
 export const AnalysisCjkAnalyzer = z.object({
   type: z.literal('cjk'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisCjkAnalyzer' })
 export type AnalysisCjkAnalyzer = z.infer<typeof AnalysisCjkAnalyzer>
 
 export const AnalysisCzechAnalyzer = z.object({
   type: z.literal('czech'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisCzechAnalyzer' })
@@ -212,14 +231,14 @@ export type AnalysisCzechAnalyzer = z.infer<typeof AnalysisCzechAnalyzer>
 
 export const AnalysisDanishAnalyzer = z.object({
   type: z.literal('danish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisDanishAnalyzer' })
 export type AnalysisDanishAnalyzer = z.infer<typeof AnalysisDanishAnalyzer>
 
 export const AnalysisDutchAnalyzer = z.object({
   type: z.literal('dutch'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisDutchAnalyzer' })
@@ -227,7 +246,7 @@ export type AnalysisDutchAnalyzer = z.infer<typeof AnalysisDutchAnalyzer>
 
 export const AnalysisEnglishAnalyzer = z.object({
   type: z.literal('english'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisEnglishAnalyzer' })
@@ -235,14 +254,14 @@ export type AnalysisEnglishAnalyzer = z.infer<typeof AnalysisEnglishAnalyzer>
 
 export const AnalysisEstonianAnalyzer = z.object({
   type: z.literal('estonian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisEstonianAnalyzer' })
 export type AnalysisEstonianAnalyzer = z.infer<typeof AnalysisEstonianAnalyzer>
 
 export const AnalysisFinnishAnalyzer = z.object({
   type: z.literal('finnish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisFinnishAnalyzer' })
@@ -250,7 +269,7 @@ export type AnalysisFinnishAnalyzer = z.infer<typeof AnalysisFinnishAnalyzer>
 
 export const AnalysisFrenchAnalyzer = z.object({
   type: z.literal('french'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisFrenchAnalyzer' })
@@ -258,7 +277,7 @@ export type AnalysisFrenchAnalyzer = z.infer<typeof AnalysisFrenchAnalyzer>
 
 export const AnalysisGalicianAnalyzer = z.object({
   type: z.literal('galician'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisGalicianAnalyzer' })
@@ -266,7 +285,7 @@ export type AnalysisGalicianAnalyzer = z.infer<typeof AnalysisGalicianAnalyzer>
 
 export const AnalysisGermanAnalyzer = z.object({
   type: z.literal('german'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisGermanAnalyzer' })
@@ -274,14 +293,14 @@ export type AnalysisGermanAnalyzer = z.infer<typeof AnalysisGermanAnalyzer>
 
 export const AnalysisGreekAnalyzer = z.object({
   type: z.literal('greek'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisGreekAnalyzer' })
 export type AnalysisGreekAnalyzer = z.infer<typeof AnalysisGreekAnalyzer>
 
 export const AnalysisHindiAnalyzer = z.object({
   type: z.literal('hindi'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisHindiAnalyzer' })
@@ -289,7 +308,7 @@ export type AnalysisHindiAnalyzer = z.infer<typeof AnalysisHindiAnalyzer>
 
 export const AnalysisHungarianAnalyzer = z.object({
   type: z.literal('hungarian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisHungarianAnalyzer' })
@@ -297,7 +316,7 @@ export type AnalysisHungarianAnalyzer = z.infer<typeof AnalysisHungarianAnalyzer
 
 export const AnalysisIndonesianAnalyzer = z.object({
   type: z.literal('indonesian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisIndonesianAnalyzer' })
@@ -305,7 +324,7 @@ export type AnalysisIndonesianAnalyzer = z.infer<typeof AnalysisIndonesianAnalyz
 
 export const AnalysisIrishAnalyzer = z.object({
   type: z.literal('irish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisIrishAnalyzer' })
@@ -313,7 +332,7 @@ export type AnalysisIrishAnalyzer = z.infer<typeof AnalysisIrishAnalyzer>
 
 export const AnalysisItalianAnalyzer = z.object({
   type: z.literal('italian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisItalianAnalyzer' })
@@ -321,7 +340,7 @@ export type AnalysisItalianAnalyzer = z.infer<typeof AnalysisItalianAnalyzer>
 
 export const AnalysisLatvianAnalyzer = z.object({
   type: z.literal('latvian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisLatvianAnalyzer' })
@@ -329,7 +348,7 @@ export type AnalysisLatvianAnalyzer = z.infer<typeof AnalysisLatvianAnalyzer>
 
 export const AnalysisLithuanianAnalyzer = z.object({
   type: z.literal('lithuanian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisLithuanianAnalyzer' })
@@ -337,7 +356,7 @@ export type AnalysisLithuanianAnalyzer = z.infer<typeof AnalysisLithuanianAnalyz
 
 export const AnalysisNorwegianAnalyzer = z.object({
   type: z.literal('norwegian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisNorwegianAnalyzer' })
@@ -345,14 +364,14 @@ export type AnalysisNorwegianAnalyzer = z.infer<typeof AnalysisNorwegianAnalyzer
 
 export const AnalysisPersianAnalyzer = z.object({
   type: z.literal('persian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisPersianAnalyzer' })
 export type AnalysisPersianAnalyzer = z.infer<typeof AnalysisPersianAnalyzer>
 
 export const AnalysisPortugueseAnalyzer = z.object({
   type: z.literal('portuguese'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisPortugueseAnalyzer' })
@@ -360,7 +379,7 @@ export type AnalysisPortugueseAnalyzer = z.infer<typeof AnalysisPortugueseAnalyz
 
 export const AnalysisRomanianAnalyzer = z.object({
   type: z.literal('romanian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisRomanianAnalyzer' })
@@ -368,7 +387,7 @@ export type AnalysisRomanianAnalyzer = z.infer<typeof AnalysisRomanianAnalyzer>
 
 export const AnalysisRussianAnalyzer = z.object({
   type: z.literal('russian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisRussianAnalyzer' })
@@ -376,7 +395,7 @@ export type AnalysisRussianAnalyzer = z.infer<typeof AnalysisRussianAnalyzer>
 
 export const AnalysisSerbianAnalyzer = z.object({
   type: z.literal('serbian'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSerbianAnalyzer' })
@@ -384,7 +403,7 @@ export type AnalysisSerbianAnalyzer = z.infer<typeof AnalysisSerbianAnalyzer>
 
 export const AnalysisSoraniAnalyzer = z.object({
   type: z.literal('sorani'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSoraniAnalyzer' })
@@ -392,7 +411,7 @@ export type AnalysisSoraniAnalyzer = z.infer<typeof AnalysisSoraniAnalyzer>
 
 export const AnalysisSpanishAnalyzer = z.object({
   type: z.literal('spanish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSpanishAnalyzer' })
@@ -400,7 +419,7 @@ export type AnalysisSpanishAnalyzer = z.infer<typeof AnalysisSpanishAnalyzer>
 
 export const AnalysisSwedishAnalyzer = z.object({
   type: z.literal('swedish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSwedishAnalyzer' })
@@ -408,7 +427,7 @@ export type AnalysisSwedishAnalyzer = z.infer<typeof AnalysisSwedishAnalyzer>
 
 export const AnalysisTurkishAnalyzer = z.object({
   type: z.literal('turkish'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisTurkishAnalyzer' })
@@ -416,12 +435,12 @@ export type AnalysisTurkishAnalyzer = z.infer<typeof AnalysisTurkishAnalyzer>
 
 export const AnalysisThaiAnalyzer = z.object({
   type: z.literal('thai'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional(),
+  stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional()
 }).meta({ id: 'AnalysisThaiAnalyzer' })
 export type AnalysisThaiAnalyzer = z.infer<typeof AnalysisThaiAnalyzer>
 
-export const AnalysisAnalyzer = z.union([AnalysisCustomAnalyzer, AnalysisFingerprintAnalyzer, AnalysisKeywordAnalyzer, AnalysisNoriAnalyzer, AnalysisPatternAnalyzer, AnalysisSimpleAnalyzer, AnalysisStandardAnalyzer, AnalysisStopAnalyzer, AnalysisWhitespaceAnalyzer, AnalysisIcuAnalyzer, AnalysisKuromojiAnalyzer, AnalysisSnowballAnalyzer, AnalysisArabicAnalyzer, AnalysisArmenianAnalyzer, AnalysisBasqueAnalyzer, AnalysisBengaliAnalyzer, AnalysisBrazilianAnalyzer, AnalysisBulgarianAnalyzer, AnalysisCatalanAnalyzer, AnalysisChineseAnalyzer, AnalysisCjkAnalyzer, AnalysisCzechAnalyzer, AnalysisDanishAnalyzer, AnalysisDutchAnalyzer, AnalysisEnglishAnalyzer, AnalysisEstonianAnalyzer, AnalysisFinnishAnalyzer, AnalysisFrenchAnalyzer, AnalysisGalicianAnalyzer, AnalysisGermanAnalyzer, AnalysisGreekAnalyzer, AnalysisHindiAnalyzer, AnalysisHungarianAnalyzer, AnalysisIndonesianAnalyzer, AnalysisIrishAnalyzer, AnalysisItalianAnalyzer, AnalysisLatvianAnalyzer, AnalysisLithuanianAnalyzer, AnalysisNorwegianAnalyzer, AnalysisPersianAnalyzer, AnalysisPortugueseAnalyzer, AnalysisRomanianAnalyzer, AnalysisRussianAnalyzer, AnalysisSerbianAnalyzer, AnalysisSoraniAnalyzer, AnalysisSpanishAnalyzer, AnalysisSwedishAnalyzer, AnalysisTurkishAnalyzer, AnalysisThaiAnalyzer]).meta({ id: 'AnalysisAnalyzer' })
+export const AnalysisAnalyzer = z.union([AnalysisCustomAnalyzer, AnalysisFingerprintAnalyzer, AnalysisKeywordAnalyzer, AnalysisNoriAnalyzer, AnalysisPatternAnalyzer, AnalysisSimpleAnalyzer, AnalysisStandardAnalyzer, AnalysisStopAnalyzer, AnalysisWhitespaceAnalyzer, AnalysisIcuAnalyzer, AnalysisPolishAnalyzer, AnalysisKuromojiAnalyzer, AnalysisSmartcnAnalyzer, AnalysisSnowballAnalyzer, AnalysisArabicAnalyzer, AnalysisArmenianAnalyzer, AnalysisBasqueAnalyzer, AnalysisBengaliAnalyzer, AnalysisBrazilianAnalyzer, AnalysisBulgarianAnalyzer, AnalysisCatalanAnalyzer, AnalysisChineseAnalyzer, AnalysisCjkAnalyzer, AnalysisCzechAnalyzer, AnalysisDanishAnalyzer, AnalysisDutchAnalyzer, AnalysisEnglishAnalyzer, AnalysisEstonianAnalyzer, AnalysisFinnishAnalyzer, AnalysisFrenchAnalyzer, AnalysisGalicianAnalyzer, AnalysisGermanAnalyzer, AnalysisGreekAnalyzer, AnalysisHindiAnalyzer, AnalysisHungarianAnalyzer, AnalysisIndonesianAnalyzer, AnalysisIrishAnalyzer, AnalysisItalianAnalyzer, AnalysisLatvianAnalyzer, AnalysisLithuanianAnalyzer, AnalysisNorwegianAnalyzer, AnalysisPersianAnalyzer, AnalysisPortugueseAnalyzer, AnalysisRomanianAnalyzer, AnalysisRussianAnalyzer, AnalysisSerbianAnalyzer, AnalysisSoraniAnalyzer, AnalysisSpanishAnalyzer, AnalysisSwedishAnalyzer, AnalysisTurkishAnalyzer, AnalysisThaiAnalyzer]).meta({ id: 'AnalysisAnalyzer' })
 export type AnalysisAnalyzer = z.infer<typeof AnalysisAnalyzer>
 
 export const AnalysisTokenFilterBase = z.object({
@@ -785,7 +804,7 @@ export type AnalysisIndicNormalizationTokenFilter = z.infer<typeof AnalysisIndic
 export const AnalysisJaStopTokenFilter = z.object({
   ...AnalysisTokenFilterBase.shape,
   type: z.literal('ja_stop'),
-  stopwords: z.lazy(() => AnalysisStopWords).optional()
+  stopwords: AnalysisStopWords.optional()
 }).meta({ id: 'AnalysisJaStopTokenFilter' })
 export type AnalysisJaStopTokenFilter = z.infer<typeof AnalysisJaStopTokenFilter>
 
@@ -1046,6 +1065,27 @@ export const AnalysisPhoneticTokenFilter = z.object({
 }).meta({ id: 'AnalysisPhoneticTokenFilter' })
 export type AnalysisPhoneticTokenFilter = z.infer<typeof AnalysisPhoneticTokenFilter>
 
+/**
+ * Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.
+ * The token filter is not configurable.
+ */
+export const AnalysisPolishStemTokenFilter = z.object({
+  ...AnalysisTokenFilterBase.shape,
+  type: z.literal('polish_stem')
+}).meta({ id: 'AnalysisPolishStemTokenFilter' })
+export type AnalysisPolishStemTokenFilter = z.infer<typeof AnalysisPolishStemTokenFilter>
+
+/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
+export const AnalysisPolishStopTokenFilter = z.object({
+  ...AnalysisTokenFilterBase.shape,
+  type: z.literal('polish_stop'),
+  stopwords: AnalysisStopWords.describe('The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`.').optional(),
+  stopwords_path: z.string().describe('The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.').optional(),
+  ignore_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
+  remove_trailing: z.boolean().describe('If `true`, the last token of a stream is removed if it\'s a stop word.').optional()
+}).meta({ id: 'AnalysisPolishStopTokenFilter' })
+export type AnalysisPolishStopTokenFilter = z.infer<typeof AnalysisPolishStopTokenFilter>
+
 export const AnalysisPorterStemTokenFilter = z.object({
   ...AnalysisTokenFilterBase.shape,
   type: z.literal('porter_stem')
@@ -1121,6 +1161,44 @@ export const AnalysisSimplePatternTokenizer = z.object({
 }).meta({ id: 'AnalysisSimplePatternTokenizer' })
 export type AnalysisSimplePatternTokenizer = z.infer<typeof AnalysisSimplePatternTokenizer>
 
+/**
+ * Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.
+ * Use `smartcn_tokenizer` instead.
+ */
+export const AnalysisSmartcnSentenceTokenizer = z.object({
+  ...AnalysisTokenizerBase.shape,
+  type: z.literal('smartcn_sentence')
+}).meta({ id: 'AnalysisSmartcnSentenceTokenizer' })
+export type AnalysisSmartcnSentenceTokenizer = z.infer<typeof AnalysisSmartcnSentenceTokenizer>
+
+/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
+export const AnalysisSmartcnStopTokenFilter = z.object({
+  ...AnalysisTokenFilterBase.shape,
+  type: z.literal('smartcn_stop'),
+  stopwords: AnalysisStopWords.describe('The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`.').optional(),
+  stopwords_path: z.string().describe('The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.').optional(),
+  ignore_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
+  remove_trailing: z.boolean().describe('If `true`, the last token of a stream is removed if it\'s a stop word.').optional()
+}).meta({ id: 'AnalysisSmartcnStopTokenFilter' })
+export type AnalysisSmartcnStopTokenFilter = z.infer<typeof AnalysisSmartcnStopTokenFilter>
+
+/**
+ * Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.
+ * The tokenizer is not configurable.
+ */
+export const AnalysisSmartcnTokenizer = z.object({
+  ...AnalysisTokenizerBase.shape,
+  type: z.literal('smartcn_tokenizer')
+}).meta({ id: 'AnalysisSmartcnTokenizer' })
+export type AnalysisSmartcnTokenizer = z.infer<typeof AnalysisSmartcnTokenizer>
+
+/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
+export const AnalysisSmartcnWordTokenFilter = z.object({
+  ...AnalysisTokenFilterBase.shape,
+  type: z.literal('smartcn_word')
+}).meta({ id: 'AnalysisSmartcnWordTokenFilter' })
+export type AnalysisSmartcnWordTokenFilter = z.infer<typeof AnalysisSmartcnWordTokenFilter>
+
 export const AnalysisSnowballTokenFilter = z.object({
   ...AnalysisTokenFilterBase.shape,
   type: z.literal('snowball'),
@@ -1162,7 +1240,7 @@ export const AnalysisStopTokenFilter = z.object({
   type: z.literal('stop'),
   ignore_case: z.boolean().describe('If `true`, stop word matching is case insensitive. For example, if `true`, a stop word of the matches and removes `The`, `THE`, or `the`. Defaults to `false`.').optional(),
   remove_trailing: z.boolean().describe('If `true`, the last token of a stream is removed if it’s a stop word. Defaults to `true`.').optional(),
-  stopwords: z.lazy(() => AnalysisStopWords).describe('Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`.').optional(),
+  stopwords: AnalysisStopWords.describe('Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`.').optional(),
   stopwords_path: z.string().describe('Path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.').optional()
 }).meta({ id: 'AnalysisStopTokenFilter' })
 export type AnalysisStopTokenFilter = z.infer<typeof AnalysisStopTokenFilter>
@@ -1259,7 +1337,7 @@ export const AnalysisWordDelimiterTokenFilter = z.object({
 }).meta({ id: 'AnalysisWordDelimiterTokenFilter' })
 export type AnalysisWordDelimiterTokenFilter = z.infer<typeof AnalysisWordDelimiterTokenFilter>
 
-export const AnalysisTokenFilterDefinition = z.union([AnalysisApostropheTokenFilter, AnalysisArabicStemTokenFilter, AnalysisArabicNormalizationTokenFilter, AnalysisAsciiFoldingTokenFilter, AnalysisBengaliNormalizationTokenFilter, AnalysisBrazilianStemTokenFilter, AnalysisCjkBigramTokenFilter, AnalysisCjkWidthTokenFilter, AnalysisClassicTokenFilter, AnalysisCommonGramsTokenFilter, AnalysisConditionTokenFilter, AnalysisCzechStemTokenFilter, AnalysisDecimalDigitTokenFilter, AnalysisDelimitedPayloadTokenFilter, AnalysisDutchStemTokenFilter, AnalysisEdgeNGramTokenFilter, AnalysisElisionTokenFilter, AnalysisFingerprintTokenFilter, AnalysisFlattenGraphTokenFilter, AnalysisFrenchStemTokenFilter, AnalysisGermanNormalizationTokenFilter, AnalysisGermanStemTokenFilter, AnalysisHindiNormalizationTokenFilter, AnalysisHunspellTokenFilter, AnalysisHyphenationDecompounderTokenFilter, AnalysisIndicNormalizationTokenFilter, AnalysisKeepTypesTokenFilter, AnalysisKeepWordsTokenFilter, AnalysisKeywordMarkerTokenFilter, AnalysisKeywordRepeatTokenFilter, AnalysisKStemTokenFilter, AnalysisLengthTokenFilter, AnalysisLimitTokenCountTokenFilter, AnalysisLowercaseTokenFilter, AnalysisMinHashTokenFilter, AnalysisMultiplexerTokenFilter, AnalysisNGramTokenFilter, AnalysisNoriPartOfSpeechTokenFilter, AnalysisPatternCaptureTokenFilter, AnalysisPatternReplaceTokenFilter, AnalysisPersianNormalizationTokenFilter, AnalysisPersianStemTokenFilter, AnalysisPorterStemTokenFilter, AnalysisPredicateTokenFilter, AnalysisRemoveDuplicatesTokenFilter, AnalysisReverseTokenFilter, AnalysisRussianStemTokenFilter, AnalysisScandinavianFoldingTokenFilter, AnalysisScandinavianNormalizationTokenFilter, AnalysisSerbianNormalizationTokenFilter, AnalysisShingleTokenFilter, AnalysisSnowballTokenFilter, AnalysisSoraniNormalizationTokenFilter, AnalysisStemmerOverrideTokenFilter, AnalysisStemmerTokenFilter, AnalysisStopTokenFilter, AnalysisSynonymGraphTokenFilter, AnalysisSynonymTokenFilter, AnalysisTrimTokenFilter, AnalysisTruncateTokenFilter, AnalysisUniqueTokenFilter, AnalysisUppercaseTokenFilter, AnalysisWordDelimiterGraphTokenFilter, AnalysisWordDelimiterTokenFilter, AnalysisJaStopTokenFilter, AnalysisKuromojiStemmerTokenFilter, AnalysisKuromojiReadingFormTokenFilter, AnalysisKuromojiPartOfSpeechTokenFilter, AnalysisIcuCollationTokenFilter, AnalysisIcuFoldingTokenFilter, AnalysisIcuNormalizationTokenFilter, AnalysisIcuTransformTokenFilter, AnalysisPhoneticTokenFilter, AnalysisDictionaryDecompounderTokenFilter]).meta({ id: 'AnalysisTokenFilterDefinition' })
+export const AnalysisTokenFilterDefinition = z.union([AnalysisApostropheTokenFilter, AnalysisArabicStemTokenFilter, AnalysisArabicNormalizationTokenFilter, AnalysisAsciiFoldingTokenFilter, AnalysisBengaliNormalizationTokenFilter, AnalysisBrazilianStemTokenFilter, AnalysisCjkBigramTokenFilter, AnalysisCjkWidthTokenFilter, AnalysisClassicTokenFilter, AnalysisCommonGramsTokenFilter, AnalysisConditionTokenFilter, AnalysisCzechStemTokenFilter, AnalysisDecimalDigitTokenFilter, AnalysisDelimitedPayloadTokenFilter, AnalysisDutchStemTokenFilter, AnalysisEdgeNGramTokenFilter, AnalysisElisionTokenFilter, AnalysisFingerprintTokenFilter, AnalysisFlattenGraphTokenFilter, AnalysisFrenchStemTokenFilter, AnalysisGermanNormalizationTokenFilter, AnalysisGermanStemTokenFilter, AnalysisHindiNormalizationTokenFilter, AnalysisHunspellTokenFilter, AnalysisHyphenationDecompounderTokenFilter, AnalysisIndicNormalizationTokenFilter, AnalysisKeepTypesTokenFilter, AnalysisKeepWordsTokenFilter, AnalysisKeywordMarkerTokenFilter, AnalysisKeywordRepeatTokenFilter, AnalysisKStemTokenFilter, AnalysisLengthTokenFilter, AnalysisLimitTokenCountTokenFilter, AnalysisLowercaseTokenFilter, AnalysisMinHashTokenFilter, AnalysisMultiplexerTokenFilter, AnalysisNGramTokenFilter, AnalysisNoriPartOfSpeechTokenFilter, AnalysisPatternCaptureTokenFilter, AnalysisPatternReplaceTokenFilter, AnalysisPersianNormalizationTokenFilter, AnalysisPersianStemTokenFilter, AnalysisPorterStemTokenFilter, AnalysisPredicateTokenFilter, AnalysisRemoveDuplicatesTokenFilter, AnalysisReverseTokenFilter, AnalysisRussianStemTokenFilter, AnalysisScandinavianFoldingTokenFilter, AnalysisScandinavianNormalizationTokenFilter, AnalysisSerbianNormalizationTokenFilter, AnalysisShingleTokenFilter, AnalysisSnowballTokenFilter, AnalysisSoraniNormalizationTokenFilter, AnalysisStemmerOverrideTokenFilter, AnalysisStemmerTokenFilter, AnalysisStopTokenFilter, AnalysisSynonymGraphTokenFilter, AnalysisSynonymTokenFilter, AnalysisTrimTokenFilter, AnalysisTruncateTokenFilter, AnalysisUniqueTokenFilter, AnalysisUppercaseTokenFilter, AnalysisWordDelimiterGraphTokenFilter, AnalysisWordDelimiterTokenFilter, AnalysisJaStopTokenFilter, AnalysisKuromojiStemmerTokenFilter, AnalysisKuromojiReadingFormTokenFilter, AnalysisKuromojiPartOfSpeechTokenFilter, AnalysisIcuCollationTokenFilter, AnalysisIcuFoldingTokenFilter, AnalysisIcuNormalizationTokenFilter, AnalysisIcuTransformTokenFilter, AnalysisPhoneticTokenFilter, AnalysisPolishStemTokenFilter, AnalysisPolishStopTokenFilter, AnalysisDictionaryDecompounderTokenFilter, AnalysisSmartcnStopTokenFilter, AnalysisSmartcnWordTokenFilter]).meta({ id: 'AnalysisTokenFilterDefinition' })
 export type AnalysisTokenFilterDefinition = z.infer<typeof AnalysisTokenFilterDefinition>
 
 export const AnalysisTokenFilter = z.union([z.string(), AnalysisTokenFilterDefinition]).meta({ id: 'AnalysisTokenFilter' })
@@ -1279,7 +1357,7 @@ export const AnalysisWhitespaceTokenizer = z.object({
 }).meta({ id: 'AnalysisWhitespaceTokenizer' })
 export type AnalysisWhitespaceTokenizer = z.infer<typeof AnalysisWhitespaceTokenizer>
 
-export const AnalysisTokenizerDefinition = z.union([AnalysisCharGroupTokenizer, AnalysisClassicTokenizer, AnalysisEdgeNGramTokenizer, AnalysisKeywordTokenizer, AnalysisLetterTokenizer, AnalysisLowercaseTokenizer, AnalysisNGramTokenizer, AnalysisPathHierarchyTokenizer, AnalysisPatternTokenizer, AnalysisSimplePatternTokenizer, AnalysisSimplePatternSplitTokenizer, AnalysisStandardTokenizer, AnalysisThaiTokenizer, AnalysisUaxEmailUrlTokenizer, AnalysisWhitespaceTokenizer, AnalysisIcuTokenizer, AnalysisKuromojiTokenizer, AnalysisNoriTokenizer]).meta({ id: 'AnalysisTokenizerDefinition' })
+export const AnalysisTokenizerDefinition = z.union([AnalysisCharGroupTokenizer, AnalysisClassicTokenizer, AnalysisEdgeNGramTokenizer, AnalysisKeywordTokenizer, AnalysisLetterTokenizer, AnalysisLowercaseTokenizer, AnalysisNGramTokenizer, AnalysisPathHierarchyTokenizer, AnalysisPatternTokenizer, AnalysisSimplePatternTokenizer, AnalysisSimplePatternSplitTokenizer, AnalysisStandardTokenizer, AnalysisThaiTokenizer, AnalysisUaxEmailUrlTokenizer, AnalysisWhitespaceTokenizer, AnalysisIcuTokenizer, AnalysisKuromojiTokenizer, AnalysisNoriTokenizer, AnalysisSmartcnTokenizer, AnalysisSmartcnSentenceTokenizer]).meta({ id: 'AnalysisTokenizerDefinition' })
 export type AnalysisTokenizerDefinition = z.infer<typeof AnalysisTokenizerDefinition>
 
 export const AnalysisTokenizer = z.union([z.string(), AnalysisTokenizerDefinition]).meta({ id: 'AnalysisTokenizer' })

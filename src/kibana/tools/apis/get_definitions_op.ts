@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.get-definitions-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.get-definitions.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const get_definitions_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'get-definitions-op',
+    name: 'get-definitions',
     namespace: 'slo',
     description: 'Get the SLO definitions',
     method: 'GET',

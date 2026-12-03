@@ -161,6 +161,8 @@ export const cloudJsonManifest: readonly string[] = [
   'list_organization_members.response.json',
   'list_organizations.request.json',
   'list_organizations.response.json',
+  'migrate_deployment_byok.request.json',
+  'migrate_deployment_byok.response.json',
   'migrate_deployment_template.request.json',
   'migrate_deployment_template.response.json',
   'patch_current_account.request.json',

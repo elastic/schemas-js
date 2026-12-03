@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"get-definitions","x-api":{"id":"slo.get-definitions","name":"get-definitions","namespace":"slo"},"$ref":"./_defs.json#/$defs/Kibana_HTTP_APIs_SLOFindDefinitionsResponse"}

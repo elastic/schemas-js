@@ -38,7 +38,6 @@ export const PutContextEngineAiIndexAiindexidRequest = z.object({
       type: z.enum(['absolute'])
     })]).optional()
   }).optional(),
-  memory_enabled: z.boolean().optional(),
   sources: z.array(z.union([z.object({
     type: z.enum(['esql']),
     value: z.string()
@@ -60,11 +59,25 @@ export const PutContextEngineAiIndexAiindexidRequest = z.object({
 export type PutContextEngineAiIndexAiindexidRequest = z.infer<typeof PutContextEngineAiIndexAiindexidRequest>
 
 export const PutContextEngineAiIndexAiindexidResponse200 = z.object({
-  status: z.enum(['updated'])
+  status: z.enum(['updated']),
+  warnings: z.array(z.object({
+    message: z.string(),
+    source: z.object({
+      type: z.enum(['esql', 'connector']),
+      value: z.string()
+    })
+  })).optional()
 }).meta({ id: 'PutContextEngineAiIndexAiindexidResponse200' })
 export type PutContextEngineAiIndexAiindexidResponse200 = z.infer<typeof PutContextEngineAiIndexAiindexidResponse200>
 
 export const PutContextEngineAiIndexAiindexidResponse201 = z.object({
-  status: z.enum(['created'])
+  status: z.enum(['created']),
+  warnings: z.array(z.object({
+    message: z.string(),
+    source: z.object({
+      type: z.enum(['esql', 'connector']),
+      value: z.string()
+    })
+  })).optional()
 }).meta({ id: 'PutContextEngineAiIndexAiindexidResponse201' })
 export type PutContextEngineAiIndexAiindexidResponse201 = z.infer<typeof PutContextEngineAiIndexAiindexidResponse201>

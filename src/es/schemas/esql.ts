@@ -7,7 +7,7 @@
 import { z } from 'zod'
 
 import { SpecUtilsStringified } from './_spec_utils.js'
-import { DurationValue, FieldValue, ProjectRouting, double, integer, long } from './_types.js'
+import { DurationValue, FieldValue, double, integer, long } from './_types.js'
 import { EsqlEsqlClusterInfo, EsqlEsqlColumnInfo } from './esql.query.js'
 
 export const EsqlAsyncEsqlResult = z.object({
@@ -62,20 +62,41 @@ export type EsqlEsqlApproximationSettings = z.infer<typeof EsqlEsqlApproximation
 export const EsqlEsqlApproximation = z.union([z.boolean(), EsqlEsqlApproximationSettings]).meta({ id: 'EsqlEsqlApproximation' })
 export type EsqlEsqlApproximation = z.infer<typeof EsqlEsqlApproximation>
 
+export const EsqlEsqlExemplarsSettings = z.object({
+  limit: z.lazy(() => integer).describe('The maximum number of exemplars to return. Without it, the default limit of a regular query applies.').optional(),
+  include_timeseries: z.boolean().describe('When enabled, a `_timeseries` column is returned, holding the dimensions that identify the series each exemplar belongs to.').optional()
+}).meta({ id: 'EsqlEsqlExemplarsSettings' })
+export type EsqlEsqlExemplarsSettings = z.infer<typeof EsqlEsqlExemplarsSettings>
+
+/**
+ * The `exemplars` query setting.
+ * It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.
+ */
+export const EsqlEsqlExemplars = z.union([z.boolean(), EsqlEsqlExemplarsSettings]).meta({ id: 'EsqlEsqlExemplars' })
+export type EsqlEsqlExemplars = z.infer<typeof EsqlEsqlExemplars>
+
 export const EsqlEsqlFormat = z.enum(['csv', 'json', 'tsv', 'txt', 'yaml', 'cbor', 'smile', 'arrow']).meta({ id: 'EsqlEsqlFormat' })
 export type EsqlEsqlFormat = z.infer<typeof EsqlEsqlFormat>
 
+export const EsqlEsqlUnmappedFields = z.enum(['DEFAULT', 'NULLIFY', 'LOAD', 'LOAD_ALL']).meta({ id: 'EsqlEsqlUnmappedFields' })
+export type EsqlEsqlUnmappedFields = z.infer<typeof EsqlEsqlUnmappedFields>
+
 /**
  * Per-query settings supplied through the request body.
- * This is the request-body equivalent of the in-query `SET` command.
+ * This is the request-body equivalent of the in-query `SET` command, and each key is the name of the `SET` setting.
+ * A `SET` in the query overrides the same setting here, which overrides the cluster-wide default (`esql.query.settings.<setting_name>`) for that setting, if one is configured.
+ * A setting with a map value can combine the values from several places instead of replacing them.
  * Only settings that are exposed as request-body parameters can be set here; other `SET`-only
- * settings (such as `unmapped_fields`) must be supplied in the query itself.
+ * settings (such as `time_series_reduce_per_index`) must be supplied in the query itself.
  */
 export const EsqlEsqlQuerySettings = z.object({
   time_zone: z.string().describe('The default timezone to be used in the query. It defaults to UTC and overrides the `time_zone` request parameter.').optional(),
   approximation: EsqlEsqlApproximation.describe('Enables query approximation if possible for the query. `false` (the default) disables query approximation and `true` enables it with default settings. A map value enables query approximation with custom settings.').optional(),
   column_metadata: z.lazy(() => SpecUtilsStringified).describe('When enabled, column metadata is added to the query response as additional `_meta` properties. Currently, only `_meta.bucket` is added for columns corresponding to the `BUCKET` function, containing the bucket interval and unit for queries where it can be determined.').optional(),
-  project_routing: z.lazy(() => ProjectRouting).describe('Limits the scope of a cross-project search (CPS) to specific projects before query execution, based on a Lucene query expression evaluated against project tags. Excluded projects are not queried, which can reduce cost and latency.').optional()
+  unmapped_fields: EsqlEsqlUnmappedFields.describe('Determines how fields that are present in documents but not defined in the index mapping are treated. This is the request body equivalent of `SET unmapped_fields`, which is available in earlier versions. The values are case-insensitive.').optional(),
+  wildcards_match_views: z.boolean().describe('Whether a wildcard in `FROM` also matches views. When `false`, a wildcard does not match a view, and a view is reached by its exact name. Other abstractions that a wildcard matches are unaffected.').optional(),
+  wildcards_match_datasets: z.boolean().describe('Whether a wildcard in `FROM` also matches datasets. When `false`, a wildcard does not match a dataset, and a dataset is reached by its exact name. Other abstractions that a wildcard matches are unaffected.').optional(),
+  exemplars: EsqlEsqlExemplars.describe('When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.').optional()
 }).meta({ id: 'EsqlEsqlQuerySettings' })
 export type EsqlEsqlQuerySettings = z.infer<typeof EsqlEsqlQuerySettings>
 

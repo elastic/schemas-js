@@ -19,6 +19,11 @@ export const Security_Osquery_API_FindLiveQueryDetailsResponse = z.object({
     action_id: z.string().optional(),
     agents: z.array(z.string()).optional(),
     expiration: z.string().optional(),
+    origin: z.object({
+      run_id: z.string(),
+      type: z.enum(['workflow']),
+      verified: z.boolean()
+    }).optional(),
     pack_id: z.string().optional(),
     pack_name: z.string().optional(),
     prebuilt_pack: z.boolean().optional(),

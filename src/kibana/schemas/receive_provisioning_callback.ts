@@ -13,6 +13,11 @@
 import { z } from 'zod'
 
 export const ReceiveProvisioningCallbackRequest = z.object({
+  origin_proof: z.object({
+    body: z.enum(['Action=GetCallerIdentity&Version=2011-06-15']),
+    headers: z.record(z.string(), z.string()),
+    region: z.string()
+  }).optional(),
   role_arn: z.string(),
   stack_arn: z.string()
 }).meta({ id: 'ReceiveProvisioningCallbackRequest' })

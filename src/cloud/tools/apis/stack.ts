@@ -22,7 +22,7 @@ export const stackDefinitions: CloudApiDefinition[] = [
     namespace: 'stack',
     description: 'Get stack versions',
     method: 'GET',
-    path: '/api/v1/stack/versions',
+    path: '/api/v1/regions/{region}/stack/versions',
     destructive: false,
     readOnly: true,
     input: _get_version_stacksSchema,

@@ -33,6 +33,9 @@ export const Kibana_HTTP_APIs_alerting_bulk_create_rule_item = z.object({
   metadata: Kibana_HTTP_APIs_alerting_rule_metadata,
   no_data: Kibana_HTTP_APIs_alerting_rule_no_data.optional(),
   query: Kibana_HTTP_APIs_alerting_rule_query,
+  reason: z.object({
+    template: z.string()
+  }).optional(),
   recovery: Kibana_HTTP_APIs_alerting_rule_recovery.optional(),
   schedule: Kibana_HTTP_APIs_alerting_rule_schedule,
   state_transition: Kibana_HTTP_APIs_alerting_rule_state_transition.optional(),

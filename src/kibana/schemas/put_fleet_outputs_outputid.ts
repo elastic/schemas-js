@@ -11,10 +11,11 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Kibana_HTTP_APIs_otlp_grpc_exporter, Kibana_HTTP_APIs_otlp_http_exporter, Kibana_HTTP_APIs_output_response_elasticsearch, Kibana_HTTP_APIs_output_response_kafka, Kibana_HTTP_APIs_output_response_logstash, Kibana_HTTP_APIs_output_response_otlp, Kibana_HTTP_APIs_output_response_remote_elasticsearch, Kibana_HTTP_APIs_output_shipper, Kibana_HTTP_APIs_output_ssl } from './schemas/kibana.js'
+import { Kibana_HTTP_APIs_otlp_auth_header, Kibana_HTTP_APIs_otlp_azure_auth, Kibana_HTTP_APIs_otlp_custom_auth_header, Kibana_HTTP_APIs_otlp_grpc_exporter, Kibana_HTTP_APIs_otlp_http_exporter, Kibana_HTTP_APIs_output_response_elasticsearch, Kibana_HTTP_APIs_output_response_kafka, Kibana_HTTP_APIs_output_response_logstash, Kibana_HTTP_APIs_output_response_otlp, Kibana_HTTP_APIs_output_response_remote_elasticsearch, Kibana_HTTP_APIs_output_shipper, Kibana_HTTP_APIs_output_ssl } from './schemas/kibana.js'
 
 export const Kibana_HTTP_APIs_update_output_otlp = z.object({
   allow_edit: z.array(z.string()).optional(),
+  auth: z.discriminatedUnion('type', [Kibana_HTTP_APIs_otlp_auth_header, Kibana_HTTP_APIs_otlp_custom_auth_header, Kibana_HTTP_APIs_otlp_azure_auth]).nullable().optional(),
   id: z.string().optional(),
   is_default: z.boolean().optional(),
   is_default_monitoring: z.boolean().optional(),
@@ -23,6 +24,16 @@ export const Kibana_HTTP_APIs_update_output_otlp = z.object({
   name: z.string().optional(),
   otlp_exporter: z.discriminatedUnion('protocol', [Kibana_HTTP_APIs_otlp_grpc_exporter, Kibana_HTTP_APIs_otlp_http_exporter]),
   secrets: z.object({
+    auth: z.object({
+      azure_client_secret: z.union([z.object({
+        hash: z.string().optional(),
+        id: z.string()
+      }), z.string()]).nullable().optional(),
+      credential: z.union([z.object({
+        hash: z.string().optional(),
+        id: z.string()
+      }), z.string()]).nullable().optional()
+    }).optional(),
     otlp_exporter: z.object({
       tls: z.object({
         key_pem: z.union([z.object({
@@ -109,7 +120,7 @@ export const Kibana_HTTP_APIs_update_output_kafka = z.object({
     keytab: z.string().optional(),
     realm: z.string(),
     service_name: z.string().optional(),
-    username: z.string().optional()
+    username: z.string()
   }).nullable().optional(),
   key: z.string().optional(),
   name: z.string(),
@@ -272,6 +283,9 @@ export type PutFleetOutputsOutputidResponse = z.infer<typeof PutFleetOutputsOutp
 export { Kibana_HTTP_APIs_output_response_otlp } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_otlp_response_http_exporter } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_otlp_response_grpc_exporter } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_response_azure_auth } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_response_custom_auth_header } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_response_auth_header } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_output_response_kafka } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_output_response_ssl } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_output_response_shipper } from './schemas/kibana.js'
@@ -280,5 +294,8 @@ export { Kibana_HTTP_APIs_output_response_remote_elasticsearch } from './schemas
 export { Kibana_HTTP_APIs_output_response_elasticsearch } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_otlp_http_exporter } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_otlp_grpc_exporter } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_azure_auth } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_custom_auth_header } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_otlp_auth_header } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_output_ssl } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_output_shipper } from './schemas/kibana.js'

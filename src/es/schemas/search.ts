@@ -403,7 +403,7 @@ export const RRFRetriever = z.object({
 export type RRFRetriever = z.infer<typeof RRFRetriever>
 
 export const MappingChunkRescorerChunkingSettings = z.object({
-  max_chunk_size: z.lazy(() => integer).describe('The maximum size of a chunk in words. This value cannot be lower than `20` (for `sentence` strategy) or `10` (for `word` strategy). This value should not exceed the window size for the associated model.'),
+  max_chunk_size: z.lazy(() => integer).describe('The maximum size of a chunk in words. It is required for the `sentence`, `word` and `recursive` strategies, and not allowed for the `none` strategy. If it is the only setting, the documents are chunked by sentence, without overlap. If no chunking settings are given, the documents are chunked by sentence, without overlap, and the maximum size of a chunk is the window size of the reranking model.').optional(),
   overlap: z.lazy(() => integer).describe('The number of overlapping words for chunks. It is applicable only to a `word` chunking strategy. This value cannot be higher than half the `max_chunk_size` value.').optional(),
   sentence_overlap: z.lazy(() => integer).describe('The number of overlapping sentences for chunks. It is applicable only for a `sentence` chunking strategy. It can be either `1` or `0`.').optional(),
   separator_group: z.string().describe('Only applicable to the `recursive` strategy and required when using it. Sets a predefined list of separators in the saved chunking settings based on the selected text type. Values can be `markdown` or `plaintext`. Using this parameter is an alternative to manually specifying a custom `separators` list.').optional(),
@@ -427,6 +427,7 @@ export interface TextSimilarityRerankerShape {
   inference_id?: string | undefined
   inference_text: string
   field: string
+  allow_rerank_failures?: boolean | undefined
   chunk_rescorer?: ChunkRescorer | undefined
 }
 export const TextSimilarityReranker = z.object({
@@ -438,6 +439,7 @@ export const TextSimilarityReranker = z.object({
   inference_id: z.string().describe('Unique identifier of the inference endpoint created using the inference API.').optional(),
   inference_text: z.string().describe('The text snippet used as the basis for similarity comparison.'),
   field: z.string().describe('The document field to be used for text similarity comparisons. This field should contain the text that will be evaluated against the inference_text.'),
+  allow_rerank_failures: z.boolean().describe('Whether to return the documents from the nested retriever as they are, without reranking them, if the reranking fails. If `false`, a reranking failure fails the request.').optional(),
   chunk_rescorer: ChunkRescorer.describe('Whether to rescore on only the best matching chunks.').optional()
 }).meta({ id: 'TextSimilarityReranker' })
 export type TextSimilarityReranker = z.infer<typeof TextSimilarityReranker>
@@ -1230,10 +1232,10 @@ export const SearchResponseBody = z.object({
   fields: z.record(z.string(), z.any()).optional(),
   max_score: z.lazy(() => double).optional(),
   num_reduce_phases: z.lazy(() => long).optional(),
-  profile: SearchProfile.optional(),
+  profile: z.lazy(() => SearchProfile).optional(),
   pit_id: z.lazy(() => Id).describe('An updated identifier for the point-in-time that was searched. IMPORTANT: Each search request against a PIT returns in its response a `pit_id` field which may be different from the identifier you originally supplied. Always use the most recently-received PIT identifier for the next request. If you make concurrent search requests against the same PIT, Elasticsearch can return several different `pit_id` values in its responses. In that case, use any of these values for later requests, preferring more recently-received values whenever possible.').optional(),
   _scroll_id: z.lazy(() => ScrollId).describe('The identifier for the search and its search context. You can use this scroll ID with the scroll API to retrieve the next batch of search results for the request. This property is returned only if the `scroll` query parameter is specified in the request.').optional(),
-  suggest: z.record(z.lazy(() => SuggestionName), z.array(SearchSuggest)).optional(),
+  suggest: z.record(z.lazy(() => SuggestionName), z.array(z.lazy(() => SearchSuggest))).optional(),
   terminated_early: z.boolean().optional()
 }).meta({ id: 'SearchResponseBody' })
 export type SearchResponseBody = z.infer<typeof SearchResponseBody>
@@ -1328,7 +1330,7 @@ export const SearchRequest = z.object({
 }).meta({ id: 'SearchRequest' })
 export type SearchRequest = z.infer<typeof SearchRequest>
 
-export const SearchResponse = SearchResponseBody.meta({ id: 'SearchResponse' })
+export const SearchResponse = z.lazy(() => SearchResponseBody).meta({ id: 'SearchResponse' })
 export type SearchResponse = z.infer<typeof SearchResponse>
 
 export const SearchCompletionContext = z.object({

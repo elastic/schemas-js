@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.delete-slo-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.delete-slo.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const delete_slo_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'delete-slo-op',
+    name: 'delete-slo',
     namespace: 'slo',
     description: 'Delete an SLO',
     method: 'DELETE',

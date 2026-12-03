@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"prometheus.remote_write","x-api":{"id":"prometheus.remote_write","name":"remote-write","namespace":"prometheus"},"type":"null"}

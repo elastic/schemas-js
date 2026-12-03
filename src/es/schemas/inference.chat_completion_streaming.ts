@@ -24,7 +24,7 @@ import { InferenceRequestChatCompletion } from './inference.js'
 export const InferenceChatCompletionStreamingRequest = z.object({
   inference_id: z.lazy(() => Id).describe('The inference Id').meta({ found_in: 'path' }),
   timeout: z.lazy(() => Duration).describe('Specifies the amount of time to wait for the inference request to complete.').optional().meta({ found_in: 'query' }),
-  chat_completion_request: z.lazy(() => InferenceRequestChatCompletion).meta({ found_in: 'body' })
+  chat_completion: z.lazy(() => InferenceRequestChatCompletion).meta({ found_in: 'body' })
 }).meta({ id: 'InferenceChatCompletionStreamingRequest' })
 export type InferenceChatCompletionStreamingRequest = z.infer<typeof InferenceChatCompletionStreamingRequest>
 

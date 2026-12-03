@@ -9,7 +9,6 @@ import { z } from 'zod'
 import { SpecUtilsPipeSeparatedFlags } from './_spec_utils.js'
 import { DateFormat, Distance, Field, FieldValue, Fields, Fuzziness, GeoDistanceType, GeoHash, GeoHexCell, GeoLocation, GeoShape, GeoShapeRelation, GeoTile, Id, Ids, IndexName, KnnQuery, MinimumShouldMatch, MultiTermQueryRewrite, QueryVector, QueryVectorBuilder, RelationName, Script, ScriptSource, TimeZone, TokenPruningConfig, VersionNumber, VersionType, double, float, integer, long } from './_types.js'
 import type { ScriptShape, ScriptSourceShape } from './_types.js'
-import { AnalysisStopWords } from './_types.analysis.js'
 import { MappingDenseVectorSimilarity } from './_types.mapping.js'
 import { QueryDslPinnedDoc } from './query_rules.put_rule.js'
 import { SearchInnerHits } from './search.js'
@@ -637,7 +636,7 @@ export const QueryDslMoreLikeThisQuery = z.object({
   minimum_should_match: z.lazy(() => MinimumShouldMatch).describe('After the disjunctive query has been formed, this parameter controls the number of terms that must match.').optional(),
   min_term_freq: z.lazy(() => integer).describe('The minimum term frequency below which the terms are ignored from the input document.').optional(),
   min_word_length: z.lazy(() => integer).describe('The minimum word length below which the terms are ignored.').optional(),
-  stop_words: z.lazy(() => AnalysisStopWords).describe('An array of stop words. Any word in this set is ignored.').optional(),
+  stop_words: z.array(z.string()).describe('An array of stop words. Any word in this set is ignored. Predefined stop word lists such as `_english_` aren\'t expanded.').optional(),
   unlike: z.union([QueryDslLike, z.array(QueryDslLike)]).describe('Used in combination with `like` to exclude documents that match a set of terms.').optional()
 }).meta({ id: 'QueryDslMoreLikeThisQuery' })
 export type QueryDslMoreLikeThisQuery = z.infer<typeof QueryDslMoreLikeThisQuery>

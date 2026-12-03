@@ -68,9 +68,9 @@ export const ListSecurityProjectsResponse = z.object({
     }).optional(),
     search_lake: z.object({
       data_retention: z.object({
-        max_retention_days: z.number().optional(),
-        default_retention_days: z.number().optional()
-      }).optional()
+        max_retention_days: z.number().nullable().optional(),
+        default_retention_days: z.number().nullable().optional()
+      }).nullable().optional()
     }).optional(),
     admin_features_package: z.enum(['standard', 'enterprise']).optional(),
     product_types: z.array(z.object({

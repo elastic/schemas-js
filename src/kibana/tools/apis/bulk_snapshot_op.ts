@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.bulk-snapshot-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.bulk-snapshot.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const bulk_snapshot_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'bulk-snapshot-op',
+    name: 'bulk-snapshot',
     namespace: 'slo',
     description: 'Compute SLO instance summaries in bulk at a point in time',
     method: 'POST',

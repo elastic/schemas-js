@@ -491,6 +491,15 @@
     "readOnly": true
   },
   {
+    "id": "deployments.migrate-deployment-byok",
+    "name": "migrate-deployment-byok",
+    "namespace": "deployments",
+    "description": "Migrate Deployment BYOK",
+    "namespaceFile": "migrate_deployment_byok",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
     "id": "deployments.migrate-deployment-template",
     "name": "migrate-deployment-template",
     "namespace": "deployments",

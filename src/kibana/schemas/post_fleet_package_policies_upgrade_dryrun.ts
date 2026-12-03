@@ -19,6 +19,16 @@ export const Kibana_HTTP_APIs_dry_run_package_policies_request = z.object({
 }).meta({ id: 'Kibana_HTTP_APIs_dry_run_package_policies_request' })
 export type Kibana_HTTP_APIs_dry_run_package_policies_request = z.infer<typeof Kibana_HTTP_APIs_dry_run_package_policies_request>
 
+export const Kibana_HTTP_APIs_package_policy_agent_version_block = z.object({
+  blocked_count: z.number().optional(),
+  min_version: z.string().optional(),
+  observed_versions: z.array(z.string()).optional(),
+  package_name: z.string(),
+  package_version: z.string(),
+  version_condition: z.string()
+}).meta({ id: 'Kibana_HTTP_APIs_package_policy_agent_version_block' })
+export type Kibana_HTTP_APIs_package_policy_agent_version_block = z.infer<typeof Kibana_HTTP_APIs_package_policy_agent_version_block>
+
 export const Kibana_HTTP_APIs_dry_run_package_policy = z.object({
   additional_datastreams_permissions: z.array(z.string()).nullable().optional(),
   cloud_connector_id: z.string().nullable().optional(),
@@ -215,11 +225,19 @@ export const Kibana_HTTP_APIs_dry_run_package_policy_response = z.object({
       vars: z.record(z.string(), z.union([z.object({
         id: z.string(),
         isSecretRef: z.boolean()
+      }), z.object({
+        ids: z.array(z.string()),
+        isSecretRef: z.boolean(),
+        yaml: z.string().optional()
       }), z.string(), z.number(), z.boolean(), z.array(z.string()), z.array(z.number())]).nullable()).optional()
     })).optional(),
     vars: z.record(z.string(), z.union([z.object({
       id: z.string(),
       isSecretRef: z.boolean()
+    }), z.object({
+      ids: z.array(z.string()),
+      isSecretRef: z.boolean(),
+      yaml: z.string().optional()
     }), z.string(), z.number(), z.boolean(), z.array(z.string()), z.array(z.number())]).nullable()).optional()
   }))]),
   is_managed: z.boolean().optional(),
@@ -251,6 +269,10 @@ export const Kibana_HTTP_APIs_dry_run_package_policy_response = z.object({
   })), z.record(z.string(), z.union([z.object({
     id: z.string(),
     isSecretRef: z.boolean()
+  }), z.object({
+    ids: z.array(z.string()),
+    isSecretRef: z.boolean(),
+    yaml: z.string().optional()
   }), z.string(), z.number(), z.boolean(), z.array(z.string()), z.array(z.number())]).nullable())]).optional(),
   version: z.string().optional()
 }).meta({ id: 'Kibana_HTTP_APIs_dry_run_package_policy_response' })
@@ -287,6 +309,7 @@ export const PostFleetPackagePoliciesUpgradeDryrunResponse = z.array(z.object({
     type: z.string(),
     use_output: z.string()
   }).passthrough())).optional(),
+  agent_version_block: Kibana_HTTP_APIs_package_policy_agent_version_block.optional(),
   body: z.object({
     message: z.string()
   }).optional(),

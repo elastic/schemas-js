@@ -15,29 +15,29 @@ import { z } from 'zod'
 export const PatchSecurityProjectRequest = z.object({
   name: z.string().optional(),
   alias: z.string().optional(),
-  admin_features_package: z.enum(['standard', 'enterprise']).optional(),
+  admin_features_package: z.enum(['standard', 'enterprise']).nullable().optional(),
   product_types: z.array(z.object({
     product_line: z.enum(['security', 'cloud', 'endpoint']),
     product_tier: z.enum(['complete', 'essentials'])
-  })).optional(),
+  })).nullable().optional(),
   search_lake: z.object({
     data_retention: z.object({
-      max_retention_days: z.number().optional(),
-      default_retention_days: z.number().optional()
-    }).optional()
-  }).optional(),
+      max_retention_days: z.number().nullable().optional(),
+      default_retention_days: z.number().nullable().optional()
+    }).nullable().optional()
+  }).nullable().optional(),
   traffic_filters: z.array(z.object({
     id: z.string()
-  })).optional(),
+  })).nullable().optional(),
   metadata: z.object({
-    tags: z.record(z.string(), z.string()).optional(),
-    annotations: z.record(z.string(), z.string()).optional()
+    tags: z.record(z.string(), z.string().nullable()).optional(),
+    annotations: z.record(z.string(), z.string().nullable()).optional()
   }).optional(),
   linked: z.object({
     projects: z.record(z.string(), z.object({
       type: z.enum(['elasticsearch', 'observability', 'security', 'vectordb'])
-    })).optional()
-  }).optional(),
+    }).nullable()).optional()
+  }).nullable().optional(),
   monitoring: z.object({
     logging: z.object({
       audit: z.object({
@@ -48,10 +48,10 @@ export const PatchSecurityProjectRequest = z.object({
         enabled: z.boolean().optional(),
         ignore_filters: z.array(z.object({
           id: z.string()
-        })).optional()
-      }).optional()
-    }).optional()
-  }).optional()
+        })).nullable().optional()
+      }).nullable().optional()
+    }).nullable().optional()
+  }).nullable().optional()
 }).meta({ id: 'PatchSecurityProjectRequest' })
 export type PatchSecurityProjectRequest = z.infer<typeof PatchSecurityProjectRequest>
 
@@ -109,9 +109,9 @@ export const PatchSecurityProjectResponse = z.intersection(z.object({
   }).optional(),
   search_lake: z.object({
     data_retention: z.object({
-      max_retention_days: z.number().optional(),
-      default_retention_days: z.number().optional()
-    }).optional()
+      max_retention_days: z.number().nullable().optional(),
+      default_retention_days: z.number().nullable().optional()
+    }).nullable().optional()
   }).optional(),
   admin_features_package: z.enum(['standard', 'enterprise']).optional(),
   product_types: z.array(z.object({

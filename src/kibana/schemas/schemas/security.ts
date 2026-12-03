@@ -727,6 +727,12 @@ export const Security_Entity_Analytics_API_ConfigureRiskEngineSavedObjectErrorRe
 }).meta({ id: 'Security_Entity_Analytics_API_ConfigureRiskEngineSavedObjectErrorResponse' })
 export type Security_Entity_Analytics_API_ConfigureRiskEngineSavedObjectErrorResponse = z.infer<typeof Security_Entity_Analytics_API_ConfigureRiskEngineSavedObjectErrorResponse>
 
+export const Security_Entity_Analytics_API_DateRange = z.object({
+  end: z.string(),
+  start: z.string()
+}).meta({ id: 'Security_Entity_Analytics_API_DateRange' })
+export type Security_Entity_Analytics_API_DateRange = z.infer<typeof Security_Entity_Analytics_API_DateRange>
+
 export const Security_Entity_Analytics_API_IdField = z.enum(['host.name', 'user.name', 'service.name', 'entity.id']).meta({ id: 'Security_Entity_Analytics_API_IdField' })
 export type Security_Entity_Analytics_API_IdField = z.infer<typeof Security_Entity_Analytics_API_IdField>
 

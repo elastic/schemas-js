@@ -11,42 +11,28 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Kibana_Dashboards_API_kbn_as_code_meta, Kibana_Dashboards_API_kbn_dashboard_access_control, Kibana_Dashboards_API_kbn_es_query_server_timeRangeSchema } from './schemas/kibana.js'
+import { Kibana_HTTP_APIs_kbn_as_code_meta, Kibana_HTTP_APIs_kbn_dashboard_access_control, Kibana_HTTP_APIs_kbn_es_query_server_timeRangeSchema } from './schemas/kibana.js'
 
-export const SearchDashboardsResponse = z.union([z.object({
+export const SearchDashboardsResponse = z.object({
   data: z.array(z.object({
     data: z.object({
-      access_control: Kibana_Dashboards_API_kbn_dashboard_access_control.optional(),
+      access_control: Kibana_HTTP_APIs_kbn_dashboard_access_control.optional(),
       description: z.string().optional(),
       tags: z.array(z.string()).optional(),
-      time_range: Kibana_Dashboards_API_kbn_es_query_server_timeRangeSchema.optional(),
+      time_range: Kibana_HTTP_APIs_kbn_es_query_server_timeRangeSchema.optional(),
       title: z.string()
     }),
     id: z.string(),
-    meta: Kibana_Dashboards_API_kbn_as_code_meta
+    meta: Kibana_HTTP_APIs_kbn_as_code_meta
   })),
   meta: z.object({
     page: z.number().optional(),
     per_page: z.number().optional(),
     total: z.number()
   })
-}), z.object({
-  dashboards: z.array(z.object({
-    data: z.object({
-      access_control: Kibana_Dashboards_API_kbn_dashboard_access_control.optional(),
-      description: z.string().optional(),
-      tags: z.array(z.string()).optional(),
-      time_range: Kibana_Dashboards_API_kbn_es_query_server_timeRangeSchema.optional(),
-      title: z.string()
-    }),
-    id: z.string(),
-    meta: Kibana_Dashboards_API_kbn_as_code_meta
-  })),
-  page: z.number(),
-  total: z.number()
-})]).meta({ id: 'SearchDashboardsResponse' })
+}).meta({ id: 'SearchDashboardsResponse' })
 export type SearchDashboardsResponse = z.infer<typeof SearchDashboardsResponse>
 
-export { Kibana_Dashboards_API_kbn_as_code_meta } from './schemas/kibana.js'
-export { Kibana_Dashboards_API_kbn_es_query_server_timeRangeSchema } from './schemas/kibana.js'
-export { Kibana_Dashboards_API_kbn_dashboard_access_control } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_kbn_as_code_meta } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_kbn_es_query_server_timeRangeSchema } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_kbn_dashboard_access_control } from './schemas/kibana.js'

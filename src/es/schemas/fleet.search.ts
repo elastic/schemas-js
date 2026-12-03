@@ -96,10 +96,10 @@ export const FleetSearchResponse = z.object({
   fields: z.record(z.string(), z.any()).optional(),
   max_score: z.lazy(() => double).optional(),
   num_reduce_phases: z.lazy(() => long).optional(),
-  profile: SearchProfile.optional(),
+  profile: z.lazy(() => SearchProfile).optional(),
   pit_id: z.lazy(() => Id).optional(),
   _scroll_id: z.lazy(() => ScrollId).optional(),
-  suggest: z.record(z.lazy(() => SuggestionName), z.array(SearchSuggest)).optional(),
+  suggest: z.record(z.lazy(() => SuggestionName), z.array(z.lazy(() => SearchSuggest))).optional(),
   terminated_early: z.boolean().optional()
 }).meta({ id: 'FleetSearchResponse' })
 export type FleetSearchResponse = z.infer<typeof FleetSearchResponse>

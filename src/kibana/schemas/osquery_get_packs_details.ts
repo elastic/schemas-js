@@ -19,6 +19,7 @@ export const Security_Osquery_API_FindPackResponse = z.object({
     created_by: z.string().nullable().optional(),
     created_by_profile_uid: z.string().optional(),
     description: Security_Osquery_API_PackDescriptionOrUndefined.optional(),
+    effective_policy_ids: z.array(z.string()).optional(),
     enabled: Security_Osquery_API_EnabledOrUndefined.optional(),
     interval: Security_Osquery_API_PackIntervalOrUndefined.optional(),
     min_osquery_version: Security_Osquery_API_MinOsqueryVersion.optional(),

@@ -32,5 +32,5 @@ export const ScrollRequest = z.object({
 }).meta({ id: 'ScrollRequest' })
 export type ScrollRequest = z.infer<typeof ScrollRequest>
 
-export const ScrollResponse = SearchResponseBody.meta({ id: 'ScrollResponse' })
+export const ScrollResponse = z.lazy(() => SearchResponseBody).meta({ id: 'ScrollResponse' })
 export type ScrollResponse = z.infer<typeof ScrollResponse>

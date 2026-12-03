@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"get-slo","x-api":{"id":"slo.get-slo","name":"get-slo","namespace":"slo"},"$ref":"./_defs.json#/$defs/Kibana_HTTP_APIs_SLOWithSummaryResponse"}

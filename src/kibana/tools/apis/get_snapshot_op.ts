@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.get-snapshot-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.get-snapshot.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const get_snapshot_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'get-snapshot-op',
+    name: 'get-snapshot',
     namespace: 'slo',
     description: 'Compute an SLO instance summary at a point in time',
     method: 'GET',
