@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.13.0](https://github.com/elastic/schemas-js/compare/v0.12.0...v0.13.0) (2026-12-04)
+
+
+### Features
+
+* **cloud:** add migrate_deployment_byok API for migrating a deployment to customer-managed encryption keys ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **es:** add exemplars, unmapped_fields, wildcards_match_views, and wildcards_match_datasets to esql.query request settings, and report esql query usage statistics (XpackUsageEsql) in xpack.usage ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **es:** add Prometheus query API namespace - [#143](https://github.com/elastic/schemas-js/issues/143)⁠ ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add auth (header/custom-header/azure) and secrets.auth to fleet OTLP output requests, and acknowledge_agent_version_incompatibility to fleet package policy create/update/upgrade requests ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add reason.template to alerting-v2 rule create/update/bulk-create/patch requests, and enabled/id to alerting-v2 action policy and rule requests ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add Vega visualization API (get, create, update, delete), model-management feature settings API, and context-engine memory API (remember, forget, save-event) ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** report warnings and agent version compatibility info on fleet package policies (create, upgrade, upgrade dry-run) and osquery pack create/update responses, and add origin verification to osquery live query details and unified history ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+
+
+### Bug Fixes
+
+* **es:** add minimum_lifecycle_enabled to indices.explain_data_lifecycle response ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **es:** clarify inference.put_openai service_settings.url description and rename inference.chat_completion(streaming) request body field from chatcompletion_request to chat_completion ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **es:** expose rename_strategy on a completed data_recovery.get_recovery entry ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **es:** query_dsl.more_like_this stop_words now accepts an arbitrary string array instead of only predefined language lists ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add entitySources to update_watchlist request and share DateRange type between create/update watchlist ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add origin_proof to receive_provisioning_callback request ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** add user_id to context-engine ai-index query request, and spaces to data-views-v2 create/update requests ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** make fleet output kafka kerberos username required instead of optional ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** remove unsupported draft field from streams ingest/fork requests, and drop the unused streams query upsert request type ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **kibana:** rename SLO operation request types to drop the internal _op suffix (e.g. CreateSloOpRequest to CreateSloRequest) ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+* **serverless:** allow null values for several optional fields on elasticsearch/security/vectordb/observability project patch requests and responses, and add min_search_vcu to elasticsearch project search_lake settings ([31a8c61](https://github.com/elastic/schemas-js/commit/31a8c616786f3e6e7272ee08e7cf916e536ea284))
+
 ## [0.12.0](https://github.com/elastic/schemas-js/compare/v0.11.0...v0.12.0) (2026-11-17)
 
 
