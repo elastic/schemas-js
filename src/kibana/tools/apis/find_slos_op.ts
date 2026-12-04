@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.find-slos-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.find-slos.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const find_slos_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'find-slos-op',
+    name: 'find-slos',
     namespace: 'slo',
     description: 'Get a paginated list of SLOs',
     method: 'GET',

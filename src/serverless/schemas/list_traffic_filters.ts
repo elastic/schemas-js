@@ -13,7 +13,7 @@
 import { z } from 'zod'
 
 export const ListTrafficFiltersResponse = z.object({
-  next_page: z.string().optional(),
+  next_page: z.string().nullable().optional(),
   items: z.array(z.object({
     id: z.string(),
     name: z.string(),

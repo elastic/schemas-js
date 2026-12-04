@@ -17,11 +17,11 @@ export const AsyncSearchAsyncSearch = z.object({
   hits: z.lazy(() => SearchHitsMetadata),
   max_score: z.lazy(() => double).optional(),
   num_reduce_phases: z.lazy(() => long).describe('Indicates how many reductions of the results have been performed. If this number increases compared to the last retrieved results for a get asynch search request, you can expect additional results included in the search response.').optional(),
-  profile: SearchProfile.optional(),
+  profile: z.lazy(() => SearchProfile).optional(),
   pit_id: z.lazy(() => Id).optional(),
   _scroll_id: z.lazy(() => ScrollId).optional(),
   _shards: z.lazy(() => ShardStatistics).describe('Indicates how many shards have run the query. Note that in order for shard results to be included in the search response, they need to be reduced first.'),
-  suggest: z.record(z.lazy(() => SuggestionName), z.array(SearchSuggest)).optional(),
+  suggest: z.record(z.lazy(() => SuggestionName), z.array(z.lazy(() => SearchSuggest))).optional(),
   terminated_early: z.boolean().optional(),
   timed_out: z.boolean(),
   took: z.lazy(() => long)

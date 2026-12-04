@@ -634,9 +634,6 @@ export type ExpandWildcard = z.infer<typeof ExpandWildcard>
 export const ExpandWildcards = z.union([ExpandWildcard, z.array(ExpandWildcard)]).meta({ id: 'ExpandWildcards' })
 export type ExpandWildcards = z.infer<typeof ExpandWildcards>
 
-export const ProjectRouting = z.string().meta({ id: 'ProjectRouting' })
-export type ProjectRouting = z.infer<typeof ProjectRouting>
-
 export const Result = z.enum(['created', 'updated', 'deleted', 'not_found', 'noop']).meta({ id: 'Result' })
 export type Result = z.infer<typeof Result>
 

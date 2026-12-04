@@ -8,7 +8,7 @@ import { z } from 'zod'
 
 import { DateTime, Metadata, integer } from './_types.js'
 import { DataRecoveryRecoveryRunStatus } from './data_recovery.list_recoveries.js'
-import { DataRecoveryResolvedRecoverySource, DataRecoveryStartRecoveryRecoveryMode } from './data_recovery.start_recovery.js'
+import { DataRecoveryResolvedRecoverySource, DataRecoveryStartRecoveryRecoveryMode, DataRecoveryStartRecoveryRenameStrategy } from './data_recovery.start_recovery.js'
 
 export const DataRecoveryPoint = z.object({
   start_time: z.lazy(() => DateTime).describe('The time when creation of the recovery point started.'),
@@ -33,6 +33,7 @@ export const DataRecoveryRecovery = z.object({
   status: z.lazy(() => DataRecoveryRecoveryRunStatus).describe('The status of the recovery.'),
   recovery_point: z.lazy(() => DataRecoveryPoint).describe('The recovery point that the sources are recovered from.'),
   destination_mode: z.lazy(() => DataRecoveryStartRecoveryRecoveryMode).describe('Whether the sources are recovered in place (`replace`) or under new names (`rename`).'),
+  rename_strategy: z.lazy(() => DataRecoveryStartRecoveryRenameStrategy).describe('The naming strategy supplied when the recovery was started, if recorded.').optional(),
   sources: z.array(z.lazy(() => DataRecoveryResolvedRecoverySource)).describe('The sources that the requested source expressions resolved to, with the destinations that they are recovered to.'),
   metadata: z.lazy(() => Metadata).describe('The custom metadata that was provided when the recovery was started.'),
   started_at: z.lazy(() => DateTime).describe('The time when the recovery started.'),

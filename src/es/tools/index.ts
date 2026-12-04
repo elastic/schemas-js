@@ -1579,6 +1579,38 @@ async function loadDefinitions (namespaceFile: string): Promise<EsApiDefinition[
       const mod = await import('./apis/project.tags.ts') as Record<string, unknown>
       return mod['project_tags_definitions'] as EsApiDefinition[]
     }
+    case 'prometheus.label_values': {
+      const mod = await import('./apis/prometheus.label_values.ts') as Record<string, unknown>
+      return mod['prometheus_label_values_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.labels': {
+      const mod = await import('./apis/prometheus.labels.ts') as Record<string, unknown>
+      return mod['prometheus_labels_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.metadata': {
+      const mod = await import('./apis/prometheus.metadata.ts') as Record<string, unknown>
+      return mod['prometheus_metadata_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.query': {
+      const mod = await import('./apis/prometheus.query.ts') as Record<string, unknown>
+      return mod['prometheus_query_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.query_exemplars': {
+      const mod = await import('./apis/prometheus.query_exemplars.ts') as Record<string, unknown>
+      return mod['prometheus_query_exemplars_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.query_range': {
+      const mod = await import('./apis/prometheus.query_range.ts') as Record<string, unknown>
+      return mod['prometheus_query_range_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.remote_write': {
+      const mod = await import('./apis/prometheus.remote_write.ts') as Record<string, unknown>
+      return mod['prometheus_remote_write_definitions'] as EsApiDefinition[]
+    }
+    case 'prometheus.series': {
+      const mod = await import('./apis/prometheus.series.ts') as Record<string, unknown>
+      return mod['prometheus_series_definitions'] as EsApiDefinition[]
+    }
     case 'prometheus.status_buildinfo': {
       const mod = await import('./apis/prometheus.status_buildinfo.ts') as Record<string, unknown>
       return mod['prometheus_status_buildinfo_definitions'] as EsApiDefinition[]

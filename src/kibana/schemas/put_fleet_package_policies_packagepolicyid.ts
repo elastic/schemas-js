@@ -14,6 +14,7 @@ import { z } from 'zod'
 import { Kibana_HTTP_APIs_package_policy_input_deprecation_info, Kibana_HTTP_APIs_package_policy_package, Kibana_HTTP_APIs_package_policy_response, Kibana_HTTP_APIs_package_policy_stream_deprecation_info, Kibana_HTTP_APIs_simplified_create_package_policy_request } from './schemas/kibana.js'
 
 export const Kibana_HTTP_APIs_update_package_policy_request = z.object({
+  acknowledge_agent_version_incompatibility: z.boolean().optional(),
   additional_datastreams_permissions: z.array(z.string()).nullable().optional(),
   cloud_connector_id: z.string().nullable().optional(),
   cloud_connector_name: z.string().nullable().optional(),

@@ -39,7 +39,6 @@ export const PostContextEngineAiIndexRequest = z.object({
     })]).optional()
   }).optional(),
   id: z.string(),
-  memory_enabled: z.boolean().optional(),
   sources: z.array(z.union([z.object({
     type: z.enum(['esql']),
     value: z.string()
@@ -61,6 +60,13 @@ export const PostContextEngineAiIndexRequest = z.object({
 export type PostContextEngineAiIndexRequest = z.infer<typeof PostContextEngineAiIndexRequest>
 
 export const PostContextEngineAiIndexResponse = z.object({
-  status: z.enum(['created'])
+  status: z.enum(['created']),
+  warnings: z.array(z.object({
+    message: z.string(),
+    source: z.object({
+      type: z.enum(['esql', 'connector']),
+      value: z.string()
+    })
+  })).optional()
 }).meta({ id: 'PostContextEngineAiIndexResponse' })
 export type PostContextEngineAiIndexResponse = z.infer<typeof PostContextEngineAiIndexResponse>

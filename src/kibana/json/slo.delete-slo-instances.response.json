@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"delete-slo-instances","x-api":{"id":"slo.delete-slo-instances","name":"delete-slo-instances","namespace":"slo"},"type":"object","properties":{}}

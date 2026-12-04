@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.create-slo-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.create-slo.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const create_slo_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'create-slo-op',
+    name: 'create-slo',
     namespace: 'slo',
     description: 'Create an SLO',
     method: 'POST',

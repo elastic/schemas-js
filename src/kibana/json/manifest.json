@@ -3393,8 +3393,8 @@
     "namespace": "context-engine",
     "description": "Query AI Indices",
     "namespaceFile": "context-engine.post-context-engine-ai-index-query",
-    "destructive": true,
-    "readOnly": false,
+    "destructive": false,
+    "readOnly": true,
     "availability": {
       "stack": {
         "stability": "experimental",
@@ -3403,6 +3403,63 @@
       "serverless": {
         "stability": "experimental",
         "since": "9.6.0"
+      }
+    }
+  },
+  {
+    "id": "context-engine.post-context-engine-memory-forget",
+    "name": "post-context-engine-memory-forget",
+    "namespace": "context-engine",
+    "description": "Forget session memories",
+    "namespaceFile": "context-engine.post-context-engine-memory-forget",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "context-engine.post-context-engine-memory-remember",
+    "name": "post-context-engine-memory-remember",
+    "namespace": "context-engine",
+    "description": "Remember a session memory",
+    "namespaceFile": "context-engine.post-context-engine-memory-remember",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "context-engine.post-context-engine-memory-save-event",
+    "name": "post-context-engine-memory-save-event",
+    "namespace": "context-engine",
+    "description": "Save session events",
+    "namespaceFile": "context-engine.post-context-engine-memory-save-event",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "experimental",
+        "since": "9.7.0"
       }
     }
   },
@@ -3431,7 +3488,7 @@
     "namespace": "dashboards",
     "description": "Create a dashboard",
     "namespaceFile": "dashboards.create-dashboard",
-    "destructive": true,
+    "destructive": false,
     "readOnly": false,
     "availability": {
       "stack": {
@@ -6181,7 +6238,7 @@
     "namespace": "fleet-internals",
     "description": "Create space settings",
     "namespaceFile": "fleet-internals.put-fleet-space-settings",
-    "destructive": true,
+    "destructive": false,
     "readOnly": false,
     "availability": {
       "stack": {
@@ -7342,6 +7399,63 @@
       },
       "serverless": {
         "stability": "stable"
+      }
+    }
+  },
+  {
+    "id": "model-management.get-model-management-feature-settings",
+    "name": "get-model-management-feature-settings",
+    "namespace": "model-management",
+    "description": "Get feature settings",
+    "namespaceFile": "model-management.get-model-management-feature-settings",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "model-management.put-model-management-feature-settings",
+    "name": "put-model-management-feature-settings",
+    "namespace": "model-management",
+    "description": "Replace feature settings",
+    "namespaceFile": "model-management.put-model-management-feature-settings",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "model-management.put-model-management-feature-settings-feature-id",
+    "name": "put-model-management-feature-settings-feature-id",
+    "namespace": "model-management",
+    "description": "Update one feature setting",
+    "namespaceFile": "model-management.put-model-management-feature-settings-feature-id",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
       }
     }
   },
@@ -11530,11 +11644,11 @@
     }
   },
   {
-    "id": "slo.bulk-delete-op",
-    "name": "bulk-delete-op",
+    "id": "slo.bulk-delete",
+    "name": "bulk-delete",
     "namespace": "slo",
     "description": "Bulk delete SLO definitions and their associated summary and rollup data.",
-    "namespaceFile": "slo.bulk-delete-op",
+    "namespaceFile": "slo.bulk-delete",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11547,11 +11661,11 @@
     }
   },
   {
-    "id": "slo.bulk-delete-status-op",
-    "name": "bulk-delete-status-op",
+    "id": "slo.bulk-delete-status",
+    "name": "bulk-delete-status",
     "namespace": "slo",
     "description": "Retrieve the status of the bulk deletion",
-    "namespaceFile": "slo.bulk-delete-status-op",
+    "namespaceFile": "slo.bulk-delete-status",
     "destructive": false,
     "readOnly": true,
     "availability": {
@@ -11564,11 +11678,11 @@
     }
   },
   {
-    "id": "slo.bulk-snapshot-op",
-    "name": "bulk-snapshot-op",
+    "id": "slo.bulk-snapshot",
+    "name": "bulk-snapshot",
     "namespace": "slo",
     "description": "Compute SLO instance summaries in bulk at a point in time",
-    "namespaceFile": "slo.bulk-snapshot-op",
+    "namespaceFile": "slo.bulk-snapshot",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11583,11 +11697,11 @@
     }
   },
   {
-    "id": "slo.create-slo-op",
-    "name": "create-slo-op",
+    "id": "slo.create-slo",
+    "name": "create-slo",
     "namespace": "slo",
     "description": "Create an SLO",
-    "namespaceFile": "slo.create-slo-op",
+    "namespaceFile": "slo.create-slo",
     "destructive": false,
     "readOnly": false,
     "availability": {
@@ -11600,11 +11714,11 @@
     }
   },
   {
-    "id": "slo.delete-rollup-data-op",
-    "name": "delete-rollup-data-op",
+    "id": "slo.delete-rollup-data",
+    "name": "delete-rollup-data",
     "namespace": "slo",
     "description": "Batch delete rollup and summary data",
-    "namespaceFile": "slo.delete-rollup-data-op",
+    "namespaceFile": "slo.delete-rollup-data",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11617,28 +11731,11 @@
     }
   },
   {
-    "id": "slo.delete-slo-instances-op",
-    "name": "delete-slo-instances-op",
-    "namespace": "slo",
-    "description": "Batch delete SLO instances",
-    "namespaceFile": "slo.delete-slo-instances-op",
-    "destructive": true,
-    "readOnly": false,
-    "availability": {
-      "stack": {
-        "stability": "stable"
-      },
-      "serverless": {
-        "stability": "stable"
-      }
-    }
-  },
-  {
-    "id": "slo.delete-slo-op",
-    "name": "delete-slo-op",
+    "id": "slo.delete-slo",
+    "name": "delete-slo",
     "namespace": "slo",
     "description": "Delete an SLO",
-    "namespaceFile": "slo.delete-slo-op",
+    "namespaceFile": "slo.delete-slo",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11651,11 +11748,28 @@
     }
   },
   {
-    "id": "slo.disable-slo-op",
-    "name": "disable-slo-op",
+    "id": "slo.delete-slo-instances",
+    "name": "delete-slo-instances",
+    "namespace": "slo",
+    "description": "Batch delete SLO instances",
+    "namespaceFile": "slo.delete-slo-instances",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "stable"
+      },
+      "serverless": {
+        "stability": "stable"
+      }
+    }
+  },
+  {
+    "id": "slo.disable-slo",
+    "name": "disable-slo",
     "namespace": "slo",
     "description": "Disable an SLO",
-    "namespaceFile": "slo.disable-slo-op",
+    "namespaceFile": "slo.disable-slo",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11668,11 +11782,11 @@
     }
   },
   {
-    "id": "slo.enable-slo-op",
-    "name": "enable-slo-op",
+    "id": "slo.enable-slo",
+    "name": "enable-slo",
     "namespace": "slo",
     "description": "Enable an SLO",
-    "namespaceFile": "slo.enable-slo-op",
+    "namespaceFile": "slo.enable-slo",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11685,11 +11799,11 @@
     }
   },
   {
-    "id": "slo.find-slos-op",
-    "name": "find-slos-op",
+    "id": "slo.find-slos",
+    "name": "find-slos",
     "namespace": "slo",
     "description": "Get a paginated list of SLOs",
-    "namespaceFile": "slo.find-slos-op",
+    "namespaceFile": "slo.find-slos",
     "destructive": false,
     "readOnly": true,
     "availability": {
@@ -11702,11 +11816,11 @@
     }
   },
   {
-    "id": "slo.get-definitions-op",
-    "name": "get-definitions-op",
+    "id": "slo.get-definitions",
+    "name": "get-definitions",
     "namespace": "slo",
     "description": "Get the SLO definitions",
-    "namespaceFile": "slo.get-definitions-op",
+    "namespaceFile": "slo.get-definitions",
     "destructive": false,
     "readOnly": true,
     "availability": {
@@ -11719,11 +11833,11 @@
     }
   },
   {
-    "id": "slo.get-slo-op",
-    "name": "get-slo-op",
+    "id": "slo.get-slo",
+    "name": "get-slo",
     "namespace": "slo",
     "description": "Get an SLO",
-    "namespaceFile": "slo.get-slo-op",
+    "namespaceFile": "slo.get-slo",
     "destructive": false,
     "readOnly": true,
     "availability": {
@@ -11736,11 +11850,30 @@
     }
   },
   {
-    "id": "slo.get-snapshot-op",
-    "name": "get-snapshot-op",
+    "id": "slo.get-slo-global-settings-op",
+    "name": "get-slo-global-settings-op",
+    "namespace": "slo",
+    "description": "Get the global SLO settings",
+    "namespaceFile": "slo.get-slo-global-settings-op",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "slo.get-snapshot",
+    "name": "get-snapshot",
     "namespace": "slo",
     "description": "Compute an SLO instance summary at a point in time",
-    "namespaceFile": "slo.get-snapshot-op",
+    "namespaceFile": "slo.get-snapshot",
     "destructive": false,
     "readOnly": true,
     "availability": {
@@ -11755,11 +11888,11 @@
     }
   },
   {
-    "id": "slo.reset-slo-op",
-    "name": "reset-slo-op",
+    "id": "slo.reset-slo",
+    "name": "reset-slo",
     "namespace": "slo",
     "description": "Reset an SLO",
-    "namespaceFile": "slo.reset-slo-op",
+    "namespaceFile": "slo.reset-slo",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11772,11 +11905,11 @@
     }
   },
   {
-    "id": "slo.update-slo-op",
-    "name": "update-slo-op",
+    "id": "slo.update-slo",
+    "name": "update-slo",
     "namespace": "slo",
     "description": "Update an SLO",
-    "namespaceFile": "slo.update-slo-op",
+    "namespaceFile": "slo.update-slo",
     "destructive": true,
     "readOnly": false,
     "availability": {
@@ -11785,6 +11918,25 @@
       },
       "serverless": {
         "stability": "stable"
+      }
+    }
+  },
+  {
+    "id": "slo.update-slo-global-settings-op",
+    "name": "update-slo-global-settings-op",
+    "namespace": "slo",
+    "description": "Update the global SLO settings",
+    "namespaceFile": "slo.update-slo-global-settings-op",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
       }
     }
   },
@@ -12025,25 +12177,6 @@
     }
   },
   {
-    "id": "streams.get-streams-name-query",
-    "name": "get-streams-name-query",
-    "namespace": "streams",
-    "description": "Get query stream settings",
-    "namespaceFile": "streams.get-streams-name-query",
-    "destructive": false,
-    "readOnly": true,
-    "availability": {
-      "stack": {
-        "stability": "experimental",
-        "since": "9.4.0"
-      },
-      "serverless": {
-        "stability": "experimental",
-        "since": "9.4.0"
-      }
-    }
-  },
-  {
     "id": "streams.get-streams-streamname-attachments",
     "name": "get-streams-streamname-attachments",
     "namespace": "streams",
@@ -12230,25 +12363,6 @@
       "serverless": {
         "stability": "experimental",
         "since": "9.1.0"
-      }
-    }
-  },
-  {
-    "id": "streams.put-streams-name-query",
-    "name": "put-streams-name-query",
-    "namespace": "streams",
-    "description": "Upsert query stream settings",
-    "namespaceFile": "streams.put-streams-name-query",
-    "destructive": false,
-    "readOnly": false,
-    "availability": {
-      "stack": {
-        "stability": "experimental",
-        "since": "9.4.0"
-      },
-      "serverless": {
-        "stability": "experimental",
-        "since": "9.4.0"
       }
     }
   },
@@ -12843,12 +12957,107 @@
     }
   },
   {
+    "id": "vega.delete-vega-id",
+    "name": "delete-vega-id",
+    "namespace": "vega",
+    "description": "Delete a Vega library item",
+    "namespaceFile": "vega.delete-vega-id",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "stable",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "stable",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "vega.get-vega",
+    "name": "get-vega",
+    "namespace": "vega",
+    "description": "List Vega library items",
+    "namespaceFile": "vega.get-vega",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "stability": "stable",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "stable",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "vega.get-vega-id",
+    "name": "get-vega-id",
+    "namespace": "vega",
+    "description": "Get a Vega library item",
+    "namespaceFile": "vega.get-vega-id",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "stability": "stable",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "stable",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "vega.post-vega",
+    "name": "post-vega",
+    "namespace": "vega",
+    "description": "Create a Vega library item",
+    "namespaceFile": "vega.post-vega",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "stable",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "stable",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "vega.put-vega-id",
+    "name": "put-vega-id",
+    "namespace": "vega",
+    "description": "Upsert a Vega library item",
+    "namespaceFile": "vega.put-vega-id",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "stable",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "stable",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
     "id": "visualizations.create-visualization",
     "name": "create-visualization",
     "namespace": "visualizations",
     "description": "Create visualization",
     "namespaceFile": "visualizations.create-visualization",
-    "destructive": true,
+    "destructive": false,
     "readOnly": false,
     "availability": {
       "stack": {
@@ -12922,7 +13131,7 @@
     "id": "visualizations.upsert-visualization",
     "name": "upsert-visualization",
     "namespace": "visualizations",
-    "description": "Update visualization",
+    "description": "Upsert visualization",
     "namespaceFile": "visualizations.upsert-visualization",
     "destructive": true,
     "readOnly": false,

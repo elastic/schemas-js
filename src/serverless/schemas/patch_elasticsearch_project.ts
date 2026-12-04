@@ -16,20 +16,21 @@ export const PatchElasticsearchProjectRequest = z.object({
   name: z.string().optional(),
   alias: z.string().optional(),
   search_lake: z.object({
-    search_power: z.number().optional(),
-    boost_window: z.number().optional()
-  }).optional(),
+    search_power: z.number().nullable().optional(),
+    boost_window: z.number().nullable().optional(),
+    min_search_vcu: z.number().nullable().optional()
+  }).nullable().optional(),
   traffic_filters: z.array(z.object({
     id: z.string()
-  })).optional(),
+  })).nullable().optional(),
   linked: z.object({
     projects: z.record(z.string(), z.object({
       type: z.enum(['elasticsearch', 'observability', 'security', 'vectordb'])
-    })).optional()
-  }).optional(),
+    }).nullable()).optional()
+  }).nullable().optional(),
   metadata: z.object({
-    tags: z.record(z.string(), z.string()).optional(),
-    annotations: z.record(z.string(), z.string()).optional()
+    tags: z.record(z.string(), z.string().nullable()).optional(),
+    annotations: z.record(z.string(), z.string().nullable()).optional()
   }).optional(),
   monitoring: z.object({
     logging: z.object({
@@ -41,10 +42,10 @@ export const PatchElasticsearchProjectRequest = z.object({
         enabled: z.boolean().optional(),
         ignore_filters: z.array(z.object({
           id: z.string()
-        })).optional()
-      }).optional()
-    }).optional()
-  }).optional()
+        })).nullable().optional()
+      }).nullable().optional()
+    }).nullable().optional()
+  }).nullable().optional()
 }).meta({ id: 'PatchElasticsearchProjectRequest' })
 export type PatchElasticsearchProjectRequest = z.infer<typeof PatchElasticsearchProjectRequest>
 
@@ -93,7 +94,8 @@ export const PatchElasticsearchProjectResponse = z.intersection(z.object({
   optimized_for: z.enum(['general_purpose', 'vector']),
   search_lake: z.object({
     search_power: z.number().optional(),
-    boost_window: z.number().optional()
+    boost_window: z.number().optional(),
+    min_search_vcu: z.number().optional()
   }).optional(),
   endpoints: z.object({
     elasticsearch: z.string(),

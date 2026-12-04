@@ -11,13 +11,7 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Security_Entity_Analytics_API_WatchlistObject } from './schemas/security.js'
-
-export const Security_Entity_Analytics_API_DateRange = z.object({
-  end: z.string(),
-  start: z.string()
-}).meta({ id: 'Security_Entity_Analytics_API_DateRange' })
-export type Security_Entity_Analytics_API_DateRange = z.infer<typeof Security_Entity_Analytics_API_DateRange>
+import { Security_Entity_Analytics_API_DateRange, Security_Entity_Analytics_API_WatchlistObject } from './schemas/security.js'
 
 export const Security_Entity_Analytics_API_EntitySourceType = z.enum(['index', 'entity_analytics_integration', 'store']).meta({ id: 'Security_Entity_Analytics_API_EntitySourceType' })
 export type Security_Entity_Analytics_API_EntitySourceType = z.infer<typeof Security_Entity_Analytics_API_EntitySourceType>
@@ -93,4 +87,5 @@ export const CreateWatchlistResponse = Security_Entity_Analytics_API_WatchlistOb
 })).meta({ id: 'CreateWatchlistResponse' })
 export type CreateWatchlistResponse = z.infer<typeof CreateWatchlistResponse>
 
+export { Security_Entity_Analytics_API_DateRange } from './schemas/security.js'
 export { Security_Entity_Analytics_API_WatchlistObject } from './schemas/security.js'

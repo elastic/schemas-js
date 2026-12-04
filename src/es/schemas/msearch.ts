@@ -6,12 +6,28 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
 
-import { ErrorCause, ExpandWildcards, Indices, ProjectRouting, Routing, SearchType, integer, long } from './_types.js'
-import { SearchResponseBody, SearchSearchRequestBody } from './search.js'
+import { ClusterStatistics, ErrorCause, ExpandWildcards, Id, Indices, Routing, ScrollId, SearchType, ShardStatistics, SuggestionName, double, integer, long } from './_types.js'
+import { SearchHitsMetadata, SearchProfile, SearchSearchRequestBody, SearchSuggest } from './search.js'
+
+export const ProjectRouting = z.string().meta({ id: 'ProjectRouting' })
+export type ProjectRouting = z.infer<typeof ProjectRouting>
 
 export const MsearchMultiSearchItem = z.object({
-  ...SearchResponseBody.shape,
-  status: z.lazy(() => integer).optional()
+  took: z.lazy(() => long).describe('The number of milliseconds it took Elasticsearch to run the request. This value is calculated by measuring the time elapsed between receipt of a request on the coordinating node and the time at which the coordinating node is ready to send the response. It includes: * Communication time between the coordinating node and data nodes * Time the request spends in the search thread pool, queued for execution * Actual run time It does not include: * Time needed to send the request to Elasticsearch * Time needed to serialize the JSON response * Time needed to send the response to a client'),
+  timed_out: z.boolean().describe('If `true`, the request timed out before completion; returned results may be partial or empty.'),
+  _shards: z.lazy(() => ShardStatistics).describe('A count of shards used for the request.'),
+  hits: z.lazy(() => SearchHitsMetadata).describe('The returned documents and metadata.'),
+  aggregations: z.any().optional(),
+  _clusters: z.lazy(() => ClusterStatistics).optional(),
+  fields: z.record(z.string(), z.any()).optional(),
+  max_score: z.lazy(() => double).optional(),
+  num_reduce_phases: z.lazy(() => long).optional(),
+  profile: z.lazy(() => SearchProfile).optional(),
+  pit_id: z.lazy(() => Id).describe('An updated identifier for the point-in-time that was searched. IMPORTANT: Each search request against a PIT returns in its response a `pit_id` field which may be different from the identifier you originally supplied. Always use the most recently-received PIT identifier for the next request. If you make concurrent search requests against the same PIT, Elasticsearch can return several different `pit_id` values in its responses. In that case, use any of these values for later requests, preferring more recently-received values whenever possible.').optional(),
+  _scroll_id: z.lazy(() => ScrollId).describe('The identifier for the search and its search context. You can use this scroll ID with the scroll API to retrieve the next batch of search results for the request. This property is returned only if the `scroll` query parameter is specified in the request.').optional(),
+  suggest: z.record(z.lazy(() => SuggestionName), z.array(z.lazy(() => SearchSuggest))).optional(),
+  terminated_early: z.boolean().optional(),
+  status: z.lazy(() => integer)
 }).meta({ id: 'MsearchMultiSearchItem' })
 export type MsearchMultiSearchItem = z.infer<typeof MsearchMultiSearchItem>
 

@@ -13,7 +13,6 @@
 import { z } from 'zod'
 
 export const PostStreamsNameForkRequest = z.object({
-  draft: z.boolean().optional(),
   status: z.enum(['enabled', 'disabled']).optional(),
   stream: z.object({
     name: z.string()

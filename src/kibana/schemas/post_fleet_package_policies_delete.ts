@@ -21,6 +21,9 @@ export type Kibana_HTTP_APIs_delete_package_policies_request = z.infer<typeof Ki
 
 export const Kibana_HTTP_APIs_delete_package_policies_response_item = z.object({
   body: z.object({
+    attributes: z.object({
+
+    }).passthrough().optional(),
     message: z.string()
   }).optional(),
   id: z.string(),

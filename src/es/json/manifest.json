@@ -7165,6 +7165,166 @@
     }
   },
   {
+    "id": "prometheus.label_values",
+    "name": "label-values",
+    "namespace": "prometheus",
+    "description": "Get Prometheus label values.\n\nGet the sorted deduplicated values of one label on the matching time series.\nLabel names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.\nAn unknown label returns an empty list.\nThe endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.",
+    "namespaceFile": "prometheus.label_values",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.labels",
+    "name": "labels",
+    "namespace": "prometheus",
+    "description": "Get Prometheus label names.\n\nGet the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
+    "namespaceFile": "prometheus.labels",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.metadata",
+    "name": "metadata",
+    "namespace": "prometheus",
+    "description": "Get Prometheus metric metadata.\n\nGet the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.",
+    "namespaceFile": "prometheus.metadata",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.5.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.query",
+    "name": "query",
+    "namespace": "prometheus",
+    "description": "Run a PromQL instant query.\n\nEvaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
+    "namespaceFile": "prometheus.query",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.query_exemplars",
+    "name": "query-exemplars",
+    "namespace": "prometheus",
+    "description": "Query Prometheus exemplars.\n\nGet the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
+    "namespaceFile": "prometheus.query_exemplars",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.7.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.query_range",
+    "name": "query-range",
+    "namespace": "prometheus",
+    "description": "Run a PromQL range query.\n\nEvaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
+    "namespaceFile": "prometheus.query_range",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.remote_write",
+    "name": "remote-write",
+    "namespace": "prometheus",
+    "description": "Ingest Prometheus remote write data.\n\nIndex Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.",
+    "namespaceFile": "prometheus.remote_write",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
+    "id": "prometheus.series",
+    "name": "series",
+    "namespace": "prometheus",
+    "description": "Find Prometheus series.\n\nGet the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.",
+    "namespaceFile": "prometheus.series",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "since": "9.4.0",
+        "stability": "tech_preview",
+        "visibility": "public"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "visibility": "public"
+      }
+    }
+  },
+  {
     "id": "prometheus.status_buildinfo",
     "name": "status-buildinfo",
     "namespace": "prometheus",

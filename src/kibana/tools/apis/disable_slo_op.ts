@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.disable-slo-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.disable-slo.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const disable_slo_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'disable-slo-op',
+    name: 'disable-slo',
     namespace: 'slo',
     description: 'Disable an SLO',
     method: 'POST',

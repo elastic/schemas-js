@@ -32,11 +32,9 @@ export const PutStreamsNameIngestRequest = z.object({
       }).optional()
     }),
     wired: z.object({
-      draft: z.boolean().optional(),
       fields: Kibana_HTTP_APIs_FieldDefinition,
       routing: z.array(z.object({
         destination: z.string(),
-        draft: z.boolean().optional(),
         status: z.enum(['enabled', 'disabled']).optional(),
         where: z.lazy(() => Kibana_HTTP_APIs_Condition)
       }))

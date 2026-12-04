@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../json/cluster.stats.request.json' with { type: 'json' }
 import type { EsApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const cluster_stats_definitions: EsApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const cluster_stats_definitions: EsApiDefinition[] = [
     path: '/_cluster/stats',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

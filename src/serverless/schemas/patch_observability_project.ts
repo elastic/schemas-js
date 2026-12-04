@@ -17,16 +17,16 @@ export const PatchObservabilityProjectRequest = z.object({
   alias: z.string().optional(),
   traffic_filters: z.array(z.object({
     id: z.string()
-  })).optional(),
+  })).nullable().optional(),
   linked: z.object({
     projects: z.record(z.string(), z.object({
       type: z.enum(['elasticsearch', 'observability', 'security', 'vectordb'])
-    })).optional()
-  }).optional(),
+    }).nullable()).optional()
+  }).nullable().optional(),
   product_tier: z.enum(['complete', 'logs_essentials']).optional(),
   metadata: z.object({
-    tags: z.record(z.string(), z.string()).optional(),
-    annotations: z.record(z.string(), z.string()).optional()
+    tags: z.record(z.string(), z.string().nullable()).optional(),
+    annotations: z.record(z.string(), z.string().nullable()).optional()
   }).optional(),
   monitoring: z.object({
     logging: z.object({
@@ -38,10 +38,10 @@ export const PatchObservabilityProjectRequest = z.object({
         enabled: z.boolean().optional(),
         ignore_filters: z.array(z.object({
           id: z.string()
-        })).optional()
-      }).optional()
-    }).optional()
-  }).optional()
+        })).nullable().optional()
+      }).nullable().optional()
+    }).nullable().optional()
+  }).nullable().optional()
 }).meta({ id: 'PatchObservabilityProjectRequest' })
 export type PatchObservabilityProjectRequest = z.infer<typeof PatchObservabilityProjectRequest>
 

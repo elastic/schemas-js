@@ -10,14 +10,14 @@
  */
 
 import type { JsonSchemaObject } from '../../../json-schema.ts'
-import _inputSchemaRaw from '../../../kibana/json/slo.bulk-delete-op.request.json' with { type: 'json' }
+import _inputSchemaRaw from '../../../kibana/json/slo.bulk-delete.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const bulk_delete_opDefinitions: KbApiDefinition[] = [
   {
-    name: 'bulk-delete-op',
+    name: 'bulk-delete',
     namespace: 'slo',
     description: 'Bulk delete SLO definitions and their associated summary and rollup data.',
     method: 'POST',

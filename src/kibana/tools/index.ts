@@ -547,6 +547,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/delete_url.ts') as Record<string, unknown>
       return mod['delete_urlDefinitions'] as KbApiDefinition[]
     }
+    case 'delete_vega_id': {
+      const mod = await import('./apis/delete_vega_id.ts') as Record<string, unknown>
+      return mod['delete_vega_idDefinitions'] as KbApiDefinition[]
+    }
     case 'delete_visualization': {
       const mod = await import('./apis/delete_visualization.ts') as Record<string, unknown>
       return mod['delete_visualizationDefinitions'] as KbApiDefinition[]
@@ -1339,6 +1343,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/get_markdowns_id.ts') as Record<string, unknown>
       return mod['get_markdowns_idDefinitions'] as KbApiDefinition[]
     }
+    case 'get_model_management_feature_settings': {
+      const mod = await import('./apis/get_model_management_feature_settings.ts') as Record<string, unknown>
+      return mod['get_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
+    }
     case 'get_notes': {
       const mod = await import('./apis/get_notes.ts') as Record<string, unknown>
       return mod['get_notesDefinitions'] as KbApiDefinition[]
@@ -1427,6 +1435,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/get_single_agent_configuration.ts') as Record<string, unknown>
       return mod['get_single_agent_configurationDefinitions'] as KbApiDefinition[]
     }
+    case 'get_slo_global_settings_op': {
+      const mod = await import('./apis/get_slo_global_settings_op.ts') as Record<string, unknown>
+      return mod['get_slo_global_settings_opDefinitions'] as KbApiDefinition[]
+    }
     case 'get_slo_op': {
       const mod = await import('./apis/get_slo_op.ts') as Record<string, unknown>
       return mod['get_slo_opDefinitions'] as KbApiDefinition[]
@@ -1462,10 +1474,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'get_streams_name_ingest': {
       const mod = await import('./apis/get_streams_name_ingest.ts') as Record<string, unknown>
       return mod['get_streams_name_ingestDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_streams_name_query': {
-      const mod = await import('./apis/get_streams_name_query.ts') as Record<string, unknown>
-      return mod['get_streams_name_queryDefinitions'] as KbApiDefinition[]
     }
     case 'get_streams_streamname_attachments': {
       const mod = await import('./apis/get_streams_streamname_attachments.ts') as Record<string, unknown>
@@ -1506,6 +1514,14 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'get_url': {
       const mod = await import('./apis/get_url.ts') as Record<string, unknown>
       return mod['get_urlDefinitions'] as KbApiDefinition[]
+    }
+    case 'get_vega': {
+      const mod = await import('./apis/get_vega.ts') as Record<string, unknown>
+      return mod['get_vegaDefinitions'] as KbApiDefinition[]
+    }
+    case 'get_vega_id': {
+      const mod = await import('./apis/get_vega_id.ts') as Record<string, unknown>
+      return mod['get_vega_idDefinitions'] as KbApiDefinition[]
     }
     case 'get_visualization': {
       const mod = await import('./apis/get_visualization.ts') as Record<string, unknown>
@@ -2079,6 +2095,18 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/post_context_engine_ai_index_query.ts') as Record<string, unknown>
       return mod['post_context_engine_ai_index_queryDefinitions'] as KbApiDefinition[]
     }
+    case 'post_context_engine_memory_forget': {
+      const mod = await import('./apis/post_context_engine_memory_forget.ts') as Record<string, unknown>
+      return mod['post_context_engine_memory_forgetDefinitions'] as KbApiDefinition[]
+    }
+    case 'post_context_engine_memory_remember': {
+      const mod = await import('./apis/post_context_engine_memory_remember.ts') as Record<string, unknown>
+      return mod['post_context_engine_memory_rememberDefinitions'] as KbApiDefinition[]
+    }
+    case 'post_context_engine_memory_save_event': {
+      const mod = await import('./apis/post_context_engine_memory_save_event.ts') as Record<string, unknown>
+      return mod['post_context_engine_memory_save_eventDefinitions'] as KbApiDefinition[]
+    }
     case 'post_data_views_v2': {
       const mod = await import('./apis/post_data_views_v2.ts') as Record<string, unknown>
       return mod['post_data_views_v2Definitions'] as KbApiDefinition[]
@@ -2535,6 +2563,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/post_url.ts') as Record<string, unknown>
       return mod['post_urlDefinitions'] as KbApiDefinition[]
     }
+    case 'post_vega': {
+      const mod = await import('./apis/post_vega.ts') as Record<string, unknown>
+      return mod['post_vegaDefinitions'] as KbApiDefinition[]
+    }
     case 'post_workflows': {
       const mod = await import('./apis/post_workflows.ts') as Record<string, unknown>
       return mod['post_workflowsDefinitions'] as KbApiDefinition[]
@@ -2731,6 +2763,14 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/put_markdowns_id.ts') as Record<string, unknown>
       return mod['put_markdowns_idDefinitions'] as KbApiDefinition[]
     }
+    case 'put_model_management_feature_settings': {
+      const mod = await import('./apis/put_model_management_feature_settings.ts') as Record<string, unknown>
+      return mod['put_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'put_model_management_feature_settings_feature_id': {
+      const mod = await import('./apis/put_model_management_feature_settings_feature_id.ts') as Record<string, unknown>
+      return mod['put_model_management_feature_settings_feature_idDefinitions'] as KbApiDefinition[]
+    }
     case 'put_parameter': {
       const mod = await import('./apis/put_parameter.ts') as Record<string, unknown>
       return mod['put_parameterDefinitions'] as KbApiDefinition[]
@@ -2799,10 +2839,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/put_streams_name_ingest.ts') as Record<string, unknown>
       return mod['put_streams_name_ingestDefinitions'] as KbApiDefinition[]
     }
-    case 'put_streams_name_query': {
-      const mod = await import('./apis/put_streams_name_query.ts') as Record<string, unknown>
-      return mod['put_streams_name_queryDefinitions'] as KbApiDefinition[]
-    }
     case 'put_streams_streamname_attachments_attachmenttype_attachmentid': {
       const mod = await import('./apis/put_streams_streamname_attachments_attachmenttype_attachmentid.ts') as Record<string, unknown>
       return mod['put_streams_streamname_attachments_attachmenttype_attachmentidDefinitions'] as KbApiDefinition[]
@@ -2822,6 +2858,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'put_uptime_settings': {
       const mod = await import('./apis/put_uptime_settings.ts') as Record<string, unknown>
       return mod['put_uptime_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'put_vega_id': {
+      const mod = await import('./apis/put_vega_id.ts') as Record<string, unknown>
+      return mod['put_vega_idDefinitions'] as KbApiDefinition[]
     }
     case 'put_workflows_managed_workflow_id': {
       const mod = await import('./apis/put_workflows_managed_workflow_id.ts') as Record<string, unknown>
@@ -3078,6 +3118,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'update_runtime_field_default': {
       const mod = await import('./apis/update_runtime_field_default.ts') as Record<string, unknown>
       return mod['update_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'update_slo_global_settings_op': {
+      const mod = await import('./apis/update_slo_global_settings_op.ts') as Record<string, unknown>
+      return mod['update_slo_global_settings_opDefinitions'] as KbApiDefinition[]
     }
     case 'update_slo_op': {
       const mod = await import('./apis/update_slo_op.ts') as Record<string, unknown>

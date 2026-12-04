@@ -13,24 +13,6 @@
 import { z } from 'zod'
 import { Kibana_HTTP_APIs_ClassicFieldDefinition, Kibana_HTTP_APIs_Condition, Kibana_HTTP_APIs_FailureStore, Kibana_HTTP_APIs_FieldDefinition, Kibana_HTTP_APIs_IngestStreamLifecycle, Kibana_HTTP_APIs_StreamlangStep } from './schemas/kibana.js'
 
-export const Kibana_HTTP_APIs_QueryStreamUpsertRequest = z.object({
-  dashboards: z.array(z.string()),
-  rules: z.array(z.string()),
-  stream: z.object({
-    description: z.string(),
-    field_descriptions: z.record(z.string(), z.string()).optional(),
-    query: z.object({
-      esql: z.string(),
-      view: z.string()
-    }),
-    query_streams: z.array(z.object({
-      name: z.string()
-    })).optional(),
-    type: z.enum(['query'])
-  })
-}).meta({ id: 'Kibana_HTTP_APIs_QueryStreamUpsertRequest' })
-export type Kibana_HTTP_APIs_QueryStreamUpsertRequest = z.infer<typeof Kibana_HTTP_APIs_QueryStreamUpsertRequest>
-
 export const Kibana_HTTP_APIs_ClassicStreamUpsertRequest: z.ZodTypeAny = z.object({
   dashboards: z.array(z.string()),
   rules: z.array(z.string()),
@@ -90,11 +72,9 @@ export const Kibana_HTTP_APIs_WiredStreamUpsertRequest: z.ZodTypeAny = z.object(
         }).optional()
       }),
       wired: z.object({
-        draft: z.boolean().optional(),
         fields: Kibana_HTTP_APIs_FieldDefinition,
         routing: z.array(z.object({
           destination: z.string(),
-          draft: z.boolean().optional(),
           status: z.enum(['enabled', 'disabled']).optional(),
           where: z.lazy(() => Kibana_HTTP_APIs_Condition)
         }))
@@ -108,7 +88,7 @@ export const Kibana_HTTP_APIs_WiredStreamUpsertRequest: z.ZodTypeAny = z.object(
 }).meta({ id: 'Kibana_HTTP_APIs_WiredStreamUpsertRequest' })
 export type Kibana_HTTP_APIs_WiredStreamUpsertRequest = z.infer<typeof Kibana_HTTP_APIs_WiredStreamUpsertRequest>
 
-export const Kibana_HTTP_APIs_StreamUpsertRequest: z.ZodTypeAny = z.union([Kibana_HTTP_APIs_WiredStreamUpsertRequest, Kibana_HTTP_APIs_ClassicStreamUpsertRequest, Kibana_HTTP_APIs_QueryStreamUpsertRequest]).meta({ id: 'Kibana_HTTP_APIs_StreamUpsertRequest' })
+export const Kibana_HTTP_APIs_StreamUpsertRequest: z.ZodTypeAny = z.union([Kibana_HTTP_APIs_WiredStreamUpsertRequest, Kibana_HTTP_APIs_ClassicStreamUpsertRequest]).meta({ id: 'Kibana_HTTP_APIs_StreamUpsertRequest' })
 export type Kibana_HTTP_APIs_StreamUpsertRequest = z.infer<typeof Kibana_HTTP_APIs_StreamUpsertRequest>
 
 export { Kibana_HTTP_APIs_StreamlangStep } from './schemas/kibana.js'

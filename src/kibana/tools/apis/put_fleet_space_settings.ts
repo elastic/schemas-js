@@ -22,7 +22,7 @@ export const put_fleet_space_settingsDefinitions: KbApiDefinition[] = [
     description: 'Create space settings',
     method: 'PUT',
     path: '/api/fleet/space_settings',
-    destructive: true,
+    destructive: false,
     readOnly: false,
     input: _inputSchema,
   },

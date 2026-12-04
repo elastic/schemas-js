@@ -44,7 +44,13 @@ export const Security_Osquery_API_UpdatePacksResponse = z.object({
     updated_by: z.string().nullable().optional(),
     updated_by_profile_uid: z.string().optional(),
     version: z.number().optional()
-  }).optional()
+  }).optional(),
+  warnings: z.array(z.object({
+    additional_policy_ids: z.array(z.string()),
+    code: z.enum(['shared_integration_overdelivery']),
+    package_policy_id: z.string(),
+    package_policy_name: z.string()
+  })).optional()
 }).meta({ id: 'Security_Osquery_API_UpdatePacksResponse' })
 export type Security_Osquery_API_UpdatePacksResponse = z.infer<typeof Security_Osquery_API_UpdatePacksResponse>
 

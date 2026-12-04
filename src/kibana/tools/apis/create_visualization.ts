@@ -22,7 +22,7 @@ export const create_visualizationDefinitions: KbApiDefinition[] = [
     description: 'Create visualization',
     method: 'POST',
     path: '/api/visualizations',
-    destructive: true,
+    destructive: false,
     readOnly: false,
     input: _inputSchema,
   },

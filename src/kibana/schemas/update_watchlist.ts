@@ -11,9 +11,19 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
+import { Security_Entity_Analytics_API_DateRange } from './schemas/security.js'
 
 export const UpdateWatchlistRequest = z.object({
   description: z.string().optional(),
+  entitySources: z.array(z.object({
+    enabled: z.boolean().optional(),
+    identifierField: z.string().optional(),
+    indexPattern: z.string().optional(),
+    name: z.string(),
+    queryRule: z.string().optional(),
+    range: Security_Entity_Analytics_API_DateRange.optional(),
+    type: z.enum(['index', 'store'])
+  })).optional(),
   managed: z.boolean().optional(),
   name: z.string(),
   riskModifier: z.number()
@@ -21,3 +31,4 @@ export const UpdateWatchlistRequest = z.object({
 export type UpdateWatchlistRequest = z.infer<typeof UpdateWatchlistRequest>
 
 export { Security_Entity_Analytics_API_WatchlistObject } from './schemas/security.js'
+export { Security_Entity_Analytics_API_DateRange } from './schemas/security.js'

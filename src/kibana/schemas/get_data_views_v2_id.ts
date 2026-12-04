@@ -31,6 +31,7 @@ export type GetDataViewsV2IdResponse = z.infer<typeof GetDataViewsV2IdResponse>
 
 export { Kibana_HTTP_APIs_kbn_saved_data_view_spec_with_scripted_fields_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_time_field_schema } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_kbn_data_view_spaces_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_saved_scripted_field_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_runtime_field_popularity } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_field_format } from './schemas/kibana.js'

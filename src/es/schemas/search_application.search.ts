@@ -22,5 +22,5 @@ export const SearchApplicationSearchRequest = z.object({
 }).meta({ id: 'SearchApplicationSearchRequest' })
 export type SearchApplicationSearchRequest = z.infer<typeof SearchApplicationSearchRequest>
 
-export const SearchApplicationSearchResponse = SearchResponseBody.meta({ id: 'SearchApplicationSearchResponse' })
+export const SearchApplicationSearchResponse = z.lazy(() => SearchResponseBody).meta({ id: 'SearchApplicationSearchResponse' })
 export type SearchApplicationSearchResponse = z.infer<typeof SearchApplicationSearchResponse>

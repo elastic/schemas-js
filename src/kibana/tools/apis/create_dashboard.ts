@@ -22,7 +22,7 @@ export const create_dashboardDefinitions: KbApiDefinition[] = [
     description: 'Create a dashboard',
     method: 'POST',
     path: '/api/dashboards',
-    destructive: true,
+    destructive: false,
     readOnly: false,
     input: _inputSchema,
   },

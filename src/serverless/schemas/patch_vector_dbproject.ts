@@ -16,19 +16,19 @@ export const PatchVectorDBProjectRequest = z.object({
   name: z.string().optional(),
   alias: z.string().optional(),
   search_lake: z.object({
-    search_power: z.number().optional()
-  }).optional(),
+    search_power: z.number().nullable().optional()
+  }).nullable().optional(),
   traffic_filters: z.array(z.object({
     id: z.string()
-  })).optional(),
+  })).nullable().optional(),
   linked: z.object({
     projects: z.record(z.string(), z.object({
       type: z.enum(['elasticsearch', 'observability', 'security', 'vectordb'])
-    })).optional()
-  }).optional(),
+    }).nullable()).optional()
+  }).nullable().optional(),
   metadata: z.object({
-    tags: z.record(z.string(), z.string()).optional(),
-    annotations: z.record(z.string(), z.string()).optional()
+    tags: z.record(z.string(), z.string().nullable()).optional(),
+    annotations: z.record(z.string(), z.string().nullable()).optional()
   }).optional(),
   monitoring: z.object({
     logging: z.object({
@@ -40,10 +40,10 @@ export const PatchVectorDBProjectRequest = z.object({
         enabled: z.boolean().optional(),
         ignore_filters: z.array(z.object({
           id: z.string()
-        })).optional()
-      }).optional()
-    }).optional()
-  }).optional()
+        })).nullable().optional()
+      }).nullable().optional()
+    }).nullable().optional()
+  }).nullable().optional()
 }).meta({ id: 'PatchVectorDBProjectRequest' })
 export type PatchVectorDBProjectRequest = z.infer<typeof PatchVectorDBProjectRequest>
 

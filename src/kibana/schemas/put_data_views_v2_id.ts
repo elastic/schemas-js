@@ -11,7 +11,7 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Kibana_HTTP_APIs_kbn_field_filters_schema, Kibana_HTTP_APIs_kbn_index_pattern_schema, Kibana_HTTP_APIs_kbn_saved_data_view_spec_with_scripted_fields_schema, Kibana_HTTP_APIs_kbn_saved_field_settings_entry, Kibana_HTTP_APIs_kbn_time_field_schema } from './schemas/kibana.js'
+import { Kibana_HTTP_APIs_kbn_data_view_spaces_schema, Kibana_HTTP_APIs_kbn_field_filters_schema, Kibana_HTTP_APIs_kbn_index_pattern_schema, Kibana_HTTP_APIs_kbn_saved_data_view_spec_with_scripted_fields_schema, Kibana_HTTP_APIs_kbn_saved_field_settings_entry, Kibana_HTTP_APIs_kbn_time_field_schema } from './schemas/kibana.js'
 
 export const PutDataViewsV2IdRequest = z.object({
   allow_hidden_indices: z.boolean().optional(),
@@ -19,6 +19,7 @@ export const PutDataViewsV2IdRequest = z.object({
   field_settings: z.record(z.string(), Kibana_HTTP_APIs_kbn_saved_field_settings_entry).optional(),
   index_pattern: Kibana_HTTP_APIs_kbn_index_pattern_schema,
   name: z.string().optional(),
+  spaces: Kibana_HTTP_APIs_kbn_data_view_spaces_schema.optional(),
   time_field: Kibana_HTTP_APIs_kbn_time_field_schema.optional()
 }).meta({ id: 'PutDataViewsV2IdRequest' })
 export type PutDataViewsV2IdRequest = z.infer<typeof PutDataViewsV2IdRequest>
@@ -57,6 +58,7 @@ export type PutDataViewsV2IdResponse201 = z.infer<typeof PutDataViewsV2IdRespons
 
 export { Kibana_HTTP_APIs_kbn_saved_data_view_spec_with_scripted_fields_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_time_field_schema } from './schemas/kibana.js'
+export { Kibana_HTTP_APIs_kbn_data_view_spaces_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_saved_scripted_field_schema } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_runtime_field_popularity } from './schemas/kibana.js'
 export { Kibana_HTTP_APIs_kbn_field_format } from './schemas/kibana.js'

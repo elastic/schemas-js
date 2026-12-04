@@ -250,6 +250,39 @@ export const XpackUsageEql = z.object({
 }).meta({ id: 'XpackUsageEql' })
 export type XpackUsageEql = z.infer<typeof XpackUsageEql>
 
+export const XpackUsageEsqlQueries = z.object({
+  total: z.lazy(() => long).describe('Number of queries run by this client type.'),
+  failed: z.lazy(() => long).describe('Number of queries from this client type that failed.')
+}).meta({ id: 'XpackUsageEsqlQueries' })
+export type XpackUsageEsqlQueries = z.infer<typeof XpackUsageEsqlQueries>
+
+export const XpackUsageEsqlTook = z.object({
+  lt_10ms: z.lazy(() => long).describe('Queries that took less than 10 milliseconds.'),
+  lt_100ms: z.lazy(() => long).describe('Queries that took at least 10 milliseconds and less than 100 milliseconds.'),
+  lt_1s: z.lazy(() => long).describe('Queries that took at least 100 milliseconds and less than 1 second.'),
+  lt_10s: z.lazy(() => long).describe('Queries that took at least 1 second and less than 10 seconds.'),
+  lt_1m: z.lazy(() => long).describe('Queries that took at least 10 seconds and less than 1 minute.'),
+  lt_10m: z.lazy(() => long).describe('Queries that took at least 1 minute and less than 10 minutes.'),
+  lt_1h: z.lazy(() => long).describe('Queries that took at least 10 minutes and less than 1 hour.'),
+  lt_10h: z.lazy(() => long).describe('Queries that took at least 1 hour and less than 10 hours.'),
+  lt_1d: z.lazy(() => long).describe('Queries that took at least 10 hours and less than 1 day.'),
+  gt_1d: z.lazy(() => long).describe('Queries that took 1 day or more.')
+}).meta({ id: 'XpackUsageEsqlTook' })
+export type XpackUsageEsqlTook = z.infer<typeof XpackUsageEsqlTook>
+
+export const XpackUsageEsql = z.object({
+  ...XpackUsageBase.shape,
+  features: z.record(z.string(), z.lazy(() => long)).describe('Per-feature usage counters, keyed by ES|QL source command or language feature (for example `where`, `sort`, `stats`, `lookup_join`). Each value counts how many queries used that feature. Every known feature has an entry; unused features report 0.'),
+  queries: z.record(z.string(), XpackUsageEsqlQueries).describe('Query counters keyed by client type, plus an `_all` entry that aggregates every client type. Currently all queries are recorded under `rest`, so `kibana` is always 0; `_all` holds the total.'),
+  functions: z.record(z.string(), z.lazy(() => long)).describe('Per-function usage counters, keyed by ES|QL function name (for example `max`, `coalesce`, `to_long`). Each value counts how many queries used that function. Every registered function has an entry; unused functions report 0.'),
+  settings: z.record(z.string(), z.lazy(() => long)).describe('Per-setting usage counters, keyed by ES|QL query setting name (for example `time_zone`, `unmapped_fields`). Each value counts how many queries supplied that setting, either in the request body or with `SET` in the query. A setting supplied both ways is counted once.'),
+  took: XpackUsageEsqlTook.describe('Histogram of query execution times. Each query is counted in exactly one bucket, the one its `took` time falls in.'),
+  resolved_settings: z.record(z.string(), z.record(z.string(), z.lazy(() => long))).describe('Per-setting usage counters broken down by the setting\'s effective value in each query, whether the query supplied it or used the default. Keyed by ES|QL query setting name. Each value maps a value category to a count.'),
+  view_settings: z.record(z.string(), z.lazy(() => long)).describe('Like `settings`, but counts the settings set inside the definitions of the views a query uses. Counted separately from the query\'s own settings.'),
+  view_resolved_settings: z.record(z.string(), z.record(z.string(), z.lazy(() => long))).describe('Like `resolved_settings`, but for the views a query uses: counts the effective value of each setting in the view definitions, whether a view set it or used the default. Counted separately from the query\'s own settings.')
+}).meta({ id: 'XpackUsageEsql' })
+export type XpackUsageEsql = z.infer<typeof XpackUsageEsql>
+
 export const XpackUsageEsqlLoggingConfig = z.object({
   enabled: z.boolean().describe('Whether ES|QL query logging is enabled.'),
   user: z.boolean().describe('Whether user information is included in the ES|QL query log.'),
@@ -327,7 +360,7 @@ export const XpackUsageIndexModeUsage = z.object({
   num_docs: z.lazy(() => long).describe('The number of documents in the indices in this index mode.'),
   size_in_bytes: z.lazy(() => long).describe('The size of the indices in this index mode, in bytes.'),
   data_streams_count: z.lazy(() => long).describe('The number of data streams in this index mode.'),
-  data_streams_managed_by_ilm: z.lazy(() => long).describe('The number of data streams in this index mode that are managed by index lifecycle management.'),
+  data_streams_managed_by_ilm: z.lazy(() => long).describe('The number of data streams in this index mode that are managed by index lifecycle management.').optional(),
   data_streams_managed_by_dlm: z.lazy(() => long).describe('The number of data streams in this index mode that are managed by data stream lifecycle.')
 }).meta({ id: 'XpackUsageIndexModeUsage' })
 export type XpackUsageIndexModeUsage = z.infer<typeof XpackUsageIndexModeUsage>
@@ -673,6 +706,7 @@ export const XpackUsageResponse = z.object({
   data_tiers: XpackUsageDataTiers,
   enrich: XpackUsageBase.optional(),
   eql: XpackUsageEql,
+  esql: XpackUsageEsql,
   flattened: XpackUsageFlattened.optional(),
   graph: XpackUsageBase,
   health_api: XpackUsageHealthStatistics.optional(),
