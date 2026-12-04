@@ -36,4 +36,4 @@ Write one conventional commit message per distinct change. Name the API (e.g. `d
 
 Update the PR by passing its number as `pull_request_number`:
 
-The PR title should be replaced in its entirety with the most severe conventional commit message (a single line, no body). The PR description should consist of every other conventional commit message, most severe first, with a blank line between each and nothing else: no heading, no list markers, no summary prose. If the only change is an automated no-op or formatting, use `chore: regenerate API schemas` as the title and leave the description empty.
+The PR title must always be exactly `chore: apply latest specification changes`. The PR description should consist of every conventional commit message, most severe first, with a blank line between each and nothing else: no heading, no list markers, no summary prose. If the only change is an automated no-op or formatting, leave the description empty.
