@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.14.0](https://github.com/elastic/schemas-js/compare/v0.13.0...v0.14.0) (2026-12-07)
+
+
+### Features
+
+* add autoops schemas ([#152](https://github.com/elastic/schemas-js/issues/152)) ([bae94d4](https://github.com/elastic/schemas-js/commit/bae94d46817305f1e2bbc99e9bc638f1ff552490))
+* **es:** accept a single string, not just an array, for the common_grams filter's common_words and the elision filter's articles ([c7bdce4](https://github.com/elastic/schemas-js/commit/c7bdce409881a6a14c1eb3271adb5fc334e52378))
+* **es:** add case-insensitive stopwords_case option, a new ukrainian analyzer, and Kuromoji user-dictionary options to analysis schemas ([c7bdce4](https://github.com/elastic/schemas-js/commit/c7bdce409881a6a14c1eb3271adb5fc334e52378))
+* **kibana:** add an optional debug object (breakpoints, enabled) to workflow test requests ([c7bdce4](https://github.com/elastic/schemas-js/commit/c7bdce409881a6a14c1eb3271adb5fc334e52378))
+* **kibana:** add dedicated "pinned" control schemas for dashboard options-list and range-slider controls, used by the dashboard controls group config ([c7bdce4](https://github.com/elastic/schemas-js/commit/c7bdce409881a6a14c1eb3271adb5fc334e52378))
+
+
+### Bug Fixes
+
+* **es:** clarify that the Prometheus query exemplars index parameter also scopes matching exemplars-* data streams ([c7bdce4](https://github.com/elastic/schemas-js/commit/c7bdce409881a6a14c1eb3271adb5fc334e52378))
+
 ## [0.13.0](https://github.com/elastic/schemas-js/compare/v0.12.0...v0.13.0) (2026-12-04)
 
 
