@@ -79,6 +79,7 @@ const PRESERVE = new Set([
   join(srcDir, 'kibana', 'tools', 'types.ts'),
   join(srcDir, 'cloud', 'tools', 'types.ts'),
   join(srcDir, 'serverless', 'tools', 'types.ts'),
+  join(srcDir, 'auto-ops', 'tools', 'types.ts'),
   join(srcDir, 'registry.ts'),
 ])
 
@@ -174,6 +175,27 @@ const generators = [
     npmScript: 'json-schema-serverless',
     outputSubdir: join('json-schema', 'serverless'),
     srcSubdir: join('serverless', 'json'),
+    lint: false,
+    jsonManifest: true,
+  },
+  // json-schema-auto-ops runs `npm run clean`. Keep it last.
+  {
+    name: 'Zod: AutoOps',
+    npmScript: 'zod-auto-ops',
+    outputSubdir: 'auto-ops',
+    srcSubdir: join('auto-ops', 'schemas'),
+  },
+  {
+    name: 'AB tools: AutoOps',
+    npmScript: 'ab-tools-auto-ops',
+    outputSubdir: join('ab-tools', 'auto-ops'),
+    srcSubdir: join('auto-ops', 'tools'),
+  },
+  {
+    name: 'JSON Schema: AutoOps',
+    npmScript: 'json-schema-auto-ops',
+    outputSubdir: join('json-schema', 'auto-ops'),
+    srcSubdir: join('auto-ops', 'json'),
     lint: false,
     jsonManifest: true,
   },

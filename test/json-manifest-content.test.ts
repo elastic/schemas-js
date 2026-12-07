@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const srcDir = join(fileURLToPath(import.meta.url), '..', '..', 'src')
-const categories = ['es', 'kibana', 'cloud', 'serverless']
+const categories = ['es', 'kibana', 'cloud', 'serverless', 'auto-ops']
 
 for (const category of categories) {
   const manifestPath = join(srcDir, category, 'json', 'manifest.json')
