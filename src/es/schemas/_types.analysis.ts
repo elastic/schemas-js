@@ -38,7 +38,8 @@ export const AnalysisFingerprintAnalyzer = z.object({
   max_output_size: z.lazy(() => integer).describe('The maximum token size to emit. Tokens larger than this size will be discarded. Defaults to `255`').optional(),
   separator: z.string().describe('The character to use to concatenate the terms. Defaults to a space.').optional(),
   stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
-  stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
+  stopwords_path: z.string().describe('The path to a file containing stop words.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisFingerprintAnalyzer' })
 export type AnalysisFingerprintAnalyzer = z.infer<typeof AnalysisFingerprintAnalyzer>
 
@@ -67,7 +68,8 @@ export const AnalysisPatternAnalyzer = z.object({
   lowercase: z.boolean().describe('Should terms be lowercased or not. Defaults to `true`.').optional(),
   pattern: z.string().describe('A Java regular expression. Defaults to `W+`.').optional(),
   stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
-  stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
+  stopwords_path: z.string().describe('The path to a file containing stop words.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisPatternAnalyzer' })
 export type AnalysisPatternAnalyzer = z.infer<typeof AnalysisPatternAnalyzer>
 
@@ -81,7 +83,8 @@ export const AnalysisStandardAnalyzer = z.object({
   type: z.literal('standard'),
   max_token_length: z.lazy(() => integer).describe('The maximum token length. If a token is seen that exceeds this length then it is split at `max_token_length` intervals. Defaults to `255`.').optional(),
   stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
-  stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
+  stopwords_path: z.string().describe('The path to a file containing stop words.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisStandardAnalyzer' })
 export type AnalysisStandardAnalyzer = z.infer<typeof AnalysisStandardAnalyzer>
 
@@ -89,7 +92,8 @@ export const AnalysisStopAnalyzer = z.object({
   type: z.literal('stop'),
   version: z.lazy(() => VersionString).optional(),
   stopwords: AnalysisStopWords.describe('A pre-defined stop words list like `_english_` or an array containing a list of stop words. Defaults to `_none_`.').optional(),
-  stopwords_path: z.string().describe('The path to a file containing stop words.').optional()
+  stopwords_path: z.string().describe('The path to a file containing stop words.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisStopAnalyzer' })
 export type AnalysisStopAnalyzer = z.infer<typeof AnalysisStopAnalyzer>
 
@@ -126,8 +130,13 @@ export type AnalysisKuromojiTokenizationMode = z.infer<typeof AnalysisKuromojiTo
 
 export const AnalysisKuromojiAnalyzer = z.object({
   type: z.literal('kuromoji'),
+  user_dictionary_rules: z.array(z.string()).describe('User dictionary rules, as an inline alternative to `user_dictionary`. The two can\'t be used together.').optional(),
+  lenient: z.boolean().describe('If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.').optional(),
   mode: AnalysisKuromojiTokenizationMode.optional(),
-  user_dictionary: z.string().optional()
+  user_dictionary: z.string().optional(),
+  stopwords: AnalysisStopWords.describe('A predefined stop words list like `_english_`, or an array of stop words. Defaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`. The `_japanese_` list is only available on the `ja_stop` token filter.').optional(),
+  stopwords_path: z.string().describe('The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisKuromojiAnalyzer' })
 export type AnalysisKuromojiAnalyzer = z.infer<typeof AnalysisKuromojiAnalyzer>
 
@@ -148,7 +157,8 @@ export const AnalysisSnowballAnalyzer = z.object({
   type: z.literal('snowball'),
   version: z.lazy(() => VersionString).optional(),
   language: AnalysisSnowballLanguage,
-  stopwords: AnalysisStopWords.optional()
+  stopwords: AnalysisStopWords.optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisSnowballAnalyzer' })
 export type AnalysisSnowballAnalyzer = z.infer<typeof AnalysisSnowballAnalyzer>
 
@@ -156,6 +166,7 @@ export const AnalysisArabicAnalyzer = z.object({
   type: z.literal('arabic'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisArabicAnalyzer' })
 export type AnalysisArabicAnalyzer = z.infer<typeof AnalysisArabicAnalyzer>
@@ -164,6 +175,7 @@ export const AnalysisArmenianAnalyzer = z.object({
   type: z.literal('armenian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisArmenianAnalyzer' })
 export type AnalysisArmenianAnalyzer = z.infer<typeof AnalysisArmenianAnalyzer>
@@ -172,6 +184,7 @@ export const AnalysisBasqueAnalyzer = z.object({
   type: z.literal('basque'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBasqueAnalyzer' })
 export type AnalysisBasqueAnalyzer = z.infer<typeof AnalysisBasqueAnalyzer>
@@ -180,6 +193,7 @@ export const AnalysisBengaliAnalyzer = z.object({
   type: z.literal('bengali'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBengaliAnalyzer' })
 export type AnalysisBengaliAnalyzer = z.infer<typeof AnalysisBengaliAnalyzer>
@@ -187,7 +201,8 @@ export type AnalysisBengaliAnalyzer = z.infer<typeof AnalysisBengaliAnalyzer>
 export const AnalysisBrazilianAnalyzer = z.object({
   type: z.literal('brazilian'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisBrazilianAnalyzer' })
 export type AnalysisBrazilianAnalyzer = z.infer<typeof AnalysisBrazilianAnalyzer>
 
@@ -195,6 +210,7 @@ export const AnalysisBulgarianAnalyzer = z.object({
   type: z.literal('bulgarian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisBulgarianAnalyzer' })
 export type AnalysisBulgarianAnalyzer = z.infer<typeof AnalysisBulgarianAnalyzer>
@@ -203,21 +219,27 @@ export const AnalysisCatalanAnalyzer = z.object({
   type: z.literal('catalan'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisCatalanAnalyzer' })
 export type AnalysisCatalanAnalyzer = z.infer<typeof AnalysisCatalanAnalyzer>
 
+/**
+ * A legacy analyzer that Elasticsearch keeps for backward compatibility.
+ * It behaves like the `standard` analyzer with English stop words and ignores its settings.
+ */
 export const AnalysisChineseAnalyzer = z.object({
   type: z.literal('chinese'),
-  stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords: AnalysisStopWords.describe('Ignored by Elasticsearch. The analyzer always uses the English stop words.').optional(),
+  stopwords_path: z.string().describe('Ignored by Elasticsearch. The analyzer always uses the English stop words.').optional()
 }).meta({ id: 'AnalysisChineseAnalyzer' })
 export type AnalysisChineseAnalyzer = z.infer<typeof AnalysisChineseAnalyzer>
 
 export const AnalysisCjkAnalyzer = z.object({
   type: z.literal('cjk'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisCjkAnalyzer' })
 export type AnalysisCjkAnalyzer = z.infer<typeof AnalysisCjkAnalyzer>
 
@@ -225,6 +247,7 @@ export const AnalysisCzechAnalyzer = z.object({
   type: z.literal('czech'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisCzechAnalyzer' })
 export type AnalysisCzechAnalyzer = z.infer<typeof AnalysisCzechAnalyzer>
@@ -232,7 +255,8 @@ export type AnalysisCzechAnalyzer = z.infer<typeof AnalysisCzechAnalyzer>
 export const AnalysisDanishAnalyzer = z.object({
   type: z.literal('danish'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisDanishAnalyzer' })
 export type AnalysisDanishAnalyzer = z.infer<typeof AnalysisDanishAnalyzer>
 
@@ -240,6 +264,7 @@ export const AnalysisDutchAnalyzer = z.object({
   type: z.literal('dutch'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisDutchAnalyzer' })
 export type AnalysisDutchAnalyzer = z.infer<typeof AnalysisDutchAnalyzer>
@@ -248,6 +273,7 @@ export const AnalysisEnglishAnalyzer = z.object({
   type: z.literal('english'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisEnglishAnalyzer' })
 export type AnalysisEnglishAnalyzer = z.infer<typeof AnalysisEnglishAnalyzer>
@@ -255,7 +281,8 @@ export type AnalysisEnglishAnalyzer = z.infer<typeof AnalysisEnglishAnalyzer>
 export const AnalysisEstonianAnalyzer = z.object({
   type: z.literal('estonian'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisEstonianAnalyzer' })
 export type AnalysisEstonianAnalyzer = z.infer<typeof AnalysisEstonianAnalyzer>
 
@@ -263,6 +290,7 @@ export const AnalysisFinnishAnalyzer = z.object({
   type: z.literal('finnish'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisFinnishAnalyzer' })
 export type AnalysisFinnishAnalyzer = z.infer<typeof AnalysisFinnishAnalyzer>
@@ -271,6 +299,7 @@ export const AnalysisFrenchAnalyzer = z.object({
   type: z.literal('french'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisFrenchAnalyzer' })
 export type AnalysisFrenchAnalyzer = z.infer<typeof AnalysisFrenchAnalyzer>
@@ -279,6 +308,7 @@ export const AnalysisGalicianAnalyzer = z.object({
   type: z.literal('galician'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisGalicianAnalyzer' })
 export type AnalysisGalicianAnalyzer = z.infer<typeof AnalysisGalicianAnalyzer>
@@ -287,6 +317,7 @@ export const AnalysisGermanAnalyzer = z.object({
   type: z.literal('german'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisGermanAnalyzer' })
 export type AnalysisGermanAnalyzer = z.infer<typeof AnalysisGermanAnalyzer>
@@ -294,7 +325,8 @@ export type AnalysisGermanAnalyzer = z.infer<typeof AnalysisGermanAnalyzer>
 export const AnalysisGreekAnalyzer = z.object({
   type: z.literal('greek'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisGreekAnalyzer' })
 export type AnalysisGreekAnalyzer = z.infer<typeof AnalysisGreekAnalyzer>
 
@@ -302,6 +334,7 @@ export const AnalysisHindiAnalyzer = z.object({
   type: z.literal('hindi'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisHindiAnalyzer' })
 export type AnalysisHindiAnalyzer = z.infer<typeof AnalysisHindiAnalyzer>
@@ -310,6 +343,7 @@ export const AnalysisHungarianAnalyzer = z.object({
   type: z.literal('hungarian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisHungarianAnalyzer' })
 export type AnalysisHungarianAnalyzer = z.infer<typeof AnalysisHungarianAnalyzer>
@@ -318,6 +352,7 @@ export const AnalysisIndonesianAnalyzer = z.object({
   type: z.literal('indonesian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisIndonesianAnalyzer' })
 export type AnalysisIndonesianAnalyzer = z.infer<typeof AnalysisIndonesianAnalyzer>
@@ -326,6 +361,7 @@ export const AnalysisIrishAnalyzer = z.object({
   type: z.literal('irish'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisIrishAnalyzer' })
 export type AnalysisIrishAnalyzer = z.infer<typeof AnalysisIrishAnalyzer>
@@ -334,6 +370,7 @@ export const AnalysisItalianAnalyzer = z.object({
   type: z.literal('italian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisItalianAnalyzer' })
 export type AnalysisItalianAnalyzer = z.infer<typeof AnalysisItalianAnalyzer>
@@ -342,6 +379,7 @@ export const AnalysisLatvianAnalyzer = z.object({
   type: z.literal('latvian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisLatvianAnalyzer' })
 export type AnalysisLatvianAnalyzer = z.infer<typeof AnalysisLatvianAnalyzer>
@@ -350,6 +388,7 @@ export const AnalysisLithuanianAnalyzer = z.object({
   type: z.literal('lithuanian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisLithuanianAnalyzer' })
 export type AnalysisLithuanianAnalyzer = z.infer<typeof AnalysisLithuanianAnalyzer>
@@ -358,6 +397,7 @@ export const AnalysisNorwegianAnalyzer = z.object({
   type: z.literal('norwegian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisNorwegianAnalyzer' })
 export type AnalysisNorwegianAnalyzer = z.infer<typeof AnalysisNorwegianAnalyzer>
@@ -365,7 +405,8 @@ export type AnalysisNorwegianAnalyzer = z.infer<typeof AnalysisNorwegianAnalyzer
 export const AnalysisPersianAnalyzer = z.object({
   type: z.literal('persian'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisPersianAnalyzer' })
 export type AnalysisPersianAnalyzer = z.infer<typeof AnalysisPersianAnalyzer>
 
@@ -373,6 +414,7 @@ export const AnalysisPortugueseAnalyzer = z.object({
   type: z.literal('portuguese'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisPortugueseAnalyzer' })
 export type AnalysisPortugueseAnalyzer = z.infer<typeof AnalysisPortugueseAnalyzer>
@@ -381,6 +423,7 @@ export const AnalysisRomanianAnalyzer = z.object({
   type: z.literal('romanian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisRomanianAnalyzer' })
 export type AnalysisRomanianAnalyzer = z.infer<typeof AnalysisRomanianAnalyzer>
@@ -389,6 +432,7 @@ export const AnalysisRussianAnalyzer = z.object({
   type: z.literal('russian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisRussianAnalyzer' })
 export type AnalysisRussianAnalyzer = z.infer<typeof AnalysisRussianAnalyzer>
@@ -397,6 +441,7 @@ export const AnalysisSerbianAnalyzer = z.object({
   type: z.literal('serbian'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSerbianAnalyzer' })
 export type AnalysisSerbianAnalyzer = z.infer<typeof AnalysisSerbianAnalyzer>
@@ -405,6 +450,7 @@ export const AnalysisSoraniAnalyzer = z.object({
   type: z.literal('sorani'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSoraniAnalyzer' })
 export type AnalysisSoraniAnalyzer = z.infer<typeof AnalysisSoraniAnalyzer>
@@ -413,6 +459,7 @@ export const AnalysisSpanishAnalyzer = z.object({
   type: z.literal('spanish'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSpanishAnalyzer' })
 export type AnalysisSpanishAnalyzer = z.infer<typeof AnalysisSpanishAnalyzer>
@@ -421,6 +468,7 @@ export const AnalysisSwedishAnalyzer = z.object({
   type: z.literal('swedish'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisSwedishAnalyzer' })
 export type AnalysisSwedishAnalyzer = z.infer<typeof AnalysisSwedishAnalyzer>
@@ -429,6 +477,7 @@ export const AnalysisTurkishAnalyzer = z.object({
   type: z.literal('turkish'),
   stopwords: AnalysisStopWords.optional(),
   stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
   stem_exclusion: z.array(z.string()).optional()
 }).meta({ id: 'AnalysisTurkishAnalyzer' })
 export type AnalysisTurkishAnalyzer = z.infer<typeof AnalysisTurkishAnalyzer>
@@ -436,11 +485,22 @@ export type AnalysisTurkishAnalyzer = z.infer<typeof AnalysisTurkishAnalyzer>
 export const AnalysisThaiAnalyzer = z.object({
   type: z.literal('thai'),
   stopwords: AnalysisStopWords.optional(),
-  stopwords_path: z.string().optional()
+  stopwords_path: z.string().optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional()
 }).meta({ id: 'AnalysisThaiAnalyzer' })
 export type AnalysisThaiAnalyzer = z.infer<typeof AnalysisThaiAnalyzer>
 
-export const AnalysisAnalyzer = z.union([AnalysisCustomAnalyzer, AnalysisFingerprintAnalyzer, AnalysisKeywordAnalyzer, AnalysisNoriAnalyzer, AnalysisPatternAnalyzer, AnalysisSimpleAnalyzer, AnalysisStandardAnalyzer, AnalysisStopAnalyzer, AnalysisWhitespaceAnalyzer, AnalysisIcuAnalyzer, AnalysisPolishAnalyzer, AnalysisKuromojiAnalyzer, AnalysisSmartcnAnalyzer, AnalysisSnowballAnalyzer, AnalysisArabicAnalyzer, AnalysisArmenianAnalyzer, AnalysisBasqueAnalyzer, AnalysisBengaliAnalyzer, AnalysisBrazilianAnalyzer, AnalysisBulgarianAnalyzer, AnalysisCatalanAnalyzer, AnalysisChineseAnalyzer, AnalysisCjkAnalyzer, AnalysisCzechAnalyzer, AnalysisDanishAnalyzer, AnalysisDutchAnalyzer, AnalysisEnglishAnalyzer, AnalysisEstonianAnalyzer, AnalysisFinnishAnalyzer, AnalysisFrenchAnalyzer, AnalysisGalicianAnalyzer, AnalysisGermanAnalyzer, AnalysisGreekAnalyzer, AnalysisHindiAnalyzer, AnalysisHungarianAnalyzer, AnalysisIndonesianAnalyzer, AnalysisIrishAnalyzer, AnalysisItalianAnalyzer, AnalysisLatvianAnalyzer, AnalysisLithuanianAnalyzer, AnalysisNorwegianAnalyzer, AnalysisPersianAnalyzer, AnalysisPortugueseAnalyzer, AnalysisRomanianAnalyzer, AnalysisRussianAnalyzer, AnalysisSerbianAnalyzer, AnalysisSoraniAnalyzer, AnalysisSpanishAnalyzer, AnalysisSwedishAnalyzer, AnalysisTurkishAnalyzer, AnalysisThaiAnalyzer]).meta({ id: 'AnalysisAnalyzer' })
+/** An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin. */
+export const AnalysisUkrainianAnalyzer = z.object({
+  type: z.literal('ukrainian'),
+  stopwords: AnalysisStopWords.describe('A predefined stop words list like `_english_`, or an array of stop words. Defaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.').optional(),
+  stopwords_path: z.string().describe('The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.').optional(),
+  stopwords_case: z.boolean().describe('If `true`, stop word matching is case insensitive.').optional(),
+  stem_exclusion: z.array(z.string()).describe('Words that aren\'t stemmed.').optional()
+}).meta({ id: 'AnalysisUkrainianAnalyzer' })
+export type AnalysisUkrainianAnalyzer = z.infer<typeof AnalysisUkrainianAnalyzer>
+
+export const AnalysisAnalyzer = z.union([AnalysisCustomAnalyzer, AnalysisFingerprintAnalyzer, AnalysisKeywordAnalyzer, AnalysisNoriAnalyzer, AnalysisPatternAnalyzer, AnalysisSimpleAnalyzer, AnalysisStandardAnalyzer, AnalysisStopAnalyzer, AnalysisWhitespaceAnalyzer, AnalysisIcuAnalyzer, AnalysisPolishAnalyzer, AnalysisKuromojiAnalyzer, AnalysisSmartcnAnalyzer, AnalysisSnowballAnalyzer, AnalysisArabicAnalyzer, AnalysisArmenianAnalyzer, AnalysisBasqueAnalyzer, AnalysisBengaliAnalyzer, AnalysisBrazilianAnalyzer, AnalysisBulgarianAnalyzer, AnalysisCatalanAnalyzer, AnalysisChineseAnalyzer, AnalysisCjkAnalyzer, AnalysisCzechAnalyzer, AnalysisDanishAnalyzer, AnalysisDutchAnalyzer, AnalysisEnglishAnalyzer, AnalysisEstonianAnalyzer, AnalysisFinnishAnalyzer, AnalysisFrenchAnalyzer, AnalysisGalicianAnalyzer, AnalysisGermanAnalyzer, AnalysisGreekAnalyzer, AnalysisHindiAnalyzer, AnalysisHungarianAnalyzer, AnalysisIndonesianAnalyzer, AnalysisIrishAnalyzer, AnalysisItalianAnalyzer, AnalysisLatvianAnalyzer, AnalysisLithuanianAnalyzer, AnalysisNorwegianAnalyzer, AnalysisPersianAnalyzer, AnalysisPortugueseAnalyzer, AnalysisRomanianAnalyzer, AnalysisRussianAnalyzer, AnalysisSerbianAnalyzer, AnalysisSoraniAnalyzer, AnalysisSpanishAnalyzer, AnalysisSwedishAnalyzer, AnalysisTurkishAnalyzer, AnalysisThaiAnalyzer, AnalysisUkrainianAnalyzer]).meta({ id: 'AnalysisAnalyzer' })
 export type AnalysisAnalyzer = z.infer<typeof AnalysisAnalyzer>
 
 export const AnalysisTokenFilterBase = z.object({
@@ -583,7 +643,7 @@ export type AnalysisClassicTokenizer = z.infer<typeof AnalysisClassicTokenizer>
 export const AnalysisCommonGramsTokenFilter = z.object({
   ...AnalysisTokenFilterBase.shape,
   type: z.literal('common_grams'),
-  common_words: z.array(z.string()).describe('A list of tokens. The filter generates bigrams for these tokens. Either this or the `common_words_path` parameter is required.').optional(),
+  common_words: z.union([z.string(), z.array(z.string())]).describe('A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required.').optional(),
   common_words_path: z.string().describe('Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required.').optional(),
   ignore_case: z.boolean().describe('If `true`, matches for common words matching are case-insensitive. Defaults to `false`.').optional(),
   query_mode: z.boolean().describe('If `true`, the filter excludes the following tokens from the output: - Unigrams for common words - Unigrams for terms followed by common words Defaults to `false`. We recommend enabling this parameter for search analyzers.').optional()
@@ -680,7 +740,7 @@ export type AnalysisEdgeNGramTokenizer = z.infer<typeof AnalysisEdgeNGramTokeniz
 export const AnalysisElisionTokenFilter = z.object({
   ...AnalysisTokenFilterBase.shape,
   type: z.literal('elision'),
-  articles: z.array(z.string()).describe('List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles_path` must be specified.').optional(),
+  articles: z.union([z.string(), z.array(z.string())]).describe('List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified.').optional(),
   articles_path: z.string().describe('Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified.').optional(),
   articles_case: z.lazy(() => SpecUtilsStringified).describe('If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`.').optional()
 }).meta({ id: 'AnalysisElisionTokenFilter' })
@@ -887,7 +947,8 @@ export const AnalysisKuromojiTokenizer = z.object({
   nbest_examples: z.string().optional(),
   user_dictionary: z.string().optional(),
   user_dictionary_rules: z.array(z.string()).optional(),
-  discard_compound_token: z.boolean().optional()
+  discard_compound_token: z.boolean().optional(),
+  lenient: z.boolean().describe('If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.').optional()
 }).meta({ id: 'AnalysisKuromojiTokenizer' })
 export type AnalysisKuromojiTokenizer = z.infer<typeof AnalysisKuromojiTokenizer>
 

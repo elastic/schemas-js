@@ -13,6 +13,10 @@
 import { z } from 'zod'
 
 export const PostWorkflowsTestRequest = z.object({
+  debug: z.object({
+    breakpoints: z.array(z.string()).optional(),
+    enabled: z.boolean()
+  }).optional(),
   inputs: z.record(z.string(), z.unknown().nullable()),
   workflowId: z.string().optional(),
   workflowYaml: z.string().optional()
