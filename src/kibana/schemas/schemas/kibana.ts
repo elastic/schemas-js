@@ -662,6 +662,86 @@ export const Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_sch
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query' })
 export type Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query>
 
+export const Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_esql = z.object({
+  display_settings: z.object({
+    hide_action_bar: z.boolean().optional(),
+    hide_exclude: z.boolean().optional(),
+    hide_exists: z.boolean().optional(),
+    hide_sort: z.boolean().optional(),
+    placeholder: z.string().optional()
+  }).optional(),
+  esql_query: z.string(),
+  exclude: z.boolean().optional(),
+  exists_selected: z.boolean().optional(),
+  ignore_validations: z.boolean().optional(),
+  required: z.boolean().optional(),
+  run_past_timeout: z.boolean().optional(),
+  search_technique: z.union([z.enum(['prefix']), z.enum(['wildcard']), z.enum(['exact'])]).optional(),
+  selected_options: z.array(z.union([z.string(), z.number()])).optional(),
+  single_select: z.boolean().optional(),
+  sort: z.object({
+    by: z.enum(['_count', '_key']),
+    direction: z.enum(['asc', 'desc'])
+  }).optional(),
+  title: z.string().optional(),
+  use_global_filters: z.boolean().optional(),
+  values_source: z.enum(['esql'])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_esql' })
+export type Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_esql = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_esql>
+
+export const Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_field = z.object({
+  data_view_id: z.string(),
+  display_settings: z.object({
+    hide_action_bar: z.boolean().optional(),
+    hide_exclude: z.boolean().optional(),
+    hide_exists: z.boolean().optional(),
+    hide_sort: z.boolean().optional(),
+    placeholder: z.string().optional()
+  }).optional(),
+  exclude: z.boolean().optional(),
+  exists_selected: z.boolean().optional(),
+  field_name: z.string(),
+  ignore_validations: z.boolean().optional(),
+  required: z.boolean().optional(),
+  run_past_timeout: z.boolean().optional(),
+  search_technique: z.union([z.enum(['prefix']), z.enum(['wildcard']), z.enum(['exact'])]).optional(),
+  selected_options: z.array(z.union([z.string(), z.number()])).optional(),
+  single_select: z.boolean().optional(),
+  sort: z.object({
+    by: z.enum(['_count', '_key']),
+    direction: z.enum(['asc', 'desc'])
+  }).optional(),
+  title: z.string().optional(),
+  use_global_filters: z.boolean().optional(),
+  values_source: z.enum(['field']).optional()
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_field' })
+export type Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_field = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_field>
+
+export const Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_esql = z.object({
+  esql_query: z.string(),
+  ignore_validations: z.boolean().optional(),
+  required: z.boolean().optional(),
+  step: z.number().optional(),
+  title: z.string().optional(),
+  use_global_filters: z.boolean().optional(),
+  value: z.array(z.string()).optional(),
+  values_source: z.enum(['esql'])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_esql' })
+export type Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_esql = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_esql>
+
+export const Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_field = z.object({
+  data_view_id: z.string(),
+  field_name: z.string(),
+  ignore_validations: z.boolean().optional(),
+  required: z.boolean().optional(),
+  step: z.number().optional(),
+  title: z.string().optional(),
+  use_global_filters: z.boolean().optional(),
+  value: z.array(z.string()).optional(),
+  values_source: z.enum(['field']).optional()
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_field' })
+export type Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_field = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_field>
+
 export const Kibana_HTTP_APIs_kbn_controls_schemas_range_slider_control_schema_esql = z.object({
   esql_query: z.string(),
   ignore_validations: z.boolean().optional(),
@@ -2135,15 +2215,6 @@ export type Kibana_HTTP_APIs_FieldDefinition = z.infer<typeof Kibana_HTTP_APIs_F
 export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.discriminatedUnion('operator', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is_one_of, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_exists]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema>
 
-export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control = z.object({
-  config: z.union([Kibana_HTTP_APIs_kbn_controls_schemas_options_list_dsl_control_schema_esql, Kibana_HTTP_APIs_kbn_controls_schemas_options_list_dsl_control_schema_field]),
-  grow: z.boolean().optional(),
-  id: z.string().optional(),
-  type: z.enum(['options_list_control']),
-  width: z.union([z.enum(['small']), z.enum(['medium']), z.enum(['large'])]).optional()
-}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control' })
-export type Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control>
-
 export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_esql_control = z.object({
   config: z.discriminatedUnion('control_type', [Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_static_values, Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query]),
   grow: z.boolean().optional(),
@@ -2162,8 +2233,17 @@ export const Kibana_HTTP_APIs_kbn_discover_session_api_esql_control_panel = z.ob
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_discover_session_api_esql_control_panel' })
 export type Kibana_HTTP_APIs_kbn_discover_session_api_esql_control_panel = z.infer<typeof Kibana_HTTP_APIs_kbn_discover_session_api_esql_control_panel>
 
+export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control = z.object({
+  config: z.union([Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_esql, Kibana_HTTP_APIs_kbn_controls_schemas_pinned_options_list_dsl_control_schema_field]),
+  grow: z.boolean().optional(),
+  id: z.string().optional(),
+  type: z.enum(['options_list_control']),
+  width: z.union([z.enum(['small']), z.enum(['medium']), z.enum(['large'])]).optional()
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control' })
+export type Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control = z.infer<typeof Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_options_list_control>
+
 export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_range_slider_control = z.object({
-  config: z.union([Kibana_HTTP_APIs_kbn_controls_schemas_range_slider_control_schema_esql, Kibana_HTTP_APIs_kbn_controls_schemas_range_slider_control_schema_field]),
+  config: z.union([Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_esql, Kibana_HTTP_APIs_kbn_controls_schemas_pinned_range_slider_control_schema_field]),
   grow: z.boolean().optional(),
   id: z.string().optional(),
   type: z.enum(['range_slider_control']),
