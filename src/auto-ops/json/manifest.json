@@ -1,0 +1,20 @@
+[
+  {
+    "id": "insights.get-insight-by-id",
+    "name": "get-insight-by-id",
+    "namespace": "insights",
+    "description": "Get insight by ID",
+    "namespaceFile": "insights.get-insight-by-id",
+    "destructive": false,
+    "readOnly": true
+  },
+  {
+    "id": "insights.search-insights",
+    "name": "search-insights",
+    "namespace": "insights",
+    "description": "Search insights",
+    "namespaceFile": "insights.search-insights",
+    "destructive": false,
+    "readOnly": true
+  }
+]
