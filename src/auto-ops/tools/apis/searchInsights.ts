@@ -21,7 +21,7 @@ export const searchInsightsDefinitions: AutoOpsApiDefinition[] = [
     namespace: 'insights',
     description: 'Search insights',
     method: 'POST',
-    path: '/v1/monitoring/{resourceType}/{resourceId}/insights/_search',
+    path: '/api/v1/monitoring/{resourceType}/{resourceId}/insights/_search',
     destructive: false,
     readOnly: true,
     input: _inputSchema,

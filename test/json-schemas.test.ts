@@ -42,6 +42,7 @@ describe('AutoOps insight request schemas', () => {
 
   it('search is a read-only POST with the insight filters', () => {
     expect(search['x-method']).toBe('POST')
+    expect(search['x-path']).toBe('/api/v1/monitoring/{resourceType}/{resourceId}/insights/_search')
     expect(search['x-read-only']).toBe(true)
     expect(search['x-destructive']).toBe(false)
     expect(search.required).toEqual(['resourceType', 'resourceId'])
@@ -54,6 +55,7 @@ describe('AutoOps insight request schemas', () => {
 
   it('get is a read-only GET by insight id', () => {
     expect(get['x-method']).toBe('GET')
+    expect(get['x-path']).toBe('/api/v1/monitoring/{resourceType}/{resourceId}/insights/{insightId}')
     expect(get['x-read-only']).toBe(true)
     expect(get['x-destructive']).toBe(false)
     expect(get.required).toEqual(['resourceType', 'resourceId', 'insightId'])

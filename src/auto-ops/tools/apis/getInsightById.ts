@@ -21,7 +21,7 @@ export const getInsightByIdDefinitions: AutoOpsApiDefinition[] = [
     namespace: 'insights',
     description: 'Get insight by ID',
     method: 'GET',
-    path: '/v1/monitoring/{resourceType}/{resourceId}/insights/{insightId}',
+    path: '/api/v1/monitoring/{resourceType}/{resourceId}/insights/{insightId}',
     destructive: false,
     readOnly: true,
     input: _inputSchema,
