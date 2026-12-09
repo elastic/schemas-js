@@ -3369,6 +3369,25 @@
     }
   },
   {
+    "id": "context-engine.get-context-engine-memory",
+    "name": "get-context-engine-memory",
+    "namespace": "context-engine",
+    "description": "List session memories",
+    "namespaceFile": "context-engine.get-context-engine-memory",
+    "destructive": false,
+    "readOnly": true,
+    "availability": {
+      "stack": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
     "id": "context-engine.post-context-engine-ai-index",
     "name": "post-context-engine-ai-index",
     "namespace": "context-engine",
@@ -3450,6 +3469,25 @@
     "namespace": "context-engine",
     "description": "Save session events",
     "namespaceFile": "context-engine.post-context-engine-memory-save-event",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "experimental",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
+    "id": "context-engine.post-context-engine-recall",
+    "name": "post-context-engine-recall",
+    "namespace": "context-engine",
+    "description": "Recall context",
+    "namespaceFile": "context-engine.post-context-engine-recall",
     "destructive": true,
     "readOnly": false,
     "availability": {

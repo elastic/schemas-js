@@ -11,7 +11,7 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Cases_closure_types, Cases_connector_types, Cases_owner, Cases_templates } from './schemas/misc.js'
+import { Cases_closure_types, Cases_connector_types, Cases_observable_type_settings_request, Cases_observable_types_request, Cases_owner, Cases_templates } from './schemas/misc.js'
 
 export const Cases_set_case_configuration_request = z.object({
   closure_type: Cases_closure_types,
@@ -29,6 +29,8 @@ export const Cases_set_case_configuration_request = z.object({
     required: z.boolean()
   })).optional(),
   extractObservables: z.boolean().optional(),
+  observableTypes: Cases_observable_types_request.optional(),
+  observableTypeSettings: Cases_observable_type_settings_request.optional(),
   owner: Cases_owner,
   templates: Cases_templates.optional(),
   workflowTags: z.array(z.string()).optional()
@@ -69,6 +71,15 @@ export const SetCaseConfigurationResponse = z.object({
     key: z.string().optional(),
     label: z.string().optional()
   })).optional(),
+  observableTypeSettings: z.array(z.object({
+    key: z.string().optional(),
+    paths: z.array(z.object({
+      enabled: z.boolean().optional(),
+      excludedValues: z.array(z.string()).optional(),
+      path: z.string().optional()
+    })).optional(),
+    valuePattern: z.string().optional()
+  })).optional(),
   owner: Cases_owner.optional(),
   templates: Cases_templates.optional(),
   updated_at: z.string().nullable().optional(),
@@ -95,3 +106,5 @@ export { Cases_case_category } from './schemas/misc.js'
 export { Cases_assignees } from './schemas/misc.js'
 export { Cases_owner } from './schemas/misc.js'
 export { Cases_closure_types } from './schemas/misc.js'
+export { Cases_observable_type_settings_request } from './schemas/misc.js'
+export { Cases_observable_types_request } from './schemas/misc.js'

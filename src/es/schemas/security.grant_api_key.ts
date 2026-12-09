@@ -15,7 +15,7 @@ export type SecurityGrantApiKeyApiKeyGrantType = z.infer<typeof SecurityGrantApi
 export const SecurityGrantApiKeyGrantApiKey = z.object({
   name: z.lazy(() => Name),
   expiration: z.lazy(() => DurationLarge).describe('Expiration time for the API key. By default, API keys never expire.').optional(),
-  role_descriptors: z.union([z.record(z.string(), SecurityRoleDescriptor), z.array(z.record(z.string(), SecurityRoleDescriptor))]).describe('The role descriptors for this API key. When it is not specified or is an empty array, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token.').optional(),
+  role_descriptors: z.record(z.string(), SecurityRoleDescriptor).describe('The role descriptors for this API key. When it is not specified or is an empty object, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token.').optional(),
   metadata: z.lazy(() => Metadata).describe('Arbitrary metadata that you want to associate with the API key. It supports nested data structure. Within the `metadata` object, keys beginning with `_` are reserved for system usage.').optional()
 }).meta({ id: 'SecurityGrantApiKeyGrantApiKey' })
 export type SecurityGrantApiKeyGrantApiKey = z.infer<typeof SecurityGrantApiKeyGrantApiKey>

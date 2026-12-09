@@ -15,13 +15,13 @@ import type { ApiRegistry, AutoOpsApiDefinition } from './types.ts'
 
 async function loadDefinitions (namespaceFile: string): Promise<AutoOpsApiDefinition[]> {
   switch (namespaceFile) {
-    case 'getInsightById': {
-      const mod = await import('./apis/getInsightById.ts') as Record<string, unknown>
-      return mod['getInsightByIdDefinitions'] as AutoOpsApiDefinition[]
+    case 'insights.getInsightById': {
+      const mod = await import('./apis/insights.getInsightById.ts') as Record<string, unknown>
+      return mod['insights_getInsightByIdDefinitions'] as AutoOpsApiDefinition[]
     }
-    case 'searchInsights': {
-      const mod = await import('./apis/searchInsights.ts') as Record<string, unknown>
-      return mod['searchInsightsDefinitions'] as AutoOpsApiDefinition[]
+    case 'insights.searchInsights': {
+      const mod = await import('./apis/insights.searchInsights.ts') as Record<string, unknown>
+      return mod['insights_searchInsightsDefinitions'] as AutoOpsApiDefinition[]
     }
     default: return []
   }

@@ -18,7 +18,7 @@ export type PrometheusMetadataMetricMetadata = z.infer<typeof PrometheusMetadata
 /**
  * Get Prometheus metric metadata.
  *
- * Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+ * Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later.
  * The `help` field is always an empty string.
  * The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.
  */
@@ -33,6 +33,6 @@ export type PrometheusMetadataRequest = z.infer<typeof PrometheusMetadataRequest
 export const PrometheusMetadataResponse = z.object({
   status: z.string().describe('The status of the request: `success`.'),
   data: z.record(z.string(), z.array(PrometheusMetadataMetricMetadata)).describe('The metadata entries, keyed by metric name.'),
-  warnings: z.array(z.string()).describe('Warnings, such as a notice that the results were truncated because of `limit`.').optional()
+  warnings: z.array(z.string()).describe('Warnings, such as a notice that the results were truncated because of `limit`. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect.').optional()
 }).meta({ id: 'PrometheusMetadataResponse' })
 export type PrometheusMetadataResponse = z.infer<typeof PrometheusMetadataResponse>

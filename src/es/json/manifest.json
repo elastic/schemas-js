@@ -7208,7 +7208,7 @@
     "id": "prometheus.metadata",
     "name": "metadata",
     "namespace": "prometheus",
-    "description": "Get Prometheus metric metadata.\n\nGet the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.",
+    "description": "Get Prometheus metric metadata.\n\nGet the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.",
     "namespaceFile": "prometheus.metadata",
     "destructive": false,
     "readOnly": true,

@@ -24,6 +24,7 @@ export type defender_config = z.infer<typeof defender_config>
 
 export const Kibana_HTTP_APIs_update_connector: z.ZodTypeAny = z.object({
   is_inbound_events_enabled: z.boolean().optional(),
+  is_outbound_actions_enabled: z.boolean().optional(),
   name: z.string(),
   config: z.union([bedrock_config.loose(), crowdstrike_config.loose(), d3security_config.loose(), email_config.loose(), gemini_config.loose(), resilient_config.loose(), index_config.loose(), jira_config.loose(), defender_config.loose(), genai_azure_config.loose(), genai_openai_config.loose(), opsgenie_config.loose(), sentinelone_config.loose(), servicenow_config.loose(), servicenow_itom_config.loose(), swimlane_config.loose(), thehive_config.loose(), tines_config.loose(), torq_config.loose(), cases_webhook_config.loose(), pagerduty_config.loose(), slack_api_config.loose(), webhook_config.loose(), xmatters_config]).optional(),
   secrets: z.union([bedrock_secrets.loose(), crowdstrike_secrets.loose(), d3security_secrets.loose(), gemini_secrets.loose(), resilient_secrets.loose(), jira_secrets.loose(), teams_secrets.loose(), opsgenie_secrets.loose(), pagerduty_secrets.loose(), sentinelone_secrets.loose(), slack_api_secrets.loose(), thehive_secrets.loose(), tines_secrets.loose(), torq_secrets.loose(), email_secrets.loose(), genai_secrets.loose(), servicenow_secrets.loose(), swimlane_secrets.loose(), webhook_secrets.loose(), cases_webhook_secrets.loose(), xmatters_secrets]).optional()

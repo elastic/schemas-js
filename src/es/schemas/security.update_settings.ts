@@ -23,8 +23,8 @@ export const SecurityUpdateSettingsRequest = z.object({
   master_timeout: z.lazy(() => Duration).describe('The period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error.').optional().meta({ found_in: 'query' }),
   timeout: z.lazy(() => Duration).describe('The period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error.').optional().meta({ found_in: 'query' }),
   security: SecuritySecuritySettings.describe('Settings for the index used for most security configuration, including native realm users and roles configured with the API.').optional().meta({ found_in: 'body' }),
-  'security-profile': SecuritySecuritySettings.describe('Settings for the index used to store profile information.').optional(),
-  'security-tokens': SecuritySecuritySettings.describe('Settings for the index used to store tokens.').optional()
+  'security-profile': SecuritySecuritySettings.describe('Settings for the index used to store profile information.').optional().meta({ found_in: 'body' }),
+  'security-tokens': SecuritySecuritySettings.describe('Settings for the index used to store tokens.').optional().meta({ found_in: 'body' })
 }).meta({ id: 'SecurityUpdateSettingsRequest' })
 export type SecurityUpdateSettingsRequest = z.infer<typeof SecurityUpdateSettingsRequest>
 

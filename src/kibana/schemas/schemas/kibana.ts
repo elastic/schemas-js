@@ -302,6 +302,7 @@ export const Kibana_HTTP_APIs_connector_response = z.object({
   is_deprecated: z.boolean(),
   is_inbound_events_enabled: z.boolean().optional(),
   is_missing_secrets: z.boolean().optional(),
+  is_outbound_actions_enabled: z.boolean().optional(),
   is_preconfigured: z.boolean(),
   is_system_action: z.boolean(),
   name: z.string()
@@ -457,7 +458,8 @@ export const Kibana_HTTP_APIs_install_package_from_registry_request = z.object({
   acknowledge_breaking_changes: z.boolean().optional(),
   allow_outdated_version: z.boolean().optional(),
   force: z.boolean().optional(),
-  ignore_constraints: z.boolean().optional()
+  ignore_constraints: z.boolean().optional(),
+  skip_asset_verification: z.boolean().optional()
 }).meta({ id: 'Kibana_HTTP_APIs_install_package_from_registry_request' })
 export type Kibana_HTTP_APIs_install_package_from_registry_request = z.infer<typeof Kibana_HTTP_APIs_install_package_from_registry_request>
 
