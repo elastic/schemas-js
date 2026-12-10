@@ -21,8 +21,8 @@ import { Duration, integer } from './_types.js'
 export const WatcherUpdateSettingsRequest = z.object({
   master_timeout: z.lazy(() => Duration).describe('The period to wait for a connection to the master node. If no response is received before the timeout expires, the request fails and returns an error.').optional().meta({ found_in: 'query' }),
   timeout: z.lazy(() => Duration).describe('The period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error.').optional().meta({ found_in: 'query' }),
-  'index.auto_expand_replicas': z.string().optional(),
-  'index.number_of_replicas': z.lazy(() => integer).optional()
+  'index.auto_expand_replicas': z.string().optional().meta({ found_in: 'body' }),
+  'index.number_of_replicas': z.lazy(() => integer).optional().meta({ found_in: 'body' })
 }).meta({ id: 'WatcherUpdateSettingsRequest' })
 export type WatcherUpdateSettingsRequest = z.infer<typeof WatcherUpdateSettingsRequest>
 

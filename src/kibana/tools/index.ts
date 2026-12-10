@@ -15,3141 +15,3149 @@ import type { ApiRegistry, KbApiDefinition } from './types.ts'
 
 async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[]> {
   switch (namespaceFile) {
-    case 'add_case_comment_default_space': {
-      const mod = await import('./apis/add_case_comment_default_space.ts') as Record<string, unknown>
-      return mod['add_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'add_case_file_default_space': {
-      const mod = await import('./apis/add_case_file_default_space.ts') as Record<string, unknown>
-      return mod['add_case_file_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'alerts_migration_cleanup': {
-      const mod = await import('./apis/alerts_migration_cleanup.ts') as Record<string, unknown>
-      return mod['alerts_migration_cleanupDefinitions'] as KbApiDefinition[]
-    }
-    case 'assign_watchlist_entities': {
-      const mod = await import('./apis/assign_watchlist_entities.ts') as Record<string, unknown>
-      return mod['assign_watchlist_entitiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'attack_discovery_find': {
-      const mod = await import('./apis/attack_discovery_find.ts') as Record<string, unknown>
-      return mod['attack_discovery_findDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_delete_attack_discovery_schedules': {
-      const mod = await import('./apis/bulk_delete_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['bulk_delete_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_delete_op': {
-      const mod = await import('./apis/bulk_delete_op.ts') as Record<string, unknown>
-      return mod['bulk_delete_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_delete_status_op': {
-      const mod = await import('./apis/bulk_delete_status_op.ts') as Record<string, unknown>
-      return mod['bulk_delete_status_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_disable_attack_discovery_schedules': {
-      const mod = await import('./apis/bulk_disable_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['bulk_disable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_enable_attack_discovery_schedules': {
-      const mod = await import('./apis/bulk_enable_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['bulk_enable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_snapshot_op': {
-      const mod = await import('./apis/bulk_snapshot_op.ts') as Record<string, unknown>
-      return mod['bulk_snapshot_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'bulk_upsert_asset_criticality_records': {
-      const mod = await import('./apis/bulk_upsert_asset_criticality_records.ts') as Record<string, unknown>
-      return mod['bulk_upsert_asset_criticality_recordsDefinitions'] as KbApiDefinition[]
-    }
-    case 'cancel_action': {
-      const mod = await import('./apis/cancel_action.ts') as Record<string, unknown>
-      return mod['cancel_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'chat_complete': {
-      const mod = await import('./apis/chat_complete.ts') as Record<string, unknown>
-      return mod['chat_completeDefinitions'] as KbApiDefinition[]
-    }
-    case 'clean_draft_timelines': {
-      const mod = await import('./apis/clean_draft_timelines.ts') as Record<string, unknown>
-      return mod['clean_draft_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'clean_up_risk_engine': {
-      const mod = await import('./apis/clean_up_risk_engine.ts') as Record<string, unknown>
-      return mod['clean_up_risk_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'configure_risk_engine_saved_object': {
-      const mod = await import('./apis/configure_risk_engine_saved_object.ts') as Record<string, unknown>
-      return mod['configure_risk_engine_saved_objectDefinitions'] as KbApiDefinition[]
-    }
-    case 'copy_timeline': {
-      const mod = await import('./apis/copy_timeline.ts') as Record<string, unknown>
-      return mod['copy_timelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_agent_key': {
-      const mod = await import('./apis/create_agent_key.ts') as Record<string, unknown>
-      return mod['create_agent_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_alerts_index': {
-      const mod = await import('./apis/create_alerts_index.ts') as Record<string, unknown>
-      return mod['create_alerts_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_alerts_migration': {
-      const mod = await import('./apis/create_alerts_migration.ts') as Record<string, unknown>
-      return mod['create_alerts_migrationDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_annotation': {
-      const mod = await import('./apis/create_annotation.ts') as Record<string, unknown>
-      return mod['create_annotationDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_asset_criticality_record': {
-      const mod = await import('./apis/create_asset_criticality_record.ts') as Record<string, unknown>
-      return mod['create_asset_criticality_recordDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_attack_discovery_schedules': {
-      const mod = await import('./apis/create_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['create_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_case_attachment_default_space': {
-      const mod = await import('./apis/create_case_attachment_default_space.ts') as Record<string, unknown>
-      return mod['create_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_case_default_space': {
-      const mod = await import('./apis/create_case_default_space.ts') as Record<string, unknown>
-      return mod['create_case_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_case_field_definition_default_space': {
-      const mod = await import('./apis/create_case_field_definition_default_space.ts') as Record<string, unknown>
-      return mod['create_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_case_template_default_space': {
-      const mod = await import('./apis/create_case_template_default_space.ts') as Record<string, unknown>
-      return mod['create_case_template_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_conversation': {
-      const mod = await import('./apis/create_conversation.ts') as Record<string, unknown>
-      return mod['create_conversationDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_dashboard': {
-      const mod = await import('./apis/create_dashboard.ts') as Record<string, unknown>
-      return mod['create_dashboardDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_data_view_defaultw': {
-      const mod = await import('./apis/create_data_view_defaultw.ts') as Record<string, unknown>
-      return mod['create_data_view_defaultwDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_discover_session': {
-      const mod = await import('./apis/create_discover_session.ts') as Record<string, unknown>
-      return mod['create_discover_sessionDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_endpoint_list': {
-      const mod = await import('./apis/create_endpoint_list.ts') as Record<string, unknown>
-      return mod['create_endpoint_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_endpoint_list_item': {
-      const mod = await import('./apis/create_endpoint_list_item.ts') as Record<string, unknown>
-      return mod['create_endpoint_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_exception_list': {
-      const mod = await import('./apis/create_exception_list.ts') as Record<string, unknown>
-      return mod['create_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_exception_list_item': {
-      const mod = await import('./apis/create_exception_list_item.ts') as Record<string, unknown>
-      return mod['create_exception_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_knowledge_base': {
-      const mod = await import('./apis/create_knowledge_base.ts') as Record<string, unknown>
-      return mod['create_knowledge_baseDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_knowledge_base_entry': {
-      const mod = await import('./apis/create_knowledge_base_entry.ts') as Record<string, unknown>
-      return mod['create_knowledge_base_entryDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_list': {
-      const mod = await import('./apis/create_list.ts') as Record<string, unknown>
-      return mod['create_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_list_index': {
-      const mod = await import('./apis/create_list_index.ts') as Record<string, unknown>
-      return mod['create_list_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_list_item': {
-      const mod = await import('./apis/create_list_item.ts') as Record<string, unknown>
-      return mod['create_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_priv_mon_user': {
-      const mod = await import('./apis/create_priv_mon_user.ts') as Record<string, unknown>
-      return mod['create_priv_mon_userDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_rule': {
-      const mod = await import('./apis/create_rule.ts') as Record<string, unknown>
-      return mod['create_ruleDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_rule_exception_list_items': {
-      const mod = await import('./apis/create_rule_exception_list_items.ts') as Record<string, unknown>
-      return mod['create_rule_exception_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_runtime_field_default': {
-      const mod = await import('./apis/create_runtime_field_default.ts') as Record<string, unknown>
-      return mod['create_runtime_field_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_shared_exception_list': {
-      const mod = await import('./apis/create_shared_exception_list.ts') as Record<string, unknown>
-      return mod['create_shared_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_slo_op': {
-      const mod = await import('./apis/create_slo_op.ts') as Record<string, unknown>
-      return mod['create_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_timelines': {
-      const mod = await import('./apis/create_timelines.ts') as Record<string, unknown>
-      return mod['create_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_update_agent_configuration': {
-      const mod = await import('./apis/create_update_agent_configuration.ts') as Record<string, unknown>
-      return mod['create_update_agent_configurationDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_update_protection_updates_note': {
-      const mod = await import('./apis/create_update_protection_updates_note.ts') as Record<string, unknown>
-      return mod['create_update_protection_updates_noteDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_update_runtime_field_default': {
-      const mod = await import('./apis/create_update_runtime_field_default.ts') as Record<string, unknown>
-      return mod['create_update_runtime_field_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_visualization': {
-      const mod = await import('./apis/create_visualization.ts') as Record<string, unknown>
-      return mod['create_visualizationDefinitions'] as KbApiDefinition[]
-    }
-    case 'create_watchlist': {
-      const mod = await import('./apis/create_watchlist.ts') as Record<string, unknown>
-      return mod['create_watchlistDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_actions_connector_id': {
-      const mod = await import('./apis/delete_actions_connector_id.ts') as Record<string, unknown>
-      return mod['delete_actions_connector_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_agents_id': {
-      const mod = await import('./apis/delete_agent_builder_agents_id.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_conversations_conversation_id': {
-      const mod = await import('./apis/delete_agent_builder_conversations_conversation_id.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_conversations_conversation_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_conversations_conversation_id_attachments_attachment_id': {
-      const mod = await import('./apis/delete_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_plugins_pluginid': {
-      const mod = await import('./apis/delete_agent_builder_plugins_pluginid.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_plugins_pluginidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_skills_skillid': {
-      const mod = await import('./apis/delete_agent_builder_skills_skillid.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_builder_tools_toolid': {
-      const mod = await import('./apis/delete_agent_builder_tools_toolid.ts') as Record<string, unknown>
-      return mod['delete_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_agent_configuration': {
-      const mod = await import('./apis/delete_agent_configuration.ts') as Record<string, unknown>
-      return mod['delete_agent_configurationDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerting_rule_id': {
-      const mod = await import('./apis/delete_alerting_rule_id.ts') as Record<string, unknown>
-      return mod['delete_alerting_rule_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerting_rule_ruleid_snooze_schedule_scheduleid': {
-      const mod = await import('./apis/delete_alerting_rule_ruleid_snooze_schedule_scheduleid.ts') as Record<string, unknown>
-      return mod['delete_alerting_rule_ruleid_snooze_schedule_scheduleidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerting_rules_backfill_id': {
-      const mod = await import('./apis/delete_alerting_rules_backfill_id.ts') as Record<string, unknown>
-      return mod['delete_alerting_rules_backfill_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerting_v2_action_policies_id': {
-      const mod = await import('./apis/delete_alerting_v2_action_policies_id.ts') as Record<string, unknown>
-      return mod['delete_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerting_v2_rules_id': {
-      const mod = await import('./apis/delete_alerting_v2_rules_id.ts') as Record<string, unknown>
-      return mod['delete_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_alerts_index': {
-      const mod = await import('./apis/delete_alerts_index.ts') as Record<string, unknown>
-      return mod['delete_alerts_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_all_conversations': {
-      const mod = await import('./apis/delete_all_conversations.ts') as Record<string, unknown>
-      return mod['delete_all_conversationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_asset_criticality_record': {
-      const mod = await import('./apis/delete_asset_criticality_record.ts') as Record<string, unknown>
-      return mod['delete_asset_criticality_recordDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_attack_discovery_schedules': {
-      const mod = await import('./apis/delete_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['delete_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_attachment_default_space': {
-      const mod = await import('./apis/delete_case_attachment_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_attachments_default_space': {
-      const mod = await import('./apis/delete_case_attachments_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_attachments_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_comment_default_space': {
-      const mod = await import('./apis/delete_case_comment_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_comments_default_space': {
-      const mod = await import('./apis/delete_case_comments_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_comments_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_default_space': {
-      const mod = await import('./apis/delete_case_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_field_definition_default_space': {
-      const mod = await import('./apis/delete_case_field_definition_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_case_template_default_space': {
-      const mod = await import('./apis/delete_case_template_default_space.ts') as Record<string, unknown>
-      return mod['delete_case_template_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_context_engine_ai_index_aiindexid': {
-      const mod = await import('./apis/delete_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
-      return mod['delete_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_conversation': {
-      const mod = await import('./apis/delete_conversation.ts') as Record<string, unknown>
-      return mod['delete_conversationDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_dashboard': {
-      const mod = await import('./apis/delete_dashboard.ts') as Record<string, unknown>
-      return mod['delete_dashboardDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_data_view_default': {
-      const mod = await import('./apis/delete_data_view_default.ts') as Record<string, unknown>
-      return mod['delete_data_view_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_data_views_v2_id': {
-      const mod = await import('./apis/delete_data_views_v2_id.ts') as Record<string, unknown>
-      return mod['delete_data_views_v2_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_discover_session': {
-      const mod = await import('./apis/delete_discover_session.ts') as Record<string, unknown>
-      return mod['delete_discover_sessionDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_endpoint_list_item': {
-      const mod = await import('./apis/delete_endpoint_list_item.ts') as Record<string, unknown>
-      return mod['delete_endpoint_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_exception_list': {
-      const mod = await import('./apis/delete_exception_list.ts') as Record<string, unknown>
-      return mod['delete_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_exception_list_item': {
-      const mod = await import('./apis/delete_exception_list_item.ts') as Record<string, unknown>
-      return mod['delete_exception_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_agent_download_sources_sourceid': {
-      const mod = await import('./apis/delete_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
-      return mod['delete_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_agentless_policies_policyid': {
-      const mod = await import('./apis/delete_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
-      return mod['delete_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_agents_agentid': {
-      const mod = await import('./apis/delete_fleet_agents_agentid.ts') as Record<string, unknown>
-      return mod['delete_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_agents_files_fileid': {
-      const mod = await import('./apis/delete_fleet_agents_files_fileid.ts') as Record<string, unknown>
-      return mod['delete_fleet_agents_files_fileidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_cloud_connectors_cloudconnectorid': {
-      const mod = await import('./apis/delete_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
-      return mod['delete_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_cloud_onboarding_deployments_id': {
-      const mod = await import('./apis/delete_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
-      return mod['delete_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_enrollment_api_keys_keyid': {
-      const mod = await import('./apis/delete_fleet_enrollment_api_keys_keyid.ts') as Record<string, unknown>
-      return mod['delete_fleet_enrollment_api_keys_keyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_epm_packages_pkgname': {
-      const mod = await import('./apis/delete_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
-      return mod['delete_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_epm_packages_pkgname_pkgversion': {
-      const mod = await import('./apis/delete_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
-      return mod['delete_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_epm_packages_pkgname_pkgversion_datastream_assets': {
-      const mod = await import('./apis/delete_fleet_epm_packages_pkgname_pkgversion_datastream_assets.ts') as Record<string, unknown>
-      return mod['delete_fleet_epm_packages_pkgname_pkgversion_datastream_assetsDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_epm_packages_pkgname_pkgversion_kibana_assets': {
-      const mod = await import('./apis/delete_fleet_epm_packages_pkgname_pkgversion_kibana_assets.ts') as Record<string, unknown>
-      return mod['delete_fleet_epm_packages_pkgname_pkgversion_kibana_assetsDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_fleet_server_hosts_itemid': {
-      const mod = await import('./apis/delete_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
-      return mod['delete_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_managed_integrations_policyid': {
-      const mod = await import('./apis/delete_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
-      return mod['delete_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_outputs_outputid': {
-      const mod = await import('./apis/delete_fleet_outputs_outputid.ts') as Record<string, unknown>
-      return mod['delete_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_package_policies_packagepolicyid': {
-      const mod = await import('./apis/delete_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
-      return mod['delete_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_fleet_proxies_itemid': {
-      const mod = await import('./apis/delete_fleet_proxies_itemid.ts') as Record<string, unknown>
-      return mod['delete_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_knowledge_base_entry': {
-      const mod = await import('./apis/delete_knowledge_base_entry.ts') as Record<string, unknown>
-      return mod['delete_knowledge_base_entryDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_links_id': {
-      const mod = await import('./apis/delete_links_id.ts') as Record<string, unknown>
-      return mod['delete_links_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_list': {
-      const mod = await import('./apis/delete_list.ts') as Record<string, unknown>
-      return mod['delete_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_list_index': {
-      const mod = await import('./apis/delete_list_index.ts') as Record<string, unknown>
-      return mod['delete_list_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_list_item': {
-      const mod = await import('./apis/delete_list_item.ts') as Record<string, unknown>
-      return mod['delete_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_logstash_pipeline': {
-      const mod = await import('./apis/delete_logstash_pipeline.ts') as Record<string, unknown>
-      return mod['delete_logstash_pipelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_maintenance_window_id': {
-      const mod = await import('./apis/delete_maintenance_window_id.ts') as Record<string, unknown>
-      return mod['delete_maintenance_window_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_markdowns_id': {
-      const mod = await import('./apis/delete_markdowns_id.ts') as Record<string, unknown>
-      return mod['delete_markdowns_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_monitoring_engine': {
-      const mod = await import('./apis/delete_monitoring_engine.ts') as Record<string, unknown>
-      return mod['delete_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_note': {
-      const mod = await import('./apis/delete_note.ts') as Record<string, unknown>
-      return mod['delete_noteDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_parameter': {
-      const mod = await import('./apis/delete_parameter.ts') as Record<string, unknown>
-      return mod['delete_parameterDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_parameters': {
-      const mod = await import('./apis/delete_parameters.ts') as Record<string, unknown>
-      return mod['delete_parametersDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_priv_mon_user': {
-      const mod = await import('./apis/delete_priv_mon_user.ts') as Record<string, unknown>
-      return mod['delete_priv_mon_userDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_private_location': {
-      const mod = await import('./apis/delete_private_location.ts') as Record<string, unknown>
-      return mod['delete_private_locationDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_rollup_data_op': {
-      const mod = await import('./apis/delete_rollup_data_op.ts') as Record<string, unknown>
-      return mod['delete_rollup_data_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_rule': {
-      const mod = await import('./apis/delete_rule.ts') as Record<string, unknown>
-      return mod['delete_ruleDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_runtime_field_default': {
-      const mod = await import('./apis/delete_runtime_field_default.ts') as Record<string, unknown>
-      return mod['delete_runtime_field_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_saved_objects_type_id': {
-      const mod = await import('./apis/delete_saved_objects_type_id.ts') as Record<string, unknown>
-      return mod['delete_saved_objects_type_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_security_entity_store_entities': {
-      const mod = await import('./apis/delete_security_entity_store_entities.ts') as Record<string, unknown>
-      return mod['delete_security_entity_store_entitiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_security_role_name': {
-      const mod = await import('./apis/delete_security_role_name.ts') as Record<string, unknown>
-      return mod['delete_security_role_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_slo_instances_op': {
-      const mod = await import('./apis/delete_slo_instances_op.ts') as Record<string, unknown>
-      return mod['delete_slo_instances_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_slo_op': {
-      const mod = await import('./apis/delete_slo_op.ts') as Record<string, unknown>
-      return mod['delete_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_source_map': {
-      const mod = await import('./apis/delete_source_map.ts') as Record<string, unknown>
-      return mod['delete_source_mapDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_spaces_space_id': {
-      const mod = await import('./apis/delete_spaces_space_id.ts') as Record<string, unknown>
-      return mod['delete_spaces_space_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_streams_name': {
-      const mod = await import('./apis/delete_streams_name.ts') as Record<string, unknown>
-      return mod['delete_streams_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_streams_streamname_attachments_attachmenttype_attachmentid': {
-      const mod = await import('./apis/delete_streams_streamname_attachments_attachmenttype_attachmentid.ts') as Record<string, unknown>
-      return mod['delete_streams_streamname_attachments_attachmenttype_attachmentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_synthetic_monitor': {
-      const mod = await import('./apis/delete_synthetic_monitor.ts') as Record<string, unknown>
-      return mod['delete_synthetic_monitorDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_synthetic_monitors': {
-      const mod = await import('./apis/delete_synthetic_monitors.ts') as Record<string, unknown>
-      return mod['delete_synthetic_monitorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_tags_id': {
-      const mod = await import('./apis/delete_tags_id.ts') as Record<string, unknown>
-      return mod['delete_tags_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_timelines': {
-      const mod = await import('./apis/delete_timelines.ts') as Record<string, unknown>
-      return mod['delete_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_url': {
-      const mod = await import('./apis/delete_url.ts') as Record<string, unknown>
-      return mod['delete_urlDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_vega_id': {
-      const mod = await import('./apis/delete_vega_id.ts') as Record<string, unknown>
-      return mod['delete_vega_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_visualization': {
-      const mod = await import('./apis/delete_visualization.ts') as Record<string, unknown>
-      return mod['delete_visualizationDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_workflows': {
-      const mod = await import('./apis/delete_workflows.ts') as Record<string, unknown>
-      return mod['delete_workflowsDefinitions'] as KbApiDefinition[]
-    }
-    case 'delete_workflows_workflow_id': {
-      const mod = await import('./apis/delete_workflows_workflow_id.ts') as Record<string, unknown>
-      return mod['delete_workflows_workflow_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'disable_attack_discovery_schedules': {
-      const mod = await import('./apis/disable_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['disable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'disable_monitoring_engine': {
-      const mod = await import('./apis/disable_monitoring_engine.ts') as Record<string, unknown>
-      return mod['disable_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'disable_slo_op': {
-      const mod = await import('./apis/disable_slo_op.ts') as Record<string, unknown>
-      return mod['disable_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'duplicate_exception_list': {
-      const mod = await import('./apis/duplicate_exception_list.ts') as Record<string, unknown>
-      return mod['duplicate_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'enable_attack_discovery_schedules': {
-      const mod = await import('./apis/enable_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['enable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'enable_slo_op': {
-      const mod = await import('./apis/enable_slo_op.ts') as Record<string, unknown>
-      return mod['enable_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_execute_action': {
-      const mod = await import('./apis/endpoint_execute_action.ts') as Record<string, unknown>
-      return mod['endpoint_execute_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_file_download': {
-      const mod = await import('./apis/endpoint_file_download.ts') as Record<string, unknown>
-      return mod['endpoint_file_downloadDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_file_info': {
-      const mod = await import('./apis/endpoint_file_info.ts') as Record<string, unknown>
-      return mod['endpoint_file_infoDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_generate_memory_dump': {
-      const mod = await import('./apis/endpoint_generate_memory_dump.ts') as Record<string, unknown>
-      return mod['endpoint_generate_memory_dumpDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_actions_details': {
-      const mod = await import('./apis/endpoint_get_actions_details.ts') as Record<string, unknown>
-      return mod['endpoint_get_actions_detailsDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_actions_list': {
-      const mod = await import('./apis/endpoint_get_actions_list.ts') as Record<string, unknown>
-      return mod['endpoint_get_actions_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_actions_state': {
-      const mod = await import('./apis/endpoint_get_actions_state.ts') as Record<string, unknown>
-      return mod['endpoint_get_actions_stateDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_actions_status': {
-      const mod = await import('./apis/endpoint_get_actions_status.ts') as Record<string, unknown>
-      return mod['endpoint_get_actions_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_file_action': {
-      const mod = await import('./apis/endpoint_get_file_action.ts') as Record<string, unknown>
-      return mod['endpoint_get_file_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_get_processes_action': {
-      const mod = await import('./apis/endpoint_get_processes_action.ts') as Record<string, unknown>
-      return mod['endpoint_get_processes_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_isolate_action': {
-      const mod = await import('./apis/endpoint_isolate_action.ts') as Record<string, unknown>
-      return mod['endpoint_isolate_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_kill_process_action': {
-      const mod = await import('./apis/endpoint_kill_process_action.ts') as Record<string, unknown>
-      return mod['endpoint_kill_process_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_scan_action': {
-      const mod = await import('./apis/endpoint_scan_action.ts') as Record<string, unknown>
-      return mod['endpoint_scan_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_create_script': {
-      const mod = await import('./apis/endpoint_script_library_create_script.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_create_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_delete_script': {
-      const mod = await import('./apis/endpoint_script_library_delete_script.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_delete_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_download_script': {
-      const mod = await import('./apis/endpoint_script_library_download_script.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_download_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_get_one_script': {
-      const mod = await import('./apis/endpoint_script_library_get_one_script.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_get_one_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_list_scripts': {
-      const mod = await import('./apis/endpoint_script_library_list_scripts.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_list_scriptsDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_script_library_patch_update_script': {
-      const mod = await import('./apis/endpoint_script_library_patch_update_script.ts') as Record<string, unknown>
-      return mod['endpoint_script_library_patch_update_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_suspend_process_action': {
-      const mod = await import('./apis/endpoint_suspend_process_action.ts') as Record<string, unknown>
-      return mod['endpoint_suspend_process_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_unisolate_action': {
-      const mod = await import('./apis/endpoint_unisolate_action.ts') as Record<string, unknown>
-      return mod['endpoint_unisolate_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'endpoint_upload_action': {
-      const mod = await import('./apis/endpoint_upload_action.ts') as Record<string, unknown>
-      return mod['endpoint_upload_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'export_exception_list': {
-      const mod = await import('./apis/export_exception_list.ts') as Record<string, unknown>
-      return mod['export_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'export_list_items': {
-      const mod = await import('./apis/export_list_items.ts') as Record<string, unknown>
-      return mod['export_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'export_rules': {
-      const mod = await import('./apis/export_rules.ts') as Record<string, unknown>
-      return mod['export_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'export_timelines': {
-      const mod = await import('./apis/export_timelines.ts') as Record<string, unknown>
-      return mod['export_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'finalize_alerts_migration': {
-      const mod = await import('./apis/finalize_alerts_migration.ts') as Record<string, unknown>
-      return mod['finalize_alerts_migrationDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_anonymization_fields': {
-      const mod = await import('./apis/find_anonymization_fields.ts') as Record<string, unknown>
-      return mod['find_anonymization_fieldsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_asset_criticality_records': {
-      const mod = await import('./apis/find_asset_criticality_records.ts') as Record<string, unknown>
-      return mod['find_asset_criticality_recordsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_attack_discovery_schedules': {
-      const mod = await import('./apis/find_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['find_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_case_activity_default_space': {
-      const mod = await import('./apis/find_case_activity_default_space.ts') as Record<string, unknown>
-      return mod['find_case_activity_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_case_attachments_default_space': {
-      const mod = await import('./apis/find_case_attachments_default_space.ts') as Record<string, unknown>
-      return mod['find_case_attachments_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_case_comments_default_space': {
-      const mod = await import('./apis/find_case_comments_default_space.ts') as Record<string, unknown>
-      return mod['find_case_comments_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_case_connectors_default_space': {
-      const mod = await import('./apis/find_case_connectors_default_space.ts') as Record<string, unknown>
-      return mod['find_case_connectors_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_cases_default_space': {
-      const mod = await import('./apis/find_cases_default_space.ts') as Record<string, unknown>
-      return mod['find_cases_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_conversations': {
-      const mod = await import('./apis/find_conversations.ts') as Record<string, unknown>
-      return mod['find_conversationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_endpoint_list_items': {
-      const mod = await import('./apis/find_endpoint_list_items.ts') as Record<string, unknown>
-      return mod['find_endpoint_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_exception_list_items': {
-      const mod = await import('./apis/find_exception_list_items.ts') as Record<string, unknown>
-      return mod['find_exception_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_exception_lists': {
-      const mod = await import('./apis/find_exception_lists.ts') as Record<string, unknown>
-      return mod['find_exception_listsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_knowledge_base_entries': {
-      const mod = await import('./apis/find_knowledge_base_entries.ts') as Record<string, unknown>
-      return mod['find_knowledge_base_entriesDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_list_items': {
-      const mod = await import('./apis/find_list_items.ts') as Record<string, unknown>
-      return mod['find_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_lists': {
-      const mod = await import('./apis/find_lists.ts') as Record<string, unknown>
-      return mod['find_listsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_prompts': {
-      const mod = await import('./apis/find_prompts.ts') as Record<string, unknown>
-      return mod['find_promptsDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_rules': {
-      const mod = await import('./apis/find_rules.ts') as Record<string, unknown>
-      return mod['find_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'find_slos_op': {
-      const mod = await import('./apis/find_slos_op.ts') as Record<string, unknown>
-      return mod['find_slos_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connector_connectorid_oauth_start': {
-      const mod = await import('./apis/get_actions_connector_connectorid_oauth_start.ts') as Record<string, unknown>
-      return mod['get_actions_connector_connectorid_oauth_startDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connector_id': {
-      const mod = await import('./apis/get_actions_connector_id.ts') as Record<string, unknown>
-      return mod['get_actions_connector_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connector_oauth_callback': {
-      const mod = await import('./apis/get_actions_connector_oauth_callback.ts') as Record<string, unknown>
-      return mod['get_actions_connector_oauth_callbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connector_oauth_callback_script': {
-      const mod = await import('./apis/get_actions_connector_oauth_callback_script.ts') as Record<string, unknown>
-      return mod['get_actions_connector_oauth_callback_scriptDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connector_types': {
-      const mod = await import('./apis/get_actions_connector_types.ts') as Record<string, unknown>
-      return mod['get_actions_connector_typesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_actions_connectors': {
-      const mod = await import('./apis/get_actions_connectors.ts') as Record<string, unknown>
-      return mod['get_actions_connectorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_a2a_agentid.json': {
-      const mod = await import('./apis/get_agent_builder_a2a_agentid.json.ts') as Record<string, unknown>
-      return mod['get_agent_builder_a2a_agentid_jsonDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_agents': {
-      const mod = await import('./apis/get_agent_builder_agents.ts') as Record<string, unknown>
-      return mod['get_agent_builder_agentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_agents_id': {
-      const mod = await import('./apis/get_agent_builder_agents_id.ts') as Record<string, unknown>
-      return mod['get_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_agents_id_access_control': {
-      const mod = await import('./apis/get_agent_builder_agents_id_access_control.ts') as Record<string, unknown>
-      return mod['get_agent_builder_agents_id_access_controlDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_conversations': {
-      const mod = await import('./apis/get_agent_builder_conversations.ts') as Record<string, unknown>
-      return mod['get_agent_builder_conversationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_conversations_conversation_id': {
-      const mod = await import('./apis/get_agent_builder_conversations_conversation_id.ts') as Record<string, unknown>
-      return mod['get_agent_builder_conversations_conversation_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_conversations_conversation_id_attachments': {
-      const mod = await import('./apis/get_agent_builder_conversations_conversation_id_attachments.ts') as Record<string, unknown>
-      return mod['get_agent_builder_conversations_conversation_id_attachmentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_conversations_conversation_id_attachments_attachment_id': {
-      const mod = await import('./apis/get_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
-      return mod['get_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_conversations_conversation_id_attachments_stale': {
-      const mod = await import('./apis/get_agent_builder_conversations_conversation_id_attachments_stale.ts') as Record<string, unknown>
-      return mod['get_agent_builder_conversations_conversation_id_attachments_staleDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_plugins': {
-      const mod = await import('./apis/get_agent_builder_plugins.ts') as Record<string, unknown>
-      return mod['get_agent_builder_pluginsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_plugins_pluginid': {
-      const mod = await import('./apis/get_agent_builder_plugins_pluginid.ts') as Record<string, unknown>
-      return mod['get_agent_builder_plugins_pluginidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_skills': {
-      const mod = await import('./apis/get_agent_builder_skills.ts') as Record<string, unknown>
-      return mod['get_agent_builder_skillsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_skills_skillid': {
-      const mod = await import('./apis/get_agent_builder_skills_skillid.ts') as Record<string, unknown>
-      return mod['get_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_tools': {
-      const mod = await import('./apis/get_agent_builder_tools.ts') as Record<string, unknown>
-      return mod['get_agent_builder_toolsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_builder_tools_toolid': {
-      const mod = await import('./apis/get_agent_builder_tools_toolid.ts') as Record<string, unknown>
-      return mod['get_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_configurations': {
-      const mod = await import('./apis/get_agent_configurations.ts') as Record<string, unknown>
-      return mod['get_agent_configurationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_agent_name_for_service': {
-      const mod = await import('./apis/get_agent_name_for_service.ts') as Record<string, unknown>
-      return mod['get_agent_name_for_serviceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_health': {
-      const mod = await import('./apis/get_alerting_health.ts') as Record<string, unknown>
-      return mod['get_alerting_healthDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_rule_id': {
-      const mod = await import('./apis/get_alerting_rule_id.ts') as Record<string, unknown>
-      return mod['get_alerting_rule_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_rule_id_query_inspector': {
-      const mod = await import('./apis/get_alerting_rule_id_query_inspector.ts') as Record<string, unknown>
-      return mod['get_alerting_rule_id_query_inspectorDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_rules_backfill_id': {
-      const mod = await import('./apis/get_alerting_rules_backfill_id.ts') as Record<string, unknown>
-      return mod['get_alerting_rules_backfill_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_rules_find': {
-      const mod = await import('./apis/get_alerting_rules_find.ts') as Record<string, unknown>
-      return mod['get_alerting_rules_findDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_action_policies': {
-      const mod = await import('./apis/get_alerting_v2_action_policies.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_action_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_action_policies_id': {
-      const mod = await import('./apis/get_alerting_v2_action_policies_id.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_execution_history_action_policies': {
-      const mod = await import('./apis/get_alerting_v2_execution_history_action_policies.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_execution_history_action_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_execution_history_rules': {
-      const mod = await import('./apis/get_alerting_v2_execution_history_rules.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_execution_history_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_rules': {
-      const mod = await import('./apis/get_alerting_v2_rules.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_alerting_v2_rules_id': {
-      const mod = await import('./apis/get_alerting_v2_rules_id.ts') as Record<string, unknown>
-      return mod['get_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_all_data_views_default': {
-      const mod = await import('./apis/get_all_data_views_default.ts') as Record<string, unknown>
-      return mod['get_all_data_views_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_annotation': {
-      const mod = await import('./apis/get_annotation.ts') as Record<string, unknown>
-      return mod['get_annotationDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_applicable_fields_default_space': {
-      const mod = await import('./apis/get_applicable_fields_default_space.ts') as Record<string, unknown>
-      return mod['get_applicable_fields_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_asset_criticality_record': {
-      const mod = await import('./apis/get_asset_criticality_record.ts') as Record<string, unknown>
-      return mod['get_asset_criticality_recordDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_attack_discovery_generation': {
-      const mod = await import('./apis/get_attack_discovery_generation.ts') as Record<string, unknown>
-      return mod['get_attack_discovery_generationDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_attack_discovery_generations': {
-      const mod = await import('./apis/get_attack_discovery_generations.ts') as Record<string, unknown>
-      return mod['get_attack_discovery_generationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_attack_discovery_schedules': {
-      const mod = await import('./apis/get_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['get_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_alerts_default_space': {
-      const mod = await import('./apis/get_case_alerts_default_space.ts') as Record<string, unknown>
-      return mod['get_case_alerts_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_applicable_fields_default_space': {
-      const mod = await import('./apis/get_case_applicable_fields_default_space.ts') as Record<string, unknown>
-      return mod['get_case_applicable_fields_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_attachment_default_space': {
-      const mod = await import('./apis/get_case_attachment_default_space.ts') as Record<string, unknown>
-      return mod['get_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_comment_default_space': {
-      const mod = await import('./apis/get_case_comment_default_space.ts') as Record<string, unknown>
-      return mod['get_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_configuration_default_space': {
-      const mod = await import('./apis/get_case_configuration_default_space.ts') as Record<string, unknown>
-      return mod['get_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_default_space': {
-      const mod = await import('./apis/get_case_default_space.ts') as Record<string, unknown>
-      return mod['get_case_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_field_definition_default_space': {
-      const mod = await import('./apis/get_case_field_definition_default_space.ts') as Record<string, unknown>
-      return mod['get_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_field_definitions_default_space': {
-      const mod = await import('./apis/get_case_field_definitions_default_space.ts') as Record<string, unknown>
-      return mod['get_case_field_definitions_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_reporters_default_space': {
-      const mod = await import('./apis/get_case_reporters_default_space.ts') as Record<string, unknown>
-      return mod['get_case_reporters_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_tags_default_space': {
-      const mod = await import('./apis/get_case_tags_default_space.ts') as Record<string, unknown>
-      return mod['get_case_tags_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_template_default_space': {
-      const mod = await import('./apis/get_case_template_default_space.ts') as Record<string, unknown>
-      return mod['get_case_template_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_case_templates_default_space': {
-      const mod = await import('./apis/get_case_templates_default_space.ts') as Record<string, unknown>
-      return mod['get_case_templates_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_cases_by_alert_default_space': {
-      const mod = await import('./apis/get_cases_by_alert_default_space.ts') as Record<string, unknown>
-      return mod['get_cases_by_alert_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_context_engine_ai_index': {
-      const mod = await import('./apis/get_context_engine_ai_index.ts') as Record<string, unknown>
-      return mod['get_context_engine_ai_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_context_engine_ai_index_aiindexid': {
-      const mod = await import('./apis/get_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
-      return mod['get_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_context_engine_ai_index_aiindexid_describe': {
-      const mod = await import('./apis/get_context_engine_ai_index_aiindexid_describe.ts') as Record<string, unknown>
-      return mod['get_context_engine_ai_index_aiindexid_describeDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_dashboard': {
-      const mod = await import('./apis/get_dashboard.ts') as Record<string, unknown>
-      return mod['get_dashboardDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_data_view_default': {
-      const mod = await import('./apis/get_data_view_default.ts') as Record<string, unknown>
-      return mod['get_data_view_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_data_views_v2': {
-      const mod = await import('./apis/get_data_views_v2.ts') as Record<string, unknown>
-      return mod['get_data_views_v2Definitions'] as KbApiDefinition[]
-    }
-    case 'get_data_views_v2_id': {
-      const mod = await import('./apis/get_data_views_v2_id.ts') as Record<string, unknown>
-      return mod['get_data_views_v2_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_default_data_view_default': {
-      const mod = await import('./apis/get_default_data_view_default.ts') as Record<string, unknown>
-      return mod['get_default_data_view_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_definitions_op': {
-      const mod = await import('./apis/get_definitions_op.ts') as Record<string, unknown>
-      return mod['get_definitions_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_discover_session': {
-      const mod = await import('./apis/get_discover_session.ts') as Record<string, unknown>
-      return mod['get_discover_sessionDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_draft_timelines': {
-      const mod = await import('./apis/get_draft_timelines.ts') as Record<string, unknown>
-      return mod['get_draft_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_endpoint_metadata': {
-      const mod = await import('./apis/get_endpoint_metadata.ts') as Record<string, unknown>
-      return mod['get_endpoint_metadataDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_endpoint_metadata_list': {
-      const mod = await import('./apis/get_endpoint_metadata_list.ts') as Record<string, unknown>
-      return mod['get_endpoint_metadata_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_environments_for_service': {
-      const mod = await import('./apis/get_environments_for_service.ts') as Record<string, unknown>
-      return mod['get_environments_for_serviceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_features': {
-      const mod = await import('./apis/get_features.ts') as Record<string, unknown>
-      return mod['get_featuresDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_download_sources': {
-      const mod = await import('./apis/get_fleet_agent_download_sources.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_download_sourcesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_download_sources_sourceid': {
-      const mod = await import('./apis/get_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies': {
-      const mod = await import('./apis/get_fleet_agent_policies.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies_agentpolicyid': {
-      const mod = await import('./apis/get_fleet_agent_policies_agentpolicyid.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policies_agentpolicyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_status': {
-      const mod = await import('./apis/get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_status.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies_agentpolicyid_download': {
-      const mod = await import('./apis/get_fleet_agent_policies_agentpolicyid_download.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policies_agentpolicyid_downloadDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies_agentpolicyid_full': {
-      const mod = await import('./apis/get_fleet_agent_policies_agentpolicyid_full.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policies_agentpolicyid_fullDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_policies_agentpolicyid_outputs': {
-      const mod = await import('./apis/get_fleet_agent_policies_agentpolicyid_outputs.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_policies_agentpolicyid_outputsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_status': {
-      const mod = await import('./apis/get_fleet_agent_status.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agent_status_data': {
-      const mod = await import('./apis/get_fleet_agent_status_data.ts') as Record<string, unknown>
-      return mod['get_fleet_agent_status_dataDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agentless_policies': {
-      const mod = await import('./apis/get_fleet_agentless_policies.ts') as Record<string, unknown>
-      return mod['get_fleet_agentless_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agentless_policies_policyid': {
-      const mod = await import('./apis/get_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
-      return mod['get_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents': {
-      const mod = await import('./apis/get_fleet_agents.ts') as Record<string, unknown>
-      return mod['get_fleet_agentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_action_status': {
-      const mod = await import('./apis/get_fleet_agents_action_status.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_action_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_agentid': {
-      const mod = await import('./apis/get_fleet_agents_agentid.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_agentid_effective_config': {
-      const mod = await import('./apis/get_fleet_agents_agentid_effective_config.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_agentid_effective_configDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_agentid_uploads': {
-      const mod = await import('./apis/get_fleet_agents_agentid_uploads.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_agentid_uploadsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_available_versions': {
-      const mod = await import('./apis/get_fleet_agents_available_versions.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_available_versionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_files_fileid_filename': {
-      const mod = await import('./apis/get_fleet_agents_files_fileid_filename.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_files_fileid_filenameDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_setup': {
-      const mod = await import('./apis/get_fleet_agents_setup.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_setupDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_agents_tags': {
-      const mod = await import('./apis/get_fleet_agents_tags.ts') as Record<string, unknown>
-      return mod['get_fleet_agents_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_check_permissions': {
-      const mod = await import('./apis/get_fleet_check_permissions.ts') as Record<string, unknown>
-      return mod['get_fleet_check_permissionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_connectors': {
-      const mod = await import('./apis/get_fleet_cloud_connectors.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_connectorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_connectors_cloudconnectorid': {
-      const mod = await import('./apis/get_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_connectors_cloudconnectorid_usage': {
-      const mod = await import('./apis/get_fleet_cloud_connectors_cloudconnectorid_usage.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_connectors_cloudconnectorid_usageDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_onboarding_deployments': {
-      const mod = await import('./apis/get_fleet_cloud_onboarding_deployments.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_onboarding_deploymentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_onboarding_deployments_connector_connectorid': {
-      const mod = await import('./apis/get_fleet_cloud_onboarding_deployments_connector_connectorid.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_onboarding_deployments_connector_connectoridDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_cloud_onboarding_deployments_id': {
-      const mod = await import('./apis/get_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
-      return mod['get_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_data_streams': {
-      const mod = await import('./apis/get_fleet_data_streams.ts') as Record<string, unknown>
-      return mod['get_fleet_data_streamsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_data_streams_data': {
-      const mod = await import('./apis/get_fleet_data_streams_data.ts') as Record<string, unknown>
-      return mod['get_fleet_data_streams_dataDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_enrollment_api_keys': {
-      const mod = await import('./apis/get_fleet_enrollment_api_keys.ts') as Record<string, unknown>
-      return mod['get_fleet_enrollment_api_keysDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_enrollment_api_keys_keyid': {
-      const mod = await import('./apis/get_fleet_enrollment_api_keys_keyid.ts') as Record<string, unknown>
-      return mod['get_fleet_enrollment_api_keys_keyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_categories': {
-      const mod = await import('./apis/get_fleet_epm_categories.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_categoriesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_data_streams': {
-      const mod = await import('./apis/get_fleet_epm_data_streams.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_data_streamsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages': {
-      const mod = await import('./apis/get_fleet_epm_packages.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packagesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_bulk_rollback_taskid': {
-      const mod = await import('./apis/get_fleet_epm_packages_bulk_rollback_taskid.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_bulk_rollback_taskidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_bulk_uninstall_taskid': {
-      const mod = await import('./apis/get_fleet_epm_packages_bulk_uninstall_taskid.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_bulk_uninstall_taskidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_bulk_upgrade_taskid': {
-      const mod = await import('./apis/get_fleet_epm_packages_bulk_upgrade_taskid.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_bulk_upgrade_taskidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_installed': {
-      const mod = await import('./apis/get_fleet_epm_packages_installed.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_installedDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_limited': {
-      const mod = await import('./apis/get_fleet_epm_packages_limited.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_limitedDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_pkgname': {
-      const mod = await import('./apis/get_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_pkgname_pkgversion': {
-      const mod = await import('./apis/get_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_pkgname_pkgversion_dependencies': {
-      const mod = await import('./apis/get_fleet_epm_packages_pkgname_pkgversion_dependencies.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_pkgname_pkgversion_dependenciesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_pkgname_pkgversion_filepath': {
-      const mod = await import('./apis/get_fleet_epm_packages_pkgname_pkgversion_filepath.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_pkgname_pkgversion_filepathDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_packages_pkgname_stats': {
-      const mod = await import('./apis/get_fleet_epm_packages_pkgname_stats.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_packages_pkgname_statsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_templates_pkgname_pkgversion_inputs': {
-      const mod = await import('./apis/get_fleet_epm_templates_pkgname_pkgversion_inputs.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_templates_pkgname_pkgversion_inputsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_epm_verification_key_id': {
-      const mod = await import('./apis/get_fleet_epm_verification_key_id.ts') as Record<string, unknown>
-      return mod['get_fleet_epm_verification_key_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_fleet_server_hosts': {
-      const mod = await import('./apis/get_fleet_fleet_server_hosts.ts') as Record<string, unknown>
-      return mod['get_fleet_fleet_server_hostsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_fleet_server_hosts_itemid': {
-      const mod = await import('./apis/get_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
-      return mod['get_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_kubernetes': {
-      const mod = await import('./apis/get_fleet_kubernetes.ts') as Record<string, unknown>
-      return mod['get_fleet_kubernetesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_kubernetes_download': {
-      const mod = await import('./apis/get_fleet_kubernetes_download.ts') as Record<string, unknown>
-      return mod['get_fleet_kubernetes_downloadDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_managed_integrations': {
-      const mod = await import('./apis/get_fleet_managed_integrations.ts') as Record<string, unknown>
-      return mod['get_fleet_managed_integrationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_managed_integrations_policyid': {
-      const mod = await import('./apis/get_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
-      return mod['get_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_outputs': {
-      const mod = await import('./apis/get_fleet_outputs.ts') as Record<string, unknown>
-      return mod['get_fleet_outputsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_outputs_outputid': {
-      const mod = await import('./apis/get_fleet_outputs_outputid.ts') as Record<string, unknown>
-      return mod['get_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_outputs_outputid_health': {
-      const mod = await import('./apis/get_fleet_outputs_outputid_health.ts') as Record<string, unknown>
-      return mod['get_fleet_outputs_outputid_healthDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_package_policies': {
-      const mod = await import('./apis/get_fleet_package_policies.ts') as Record<string, unknown>
-      return mod['get_fleet_package_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_package_policies_packagepolicyid': {
-      const mod = await import('./apis/get_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
-      return mod['get_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_proxies': {
-      const mod = await import('./apis/get_fleet_proxies.ts') as Record<string, unknown>
-      return mod['get_fleet_proxiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_proxies_itemid': {
-      const mod = await import('./apis/get_fleet_proxies_itemid.ts') as Record<string, unknown>
-      return mod['get_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_remote_synced_integrations_outputid_remote_status': {
-      const mod = await import('./apis/get_fleet_remote_synced_integrations_outputid_remote_status.ts') as Record<string, unknown>
-      return mod['get_fleet_remote_synced_integrations_outputid_remote_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_remote_synced_integrations_status': {
-      const mod = await import('./apis/get_fleet_remote_synced_integrations_status.ts') as Record<string, unknown>
-      return mod['get_fleet_remote_synced_integrations_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_settings': {
-      const mod = await import('./apis/get_fleet_settings.ts') as Record<string, unknown>
-      return mod['get_fleet_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_space_settings': {
-      const mod = await import('./apis/get_fleet_space_settings.ts') as Record<string, unknown>
-      return mod['get_fleet_space_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_uninstall_tokens': {
-      const mod = await import('./apis/get_fleet_uninstall_tokens.ts') as Record<string, unknown>
-      return mod['get_fleet_uninstall_tokensDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_fleet_uninstall_tokens_uninstalltokenid': {
-      const mod = await import('./apis/get_fleet_uninstall_tokens_uninstalltokenid.ts') as Record<string, unknown>
-      return mod['get_fleet_uninstall_tokens_uninstalltokenidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_knowledge_base': {
-      const mod = await import('./apis/get_knowledge_base.ts') as Record<string, unknown>
-      return mod['get_knowledge_baseDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_links': {
-      const mod = await import('./apis/get_links.ts') as Record<string, unknown>
-      return mod['get_linksDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_links_id': {
-      const mod = await import('./apis/get_links_id.ts') as Record<string, unknown>
-      return mod['get_links_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_logstash_pipeline': {
-      const mod = await import('./apis/get_logstash_pipeline.ts') as Record<string, unknown>
-      return mod['get_logstash_pipelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_logstash_pipelines': {
-      const mod = await import('./apis/get_logstash_pipelines.ts') as Record<string, unknown>
-      return mod['get_logstash_pipelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_maintenance_window_find': {
-      const mod = await import('./apis/get_maintenance_window_find.ts') as Record<string, unknown>
-      return mod['get_maintenance_window_findDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_maintenance_window_id': {
-      const mod = await import('./apis/get_maintenance_window_id.ts') as Record<string, unknown>
-      return mod['get_maintenance_window_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_markdowns': {
-      const mod = await import('./apis/get_markdowns.ts') as Record<string, unknown>
-      return mod['get_markdownsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_markdowns_id': {
-      const mod = await import('./apis/get_markdowns_id.ts') as Record<string, unknown>
-      return mod['get_markdowns_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_model_management_feature_settings': {
-      const mod = await import('./apis/get_model_management_feature_settings.ts') as Record<string, unknown>
-      return mod['get_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_notes': {
-      const mod = await import('./apis/get_notes.ts') as Record<string, unknown>
-      return mod['get_notesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_parameter': {
-      const mod = await import('./apis/get_parameter.ts') as Record<string, unknown>
-      return mod['get_parameterDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_parameters': {
-      const mod = await import('./apis/get_parameters.ts') as Record<string, unknown>
-      return mod['get_parametersDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_policy_response': {
-      const mod = await import('./apis/get_policy_response.ts') as Record<string, unknown>
-      return mod['get_policy_responseDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_private_location': {
-      const mod = await import('./apis/get_private_location.ts') as Record<string, unknown>
-      return mod['get_private_locationDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_private_locations': {
-      const mod = await import('./apis/get_private_locations.ts') as Record<string, unknown>
-      return mod['get_private_locationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_privileged_access_detection_package_status': {
-      const mod = await import('./apis/get_privileged_access_detection_package_status.ts') as Record<string, unknown>
-      return mod['get_privileged_access_detection_package_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_profiling_setup_es_resources': {
-      const mod = await import('./apis/get_profiling_setup_es_resources.ts') as Record<string, unknown>
-      return mod['get_profiling_setup_es_resourcesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_protection_updates_note': {
-      const mod = await import('./apis/get_protection_updates_note.ts') as Record<string, unknown>
-      return mod['get_protection_updates_noteDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_risk_score_history': {
-      const mod = await import('./apis/get_risk_score_history.ts') as Record<string, unknown>
-      return mod['get_risk_score_historyDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_rule_types': {
-      const mod = await import('./apis/get_rule_types.ts') as Record<string, unknown>
-      return mod['get_rule_typesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_runtime_field_default': {
-      const mod = await import('./apis/get_runtime_field_default.ts') as Record<string, unknown>
-      return mod['get_runtime_field_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_saved_objects_find': {
-      const mod = await import('./apis/get_saved_objects_find.ts') as Record<string, unknown>
-      return mod['get_saved_objects_findDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_saved_objects_resolve_type_id': {
-      const mod = await import('./apis/get_saved_objects_resolve_type_id.ts') as Record<string, unknown>
-      return mod['get_saved_objects_resolve_type_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_saved_objects_type_id': {
-      const mod = await import('./apis/get_saved_objects_type_id.ts') as Record<string, unknown>
-      return mod['get_saved_objects_type_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_entity_store_entities': {
-      const mod = await import('./apis/get_security_entity_store_entities.ts') as Record<string, unknown>
-      return mod['get_security_entity_store_entitiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_entity_store_resolution_group': {
-      const mod = await import('./apis/get_security_entity_store_resolution_group.ts') as Record<string, unknown>
-      return mod['get_security_entity_store_resolution_groupDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_entity_store_resolution_rules': {
-      const mod = await import('./apis/get_security_entity_store_resolution_rules.ts') as Record<string, unknown>
-      return mod['get_security_entity_store_resolution_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_entity_store_status': {
-      const mod = await import('./apis/get_security_entity_store_status.ts') as Record<string, unknown>
-      return mod['get_security_entity_store_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_role': {
-      const mod = await import('./apis/get_security_role.ts') as Record<string, unknown>
-      return mod['get_security_roleDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_security_role_name': {
-      const mod = await import('./apis/get_security_role_name.ts') as Record<string, unknown>
-      return mod['get_security_role_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_single_agent_configuration': {
-      const mod = await import('./apis/get_single_agent_configuration.ts') as Record<string, unknown>
-      return mod['get_single_agent_configurationDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_slo_global_settings_op': {
-      const mod = await import('./apis/get_slo_global_settings_op.ts') as Record<string, unknown>
-      return mod['get_slo_global_settings_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_slo_op': {
-      const mod = await import('./apis/get_slo_op.ts') as Record<string, unknown>
-      return mod['get_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_snapshot_op': {
-      const mod = await import('./apis/get_snapshot_op.ts') as Record<string, unknown>
-      return mod['get_snapshot_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_source_maps': {
-      const mod = await import('./apis/get_source_maps.ts') as Record<string, unknown>
-      return mod['get_source_mapsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_spaces_space': {
-      const mod = await import('./apis/get_spaces_space.ts') as Record<string, unknown>
-      return mod['get_spaces_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_spaces_space_id': {
-      const mod = await import('./apis/get_spaces_space_id.ts') as Record<string, unknown>
-      return mod['get_spaces_space_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_status': {
-      const mod = await import('./apis/get_status.ts') as Record<string, unknown>
-      return mod['get_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_streams': {
-      const mod = await import('./apis/get_streams.ts') as Record<string, unknown>
-      return mod['get_streamsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_streams_name': {
-      const mod = await import('./apis/get_streams_name.ts') as Record<string, unknown>
-      return mod['get_streams_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_streams_name_ingest': {
-      const mod = await import('./apis/get_streams_name_ingest.ts') as Record<string, unknown>
-      return mod['get_streams_name_ingestDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_streams_streamname_attachments': {
-      const mod = await import('./apis/get_streams_streamname_attachments.ts') as Record<string, unknown>
-      return mod['get_streams_streamname_attachmentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_synthetic_monitor': {
-      const mod = await import('./apis/get_synthetic_monitor.ts') as Record<string, unknown>
-      return mod['get_synthetic_monitorDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_synthetic_monitors': {
-      const mod = await import('./apis/get_synthetic_monitors.ts') as Record<string, unknown>
-      return mod['get_synthetic_monitorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_tags': {
-      const mod = await import('./apis/get_tags.ts') as Record<string, unknown>
-      return mod['get_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_tags_id': {
-      const mod = await import('./apis/get_tags_id.ts') as Record<string, unknown>
-      return mod['get_tags_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_timeline': {
-      const mod = await import('./apis/get_timeline.ts') as Record<string, unknown>
-      return mod['get_timelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_timelines': {
-      const mod = await import('./apis/get_timelines.ts') as Record<string, unknown>
-      return mod['get_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_upgrade_status': {
-      const mod = await import('./apis/get_upgrade_status.ts') as Record<string, unknown>
-      return mod['get_upgrade_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_uptime_settings': {
-      const mod = await import('./apis/get_uptime_settings.ts') as Record<string, unknown>
-      return mod['get_uptime_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_url': {
-      const mod = await import('./apis/get_url.ts') as Record<string, unknown>
-      return mod['get_urlDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_vega': {
-      const mod = await import('./apis/get_vega.ts') as Record<string, unknown>
-      return mod['get_vegaDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_vega_id': {
-      const mod = await import('./apis/get_vega_id.ts') as Record<string, unknown>
-      return mod['get_vega_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_visualization': {
-      const mod = await import('./apis/get_visualization.ts') as Record<string, unknown>
-      return mod['get_visualizationDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_watchlist': {
-      const mod = await import('./apis/get_watchlist.ts') as Record<string, unknown>
-      return mod['get_watchlistDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows': {
-      const mod = await import('./apis/get_workflows.ts') as Record<string, unknown>
-      return mod['get_workflowsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_aggs': {
-      const mod = await import('./apis/get_workflows_aggs.ts') as Record<string, unknown>
-      return mod['get_workflows_aggsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_connectors': {
-      const mod = await import('./apis/get_workflows_connectors.ts') as Record<string, unknown>
-      return mod['get_workflows_connectorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid': {
-      const mod = await import('./apis/get_workflows_executions_executionid.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_children': {
-      const mod = await import('./apis/get_workflows_executions_executionid_children.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_childrenDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_logs': {
-      const mod = await import('./apis/get_workflows_executions_executionid_logs.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_logsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_step_stepexecutionid': {
-      const mod = await import('./apis/get_workflows_executions_executionid_step_stepexecutionid.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_step_stepexecutionidDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_steps': {
-      const mod = await import('./apis/get_workflows_executions_executionid_steps.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_stepsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_steps_stepid_resume_external': {
-      const mod = await import('./apis/get_workflows_executions_executionid_steps_stepid_resume_external.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_steps_stepid_resume_externalDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_executions_executionid_steps_stepid_resume_external_form': {
-      const mod = await import('./apis/get_workflows_executions_executionid_steps_stepid_resume_external_form.ts') as Record<string, unknown>
-      return mod['get_workflows_executions_executionid_steps_stepid_resume_external_formDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_schema': {
-      const mod = await import('./apis/get_workflows_schema.ts') as Record<string, unknown>
-      return mod['get_workflows_schemaDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_stats': {
-      const mod = await import('./apis/get_workflows_stats.ts') as Record<string, unknown>
-      return mod['get_workflows_statsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_workflow_executions': {
-      const mod = await import('./apis/get_workflows_workflow_executions.ts') as Record<string, unknown>
-      return mod['get_workflows_workflow_executionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_workflow_id': {
-      const mod = await import('./apis/get_workflows_workflow_id.ts') as Record<string, unknown>
-      return mod['get_workflows_workflow_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_workflow_workflowid_executions': {
-      const mod = await import('./apis/get_workflows_workflow_workflowid_executions.ts') as Record<string, unknown>
-      return mod['get_workflows_workflow_workflowid_executionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'get_workflows_workflow_workflowid_executions_steps': {
-      const mod = await import('./apis/get_workflows_workflow_workflowid_executions_steps.ts') as Record<string, unknown>
-      return mod['get_workflows_workflow_workflowid_executions_stepsDefinitions'] as KbApiDefinition[]
-    }
-    case 'import_exception_list': {
-      const mod = await import('./apis/import_exception_list.ts') as Record<string, unknown>
-      return mod['import_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'import_list_items': {
-      const mod = await import('./apis/import_list_items.ts') as Record<string, unknown>
-      return mod['import_list_itemsDefinitions'] as KbApiDefinition[]
-    }
-    case 'import_rules': {
-      const mod = await import('./apis/import_rules.ts') as Record<string, unknown>
-      return mod['import_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'import_timelines': {
-      const mod = await import('./apis/import_timelines.ts') as Record<string, unknown>
-      return mod['import_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'init_monitoring_engine': {
-      const mod = await import('./apis/init_monitoring_engine.ts') as Record<string, unknown>
-      return mod['init_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'initialize_security_solution': {
-      const mod = await import('./apis/initialize_security_solution.ts') as Record<string, unknown>
-      return mod['initialize_security_solutionDefinitions'] as KbApiDefinition[]
-    }
-    case 'install_prebuilt_rules_and_timelines': {
-      const mod = await import('./apis/install_prebuilt_rules_and_timelines.ts') as Record<string, unknown>
-      return mod['install_prebuilt_rules_and_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'install_prepacked_timelines': {
-      const mod = await import('./apis/install_prepacked_timelines.ts') as Record<string, unknown>
-      return mod['install_prepacked_timelinesDefinitions'] as KbApiDefinition[]
-    }
-    case 'install_privileged_access_detection_package': {
-      const mod = await import('./apis/install_privileged_access_detection_package.ts') as Record<string, unknown>
-      return mod['install_privileged_access_detection_packageDefinitions'] as KbApiDefinition[]
-    }
-    case 'list_priv_mon_users': {
-      const mod = await import('./apis/list_priv_mon_users.ts') as Record<string, unknown>
-      return mod['list_priv_mon_usersDefinitions'] as KbApiDefinition[]
-    }
-    case 'list_watchlists': {
-      const mod = await import('./apis/list_watchlists.ts') as Record<string, unknown>
-      return mod['list_watchlistsDefinitions'] as KbApiDefinition[]
-    }
-    case 'ml_sync': {
-      const mod = await import('./apis/ml_sync.ts') as Record<string, unknown>
-      return mod['ml_syncDefinitions'] as KbApiDefinition[]
-    }
-    case 'ml_update_jobs_spaces': {
-      const mod = await import('./apis/ml_update_jobs_spaces.ts') as Record<string, unknown>
-      return mod['ml_update_jobs_spacesDefinitions'] as KbApiDefinition[]
-    }
-    case 'ml_update_trained_models_spaces': {
-      const mod = await import('./apis/ml_update_trained_models_spaces.ts') as Record<string, unknown>
-      return mod['ml_update_trained_models_spacesDefinitions'] as KbApiDefinition[]
-    }
-    case 'observability_ai_assistant_chat_complete': {
-      const mod = await import('./apis/observability_ai_assistant_chat_complete.ts') as Record<string, unknown>
-      return mod['observability_ai_assistant_chat_completeDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_copy_packs': {
-      const mod = await import('./apis/osquery_copy_packs.ts') as Record<string, unknown>
-      return mod['osquery_copy_packsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_copy_saved_query': {
-      const mod = await import('./apis/osquery_copy_saved_query.ts') as Record<string, unknown>
-      return mod['osquery_copy_saved_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_create_live_query': {
-      const mod = await import('./apis/osquery_create_live_query.ts') as Record<string, unknown>
-      return mod['osquery_create_live_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_create_packs': {
-      const mod = await import('./apis/osquery_create_packs.ts') as Record<string, unknown>
-      return mod['osquery_create_packsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_create_saved_query': {
-      const mod = await import('./apis/osquery_create_saved_query.ts') as Record<string, unknown>
-      return mod['osquery_create_saved_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_delete_packs': {
-      const mod = await import('./apis/osquery_delete_packs.ts') as Record<string, unknown>
-      return mod['osquery_delete_packsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_delete_saved_query': {
-      const mod = await import('./apis/osquery_delete_saved_query.ts') as Record<string, unknown>
-      return mod['osquery_delete_saved_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_export_live_query_results': {
-      const mod = await import('./apis/osquery_export_live_query_results.ts') as Record<string, unknown>
-      return mod['osquery_export_live_query_resultsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_export_scheduled_query_results': {
-      const mod = await import('./apis/osquery_export_scheduled_query_results.ts') as Record<string, unknown>
-      return mod['osquery_export_scheduled_query_resultsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_find_live_queries': {
-      const mod = await import('./apis/osquery_find_live_queries.ts') as Record<string, unknown>
-      return mod['osquery_find_live_queriesDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_find_packs': {
-      const mod = await import('./apis/osquery_find_packs.ts') as Record<string, unknown>
-      return mod['osquery_find_packsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_find_saved_queries': {
-      const mod = await import('./apis/osquery_find_saved_queries.ts') as Record<string, unknown>
-      return mod['osquery_find_saved_queriesDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_live_query_details': {
-      const mod = await import('./apis/osquery_get_live_query_details.ts') as Record<string, unknown>
-      return mod['osquery_get_live_query_detailsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_live_query_results': {
-      const mod = await import('./apis/osquery_get_live_query_results.ts') as Record<string, unknown>
-      return mod['osquery_get_live_query_resultsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_packs_details': {
-      const mod = await import('./apis/osquery_get_packs_details.ts') as Record<string, unknown>
-      return mod['osquery_get_packs_detailsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_saved_query_details': {
-      const mod = await import('./apis/osquery_get_saved_query_details.ts') as Record<string, unknown>
-      return mod['osquery_get_saved_query_detailsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_scheduled_action_results': {
-      const mod = await import('./apis/osquery_get_scheduled_action_results.ts') as Record<string, unknown>
-      return mod['osquery_get_scheduled_action_resultsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_scheduled_query_results': {
-      const mod = await import('./apis/osquery_get_scheduled_query_results.ts') as Record<string, unknown>
-      return mod['osquery_get_scheduled_query_resultsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_get_unified_history': {
-      const mod = await import('./apis/osquery_get_unified_history.ts') as Record<string, unknown>
-      return mod['osquery_get_unified_historyDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_update_packs': {
-      const mod = await import('./apis/osquery_update_packs.ts') as Record<string, unknown>
-      return mod['osquery_update_packsDefinitions'] as KbApiDefinition[]
-    }
-    case 'osquery_update_saved_query': {
-      const mod = await import('./apis/osquery_update_saved_query.ts') as Record<string, unknown>
-      return mod['osquery_update_saved_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_agent_builder_conversations_conversation_id_attachments_attachment_id': {
-      const mod = await import('./apis/patch_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
-      return mod['patch_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_alerting_v2_action_policies_id': {
-      const mod = await import('./apis/patch_alerting_v2_action_policies_id.ts') as Record<string, unknown>
-      return mod['patch_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_alerting_v2_rules_id': {
-      const mod = await import('./apis/patch_alerting_v2_rules_id.ts') as Record<string, unknown>
-      return mod['patch_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_list': {
-      const mod = await import('./apis/patch_list.ts') as Record<string, unknown>
-      return mod['patch_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_list_item': {
-      const mod = await import('./apis/patch_list_item.ts') as Record<string, unknown>
-      return mod['patch_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_maintenance_window_id': {
-      const mod = await import('./apis/patch_maintenance_window_id.ts') as Record<string, unknown>
-      return mod['patch_maintenance_window_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_rule': {
-      const mod = await import('./apis/patch_rule.ts') as Record<string, unknown>
-      return mod['patch_ruleDefinitions'] as KbApiDefinition[]
-    }
-    case 'patch_timeline': {
-      const mod = await import('./apis/patch_timeline.ts') as Record<string, unknown>
-      return mod['patch_timelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'perform_anonymization_fields_bulk_action': {
-      const mod = await import('./apis/perform_anonymization_fields_bulk_action.ts') as Record<string, unknown>
-      return mod['perform_anonymization_fields_bulk_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'perform_knowledge_base_entry_bulk_action': {
-      const mod = await import('./apis/perform_knowledge_base_entry_bulk_action.ts') as Record<string, unknown>
-      return mod['perform_knowledge_base_entry_bulk_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'perform_prompts_bulk_action': {
-      const mod = await import('./apis/perform_prompts_bulk_action.ts') as Record<string, unknown>
-      return mod['perform_prompts_bulk_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'perform_rules_bulk_action': {
-      const mod = await import('./apis/perform_rules_bulk_action.ts') as Record<string, unknown>
-      return mod['perform_rules_bulk_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'persist_favorite_route': {
-      const mod = await import('./apis/persist_favorite_route.ts') as Record<string, unknown>
-      return mod['persist_favorite_routeDefinitions'] as KbApiDefinition[]
-    }
-    case 'persist_note_route': {
-      const mod = await import('./apis/persist_note_route.ts') as Record<string, unknown>
-      return mod['persist_note_routeDefinitions'] as KbApiDefinition[]
-    }
-    case 'persist_pinned_event_route': {
-      const mod = await import('./apis/persist_pinned_event_route.ts') as Record<string, unknown>
-      return mod['persist_pinned_event_routeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_actions_connector_id': {
-      const mod = await import('./apis/post_actions_connector_id.ts') as Record<string, unknown>
-      return mod['post_actions_connector_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_actions_connector_id_execute': {
-      const mod = await import('./apis/post_actions_connector_id_execute.ts') as Record<string, unknown>
-      return mod['post_actions_connector_id_executeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_actions_events_connector_type_id_connector_id': {
-      const mod = await import('./apis/post_actions_events_connector_type_id_connector_id.ts') as Record<string, unknown>
-      return mod['post_actions_events_connector_type_id_connector_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_a2a_agentid': {
-      const mod = await import('./apis/post_agent_builder_a2a_agentid.ts') as Record<string, unknown>
-      return mod['post_agent_builder_a2a_agentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_agents': {
-      const mod = await import('./apis/post_agent_builder_agents.ts') as Record<string, unknown>
-      return mod['post_agent_builder_agentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_agents_agent_id_consumption': {
-      const mod = await import('./apis/post_agent_builder_agents_agent_id_consumption.ts') as Record<string, unknown>
-      return mod['post_agent_builder_agents_agent_id_consumptionDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_conversations': {
-      const mod = await import('./apis/post_agent_builder_conversations.ts') as Record<string, unknown>
-      return mod['post_agent_builder_conversationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_conversations_conversation_id_add_events': {
-      const mod = await import('./apis/post_agent_builder_conversations_conversation_id_add_events.ts') as Record<string, unknown>
-      return mod['post_agent_builder_conversations_conversation_id_add_eventsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_conversations_conversation_id_attachments': {
-      const mod = await import('./apis/post_agent_builder_conversations_conversation_id_attachments.ts') as Record<string, unknown>
-      return mod['post_agent_builder_conversations_conversation_id_attachmentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_conversations_conversation_id_attachments_attachment_id_restore': {
-      const mod = await import('./apis/post_agent_builder_conversations_conversation_id_attachments_attachment_id_restore.ts') as Record<string, unknown>
-      return mod['post_agent_builder_conversations_conversation_id_attachments_attachment_id_restoreDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_converse': {
-      const mod = await import('./apis/post_agent_builder_converse.ts') as Record<string, unknown>
-      return mod['post_agent_builder_converseDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_converse_async': {
-      const mod = await import('./apis/post_agent_builder_converse_async.ts') as Record<string, unknown>
-      return mod['post_agent_builder_converse_asyncDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_mcp': {
-      const mod = await import('./apis/post_agent_builder_mcp.ts') as Record<string, unknown>
-      return mod['post_agent_builder_mcpDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_plugins_install': {
-      const mod = await import('./apis/post_agent_builder_plugins_install.ts') as Record<string, unknown>
-      return mod['post_agent_builder_plugins_installDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_skills': {
-      const mod = await import('./apis/post_agent_builder_skills.ts') as Record<string, unknown>
-      return mod['post_agent_builder_skillsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_tools': {
-      const mod = await import('./apis/post_agent_builder_tools.ts') as Record<string, unknown>
-      return mod['post_agent_builder_toolsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_agent_builder_tools_execute': {
-      const mod = await import('./apis/post_agent_builder_tools_execute.ts') as Record<string, unknown>
-      return mod['post_agent_builder_tools_executeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id': {
-      const mod = await import('./apis/post_alerting_rule_id.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_disable': {
-      const mod = await import('./apis/post_alerting_rule_id_disable.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_enable': {
-      const mod = await import('./apis/post_alerting_rule_id_enable.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_mute_all': {
-      const mod = await import('./apis/post_alerting_rule_id_mute_all.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_mute_allDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_snooze_schedule': {
-      const mod = await import('./apis/post_alerting_rule_id_snooze_schedule.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_snooze_scheduleDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_unmute_all': {
-      const mod = await import('./apis/post_alerting_rule_id_unmute_all.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_unmute_allDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_id_update_api_key': {
-      const mod = await import('./apis/post_alerting_rule_id_update_api_key.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_id_update_api_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_rule_id_alert_alert_id_mute': {
-      const mod = await import('./apis/post_alerting_rule_rule_id_alert_alert_id_mute.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_rule_id_alert_alert_id_muteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_rule_id_alert_alert_id_snooze': {
-      const mod = await import('./apis/post_alerting_rule_rule_id_alert_alert_id_snooze.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_rule_id_alert_alert_id_snoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_rule_id_alert_alert_id_unmute': {
-      const mod = await import('./apis/post_alerting_rule_rule_id_alert_alert_id_unmute.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_rule_id_alert_alert_id_unmuteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rule_rule_id_alert_alert_id_unsnooze': {
-      const mod = await import('./apis/post_alerting_rule_rule_id_alert_alert_id_unsnooze.ts') as Record<string, unknown>
-      return mod['post_alerting_rule_rule_id_alert_alert_id_unsnoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rules_backfill_find': {
-      const mod = await import('./apis/post_alerting_rules_backfill_find.ts') as Record<string, unknown>
-      return mod['post_alerting_rules_backfill_findDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_rules_backfill_schedule': {
-      const mod = await import('./apis/post_alerting_rules_backfill_schedule.ts') as Record<string, unknown>
-      return mod['post_alerting_rules_backfill_scheduleDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies': {
-      const mod = await import('./apis/post_alerting_v2_action_policies.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_delete': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_delete.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_disable': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_disable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_enable': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_enable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_snooze': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_snooze.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_snoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_unsnooze': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_unsnooze.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_unsnoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_bulk_update_api_key': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_bulk_update_api_key.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_bulk_update_api_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_id_disable': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_id_disable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_id_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_id_enable': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_id_enable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_id_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_id_snooze': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_id_snooze.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_id_snoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_id_unsnooze': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_id_unsnooze.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_id_unsnoozeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_action_policies_id_update_api_key': {
-      const mod = await import('./apis/post_alerting_v2_action_policies_id_update_api_key.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_action_policies_id_update_api_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_ack': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_ack.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_ackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_activate': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_activate.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_activateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_assign': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_assign.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_assignDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_deactivate': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_deactivate.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_deactivateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_tag': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_tag.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_tagDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_bulk_unack': {
-      const mod = await import('./apis/post_alerting_v2_alerts_bulk_unack.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_bulk_unackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_ack': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_ack.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_ackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_activate': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_activate.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_activateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_assign': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_assign.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_assignDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_deactivate': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_deactivate.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_deactivateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_tag': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_tag.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_tagDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_alerts_id_unack': {
-      const mod = await import('./apis/post_alerting_v2_alerts_id_unack.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_alerts_id_unackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules': {
-      const mod = await import('./apis/post_alerting_v2_rules.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_create': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_create.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_createDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_delete': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_delete.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_disable': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_disable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_enable': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_enable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_get': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_get.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_getDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_bulk_update_api_key': {
-      const mod = await import('./apis/post_alerting_v2_rules_bulk_update_api_key.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_bulk_update_api_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_delete_by_query': {
-      const mod = await import('./apis/post_alerting_v2_rules_delete_by_query.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_delete_by_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_disable_by_query': {
-      const mod = await import('./apis/post_alerting_v2_rules_disable_by_query.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_disable_by_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_enable_by_query': {
-      const mod = await import('./apis/post_alerting_v2_rules_enable_by_query.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_enable_by_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_id_disable': {
-      const mod = await import('./apis/post_alerting_v2_rules_id_disable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_id_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_id_enable': {
-      const mod = await import('./apis/post_alerting_v2_rules_id_enable.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_id_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_id_run': {
-      const mod = await import('./apis/post_alerting_v2_rules_id_run.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_id_runDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_alerting_v2_rules_update_api_key_by_query': {
-      const mod = await import('./apis/post_alerting_v2_rules_update_api_key_by_query.ts') as Record<string, unknown>
-      return mod['post_alerting_v2_rules_update_api_key_by_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_attack_discovery_bulk': {
-      const mod = await import('./apis/post_attack_discovery_bulk.ts') as Record<string, unknown>
-      return mod['post_attack_discovery_bulkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_attack_discovery_generate': {
-      const mod = await import('./apis/post_attack_discovery_generate.ts') as Record<string, unknown>
-      return mod['post_attack_discovery_generateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_attack_discovery_generations_dismiss': {
-      const mod = await import('./apis/post_attack_discovery_generations_dismiss.ts') as Record<string, unknown>
-      return mod['post_attack_discovery_generations_dismissDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_chat_message': {
-      const mod = await import('./apis/post_chat_message.ts') as Record<string, unknown>
-      return mod['post_chat_messageDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_context_engine_ai_index': {
-      const mod = await import('./apis/post_context_engine_ai_index.ts') as Record<string, unknown>
-      return mod['post_context_engine_ai_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_context_engine_ai_index_query': {
-      const mod = await import('./apis/post_context_engine_ai_index_query.ts') as Record<string, unknown>
-      return mod['post_context_engine_ai_index_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_context_engine_memory_forget': {
-      const mod = await import('./apis/post_context_engine_memory_forget.ts') as Record<string, unknown>
-      return mod['post_context_engine_memory_forgetDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_context_engine_memory_remember': {
-      const mod = await import('./apis/post_context_engine_memory_remember.ts') as Record<string, unknown>
-      return mod['post_context_engine_memory_rememberDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_context_engine_memory_save_event': {
-      const mod = await import('./apis/post_context_engine_memory_save_event.ts') as Record<string, unknown>
-      return mod['post_context_engine_memory_save_eventDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_data_views_v2': {
-      const mod = await import('./apis/post_data_views_v2.ts') as Record<string, unknown>
-      return mod['post_data_views_v2Definitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_download_sources': {
-      const mod = await import('./apis/post_fleet_agent_download_sources.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_download_sourcesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_policies': {
-      const mod = await import('./apis/post_fleet_agent_policies.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_policies_agentpolicyid_copy': {
-      const mod = await import('./apis/post_fleet_agent_policies_agentpolicyid_copy.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_policies_agentpolicyid_copyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_policies_bulk_get': {
-      const mod = await import('./apis/post_fleet_agent_policies_bulk_get.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_policies_bulk_getDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_policies_delete': {
-      const mod = await import('./apis/post_fleet_agent_policies_delete.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_policies_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agent_policies_outputs': {
-      const mod = await import('./apis/post_fleet_agent_policies_outputs.ts') as Record<string, unknown>
-      return mod['post_fleet_agent_policies_outputsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agentless_policies': {
-      const mod = await import('./apis/post_fleet_agentless_policies.ts') as Record<string, unknown>
-      return mod['post_fleet_agentless_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agentless_policies_upgrade': {
-      const mod = await import('./apis/post_fleet_agentless_policies_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_agentless_policies_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agentless_policies_upgrade_dryrun': {
-      const mod = await import('./apis/post_fleet_agentless_policies_upgrade_dryrun.ts') as Record<string, unknown>
-      return mod['post_fleet_agentless_policies_upgrade_dryrunDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents': {
-      const mod = await import('./apis/post_fleet_agents.ts') as Record<string, unknown>
-      return mod['post_fleet_agentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_actions_actionid_cancel': {
-      const mod = await import('./apis/post_fleet_agents_actions_actionid_cancel.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_actions_actionid_cancelDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_actions': {
-      const mod = await import('./apis/post_fleet_agents_agentid_actions.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_actionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_migrate': {
-      const mod = await import('./apis/post_fleet_agents_agentid_migrate.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_migrateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_privilege_level_change': {
-      const mod = await import('./apis/post_fleet_agents_agentid_privilege_level_change.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_privilege_level_changeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_reassign': {
-      const mod = await import('./apis/post_fleet_agents_agentid_reassign.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_reassignDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_remove_collector': {
-      const mod = await import('./apis/post_fleet_agents_agentid_remove_collector.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_remove_collectorDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_request_diagnostics': {
-      const mod = await import('./apis/post_fleet_agents_agentid_request_diagnostics.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_request_diagnosticsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_restart': {
-      const mod = await import('./apis/post_fleet_agents_agentid_restart.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_restartDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_rollback': {
-      const mod = await import('./apis/post_fleet_agents_agentid_rollback.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_rollbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_unenroll': {
-      const mod = await import('./apis/post_fleet_agents_agentid_unenroll.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_unenrollDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_agentid_upgrade': {
-      const mod = await import('./apis/post_fleet_agents_agentid_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_agentid_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_migrate': {
-      const mod = await import('./apis/post_fleet_agents_bulk_migrate.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_migrateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_privilege_level_change': {
-      const mod = await import('./apis/post_fleet_agents_bulk_privilege_level_change.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_privilege_level_changeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_reassign': {
-      const mod = await import('./apis/post_fleet_agents_bulk_reassign.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_reassignDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_remove_collectors': {
-      const mod = await import('./apis/post_fleet_agents_bulk_remove_collectors.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_remove_collectorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_request_diagnostics': {
-      const mod = await import('./apis/post_fleet_agents_bulk_request_diagnostics.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_request_diagnosticsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_restart': {
-      const mod = await import('./apis/post_fleet_agents_bulk_restart.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_restartDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_rollback': {
-      const mod = await import('./apis/post_fleet_agents_bulk_rollback.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_rollbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_unenroll': {
-      const mod = await import('./apis/post_fleet_agents_bulk_unenroll.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_unenrollDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_update_agent_tags': {
-      const mod = await import('./apis/post_fleet_agents_bulk_update_agent_tags.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_update_agent_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_bulk_upgrade': {
-      const mod = await import('./apis/post_fleet_agents_bulk_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_bulk_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_agents_setup': {
-      const mod = await import('./apis/post_fleet_agents_setup.ts') as Record<string, unknown>
-      return mod['post_fleet_agents_setupDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_cloud_connectors': {
-      const mod = await import('./apis/post_fleet_cloud_connectors.ts') as Record<string, unknown>
-      return mod['post_fleet_cloud_connectorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_cloud_onboarding_deployments': {
-      const mod = await import('./apis/post_fleet_cloud_onboarding_deployments.ts') as Record<string, unknown>
-      return mod['post_fleet_cloud_onboarding_deploymentsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_enrollment_api_keys': {
-      const mod = await import('./apis/post_fleet_enrollment_api_keys.ts') as Record<string, unknown>
-      return mod['post_fleet_enrollment_api_keysDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_enrollment_api_keys_bulk_delete': {
-      const mod = await import('./apis/post_fleet_enrollment_api_keys_bulk_delete.ts') as Record<string, unknown>
-      return mod['post_fleet_enrollment_api_keys_bulk_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_bulk_assets': {
-      const mod = await import('./apis/post_fleet_epm_bulk_assets.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_bulk_assetsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_custom_integrations': {
-      const mod = await import('./apis/post_fleet_epm_custom_integrations.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_custom_integrationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages': {
-      const mod = await import('./apis/post_fleet_epm_packages.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packagesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_bulk': {
-      const mod = await import('./apis/post_fleet_epm_packages_bulk.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_bulkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_bulk_namespace_customization': {
-      const mod = await import('./apis/post_fleet_epm_packages_bulk_namespace_customization.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_bulk_namespace_customizationDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_bulk_rollback': {
-      const mod = await import('./apis/post_fleet_epm_packages_bulk_rollback.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_bulk_rollbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_bulk_uninstall': {
-      const mod = await import('./apis/post_fleet_epm_packages_bulk_uninstall.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_bulk_uninstallDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_bulk_upgrade': {
-      const mod = await import('./apis/post_fleet_epm_packages_bulk_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_bulk_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_pkgversion': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_pkgversion_kibana_assets': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_pkgversion_kibana_assets.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_pkgversion_kibana_assetsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_pkgversion_rule_assets': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_pkgversion_rule_assets.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_pkgversion_rule_assetsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_pkgversion_transforms_authorize': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_pkgversion_transforms_authorize.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_pkgversion_transforms_authorizeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_review_upgrade': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_review_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_review_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_epm_packages_pkgname_rollback': {
-      const mod = await import('./apis/post_fleet_epm_packages_pkgname_rollback.ts') as Record<string, unknown>
-      return mod['post_fleet_epm_packages_pkgname_rollbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_fleet_server_hosts': {
-      const mod = await import('./apis/post_fleet_fleet_server_hosts.ts') as Record<string, unknown>
-      return mod['post_fleet_fleet_server_hostsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_health_check': {
-      const mod = await import('./apis/post_fleet_health_check.ts') as Record<string, unknown>
-      return mod['post_fleet_health_checkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_logstash_api_keys': {
-      const mod = await import('./apis/post_fleet_logstash_api_keys.ts') as Record<string, unknown>
-      return mod['post_fleet_logstash_api_keysDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_managed_integrations': {
-      const mod = await import('./apis/post_fleet_managed_integrations.ts') as Record<string, unknown>
-      return mod['post_fleet_managed_integrationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_managed_integrations_upgrade': {
-      const mod = await import('./apis/post_fleet_managed_integrations_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_managed_integrations_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_managed_integrations_upgrade_dryrun': {
-      const mod = await import('./apis/post_fleet_managed_integrations_upgrade_dryrun.ts') as Record<string, unknown>
-      return mod['post_fleet_managed_integrations_upgrade_dryrunDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_message_signing_service_rotate_key_pair': {
-      const mod = await import('./apis/post_fleet_message_signing_service_rotate_key_pair.ts') as Record<string, unknown>
-      return mod['post_fleet_message_signing_service_rotate_key_pairDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_outputs': {
-      const mod = await import('./apis/post_fleet_outputs.ts') as Record<string, unknown>
-      return mod['post_fleet_outputsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_package_policies': {
-      const mod = await import('./apis/post_fleet_package_policies.ts') as Record<string, unknown>
-      return mod['post_fleet_package_policiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_package_policies_bulk_get': {
-      const mod = await import('./apis/post_fleet_package_policies_bulk_get.ts') as Record<string, unknown>
-      return mod['post_fleet_package_policies_bulk_getDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_package_policies_delete': {
-      const mod = await import('./apis/post_fleet_package_policies_delete.ts') as Record<string, unknown>
-      return mod['post_fleet_package_policies_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_package_policies_upgrade': {
-      const mod = await import('./apis/post_fleet_package_policies_upgrade.ts') as Record<string, unknown>
-      return mod['post_fleet_package_policies_upgradeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_package_policies_upgrade_dryrun': {
-      const mod = await import('./apis/post_fleet_package_policies_upgrade_dryrun.ts') as Record<string, unknown>
-      return mod['post_fleet_package_policies_upgrade_dryrunDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_proxies': {
-      const mod = await import('./apis/post_fleet_proxies.ts') as Record<string, unknown>
-      return mod['post_fleet_proxiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_service_tokens': {
-      const mod = await import('./apis/post_fleet_service_tokens.ts') as Record<string, unknown>
-      return mod['post_fleet_service_tokensDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_setup': {
-      const mod = await import('./apis/post_fleet_setup.ts') as Record<string, unknown>
-      return mod['post_fleet_setupDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_fleet_uninstall_tokens_agentpolicyid_rotate': {
-      const mod = await import('./apis/post_fleet_uninstall_tokens_agentpolicyid_rotate.ts') as Record<string, unknown>
-      return mod['post_fleet_uninstall_tokens_agentpolicyid_rotateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_knowledge_base': {
-      const mod = await import('./apis/post_knowledge_base.ts') as Record<string, unknown>
-      return mod['post_knowledge_baseDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_links': {
-      const mod = await import('./apis/post_links.ts') as Record<string, unknown>
-      return mod['post_linksDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_maintenance_window': {
-      const mod = await import('./apis/post_maintenance_window.ts') as Record<string, unknown>
-      return mod['post_maintenance_windowDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_maintenance_window_id_archive': {
-      const mod = await import('./apis/post_maintenance_window_id_archive.ts') as Record<string, unknown>
-      return mod['post_maintenance_window_id_archiveDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_maintenance_window_id_unarchive': {
-      const mod = await import('./apis/post_maintenance_window_id_unarchive.ts') as Record<string, unknown>
-      return mod['post_maintenance_window_id_unarchiveDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_markdowns': {
-      const mod = await import('./apis/post_markdowns.ts') as Record<string, unknown>
-      return mod['post_markdownsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_parameters': {
-      const mod = await import('./apis/post_parameters.ts') as Record<string, unknown>
-      return mod['post_parametersDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_private_location': {
-      const mod = await import('./apis/post_private_location.ts') as Record<string, unknown>
-      return mod['post_private_locationDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_profiling_setup_es_resources': {
-      const mod = await import('./apis/post_profiling_setup_es_resources.ts') as Record<string, unknown>
-      return mod['post_profiling_setup_es_resourcesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_bulk_create': {
-      const mod = await import('./apis/post_saved_objects_bulk_create.ts') as Record<string, unknown>
-      return mod['post_saved_objects_bulk_createDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_bulk_delete': {
-      const mod = await import('./apis/post_saved_objects_bulk_delete.ts') as Record<string, unknown>
-      return mod['post_saved_objects_bulk_deleteDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_bulk_get': {
-      const mod = await import('./apis/post_saved_objects_bulk_get.ts') as Record<string, unknown>
-      return mod['post_saved_objects_bulk_getDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_bulk_resolve': {
-      const mod = await import('./apis/post_saved_objects_bulk_resolve.ts') as Record<string, unknown>
-      return mod['post_saved_objects_bulk_resolveDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_export': {
-      const mod = await import('./apis/post_saved_objects_export.ts') as Record<string, unknown>
-      return mod['post_saved_objects_exportDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_import': {
-      const mod = await import('./apis/post_saved_objects_import.ts') as Record<string, unknown>
-      return mod['post_saved_objects_importDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_resolve_import_errors': {
-      const mod = await import('./apis/post_saved_objects_resolve_import_errors.ts') as Record<string, unknown>
-      return mod['post_saved_objects_resolve_import_errorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_type': {
-      const mod = await import('./apis/post_saved_objects_type.ts') as Record<string, unknown>
-      return mod['post_saved_objects_typeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_saved_objects_type_id': {
-      const mod = await import('./apis/post_saved_objects_type_id.ts') as Record<string, unknown>
-      return mod['post_saved_objects_type_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_entities_entitytype': {
-      const mod = await import('./apis/post_security_entity_store_entities_entitytype.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_entities_entitytypeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_install': {
-      const mod = await import('./apis/post_security_entity_store_install.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_installDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_resolution_link': {
-      const mod = await import('./apis/post_security_entity_store_resolution_link.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_resolution_linkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_resolution_unlink': {
-      const mod = await import('./apis/post_security_entity_store_resolution_unlink.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_resolution_unlinkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_uninstall': {
-      const mod = await import('./apis/post_security_entity_store_uninstall.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_uninstallDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_entity_store_update_api_key': {
-      const mod = await import('./apis/post_security_entity_store_update_api_key.ts') as Record<string, unknown>
-      return mod['post_security_entity_store_update_api_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_role_query': {
-      const mod = await import('./apis/post_security_role_query.ts') as Record<string, unknown>
-      return mod['post_security_role_queryDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_roles': {
-      const mod = await import('./apis/post_security_roles.ts') as Record<string, unknown>
-      return mod['post_security_rolesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_security_session_invalidate': {
-      const mod = await import('./apis/post_security_session_invalidate.ts') as Record<string, unknown>
-      return mod['post_security_session_invalidateDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_copy_saved_objects': {
-      const mod = await import('./apis/post_spaces_copy_saved_objects.ts') as Record<string, unknown>
-      return mod['post_spaces_copy_saved_objectsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_disable_legacy_url_aliases': {
-      const mod = await import('./apis/post_spaces_disable_legacy_url_aliases.ts') as Record<string, unknown>
-      return mod['post_spaces_disable_legacy_url_aliasesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_get_shareable_references': {
-      const mod = await import('./apis/post_spaces_get_shareable_references.ts') as Record<string, unknown>
-      return mod['post_spaces_get_shareable_referencesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_resolve_copy_saved_objects_errors': {
-      const mod = await import('./apis/post_spaces_resolve_copy_saved_objects_errors.ts') as Record<string, unknown>
-      return mod['post_spaces_resolve_copy_saved_objects_errorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_space': {
-      const mod = await import('./apis/post_spaces_space.ts') as Record<string, unknown>
-      return mod['post_spaces_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_spaces_update_objects_spaces': {
-      const mod = await import('./apis/post_spaces_update_objects_spaces.ts') as Record<string, unknown>
-      return mod['post_spaces_update_objects_spacesDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_disable': {
-      const mod = await import('./apis/post_streams_disable.ts') as Record<string, unknown>
-      return mod['post_streams_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_enable': {
-      const mod = await import('./apis/post_streams_enable.ts') as Record<string, unknown>
-      return mod['post_streams_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_name_content_export': {
-      const mod = await import('./apis/post_streams_name_content_export.ts') as Record<string, unknown>
-      return mod['post_streams_name_content_exportDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_name_content_import': {
-      const mod = await import('./apis/post_streams_name_content_import.ts') as Record<string, unknown>
-      return mod['post_streams_name_content_importDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_name_fork': {
-      const mod = await import('./apis/post_streams_name_fork.ts') as Record<string, unknown>
-      return mod['post_streams_name_forkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_resync': {
-      const mod = await import('./apis/post_streams_resync.ts') as Record<string, unknown>
-      return mod['post_streams_resyncDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_streams_streamname_attachments_bulk': {
-      const mod = await import('./apis/post_streams_streamname_attachments_bulk.ts') as Record<string, unknown>
-      return mod['post_streams_streamname_attachments_bulkDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_synthetic_monitors': {
-      const mod = await import('./apis/post_synthetic_monitors.ts') as Record<string, unknown>
-      return mod['post_synthetic_monitorsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_synthetic_monitors_bulk_create': {
-      const mod = await import('./apis/post_synthetic_monitors_bulk_create.ts') as Record<string, unknown>
-      return mod['post_synthetic_monitors_bulk_createDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_synthetics_monitor_test': {
-      const mod = await import('./apis/post_synthetics_monitor_test.ts') as Record<string, unknown>
-      return mod['post_synthetics_monitor_testDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_tags': {
-      const mod = await import('./apis/post_tags.ts') as Record<string, unknown>
-      return mod['post_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_url': {
-      const mod = await import('./apis/post_url.ts') as Record<string, unknown>
-      return mod['post_urlDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_vega': {
-      const mod = await import('./apis/post_vega.ts') as Record<string, unknown>
-      return mod['post_vegaDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows': {
-      const mod = await import('./apis/post_workflows.ts') as Record<string, unknown>
-      return mod['post_workflowsDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_executions_executionid_cancel': {
-      const mod = await import('./apis/post_workflows_executions_executionid_cancel.ts') as Record<string, unknown>
-      return mod['post_workflows_executions_executionid_cancelDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_executions_executionid_resume': {
-      const mod = await import('./apis/post_workflows_executions_executionid_resume.ts') as Record<string, unknown>
-      return mod['post_workflows_executions_executionid_resumeDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_executions_executionid_steps_stepid_resume_external': {
-      const mod = await import('./apis/post_workflows_executions_executionid_steps_stepid_resume_external.ts') as Record<string, unknown>
-      return mod['post_workflows_executions_executionid_steps_stepid_resume_externalDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_export': {
-      const mod = await import('./apis/post_workflows_export.ts') as Record<string, unknown>
-      return mod['post_workflows_exportDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_mget': {
-      const mod = await import('./apis/post_workflows_mget.ts') as Record<string, unknown>
-      return mod['post_workflows_mgetDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_step_test': {
-      const mod = await import('./apis/post_workflows_step_test.ts') as Record<string, unknown>
-      return mod['post_workflows_step_testDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_test': {
-      const mod = await import('./apis/post_workflows_test.ts') as Record<string, unknown>
-      return mod['post_workflows_testDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_workflow': {
-      const mod = await import('./apis/post_workflows_workflow.ts') as Record<string, unknown>
-      return mod['post_workflows_workflowDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_workflow_id_clone': {
-      const mod = await import('./apis/post_workflows_workflow_id_clone.ts') as Record<string, unknown>
-      return mod['post_workflows_workflow_id_cloneDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_workflow_id_run': {
-      const mod = await import('./apis/post_workflows_workflow_id_run.ts') as Record<string, unknown>
-      return mod['post_workflows_workflow_id_runDefinitions'] as KbApiDefinition[]
-    }
-    case 'post_workflows_workflow_workflowid_executions_cancel': {
-      const mod = await import('./apis/post_workflows_workflow_workflowid_executions_cancel.ts') as Record<string, unknown>
-      return mod['post_workflows_workflow_workflowid_executions_cancelDefinitions'] as KbApiDefinition[]
-    }
-    case 'preview_swap_data_views_default': {
-      const mod = await import('./apis/preview_swap_data_views_default.ts') as Record<string, unknown>
-      return mod['preview_swap_data_views_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'priv_mon_health': {
-      const mod = await import('./apis/priv_mon_health.ts') as Record<string, unknown>
-      return mod['priv_mon_healthDefinitions'] as KbApiDefinition[]
-    }
-    case 'priv_mon_privileges': {
-      const mod = await import('./apis/priv_mon_privileges.ts') as Record<string, unknown>
-      return mod['priv_mon_privilegesDefinitions'] as KbApiDefinition[]
-    }
-    case 'privmon_bulk_upload_users_csv': {
-      const mod = await import('./apis/privmon_bulk_upload_users_csv.ts') as Record<string, unknown>
-      return mod['privmon_bulk_upload_users_csvDefinitions'] as KbApiDefinition[]
-    }
-    case 'push_case_default_space': {
-      const mod = await import('./apis/push_case_default_space.ts') as Record<string, unknown>
-      return mod['push_case_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_actions_connector_id': {
-      const mod = await import('./apis/put_actions_connector_id.ts') as Record<string, unknown>
-      return mod['put_actions_connector_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_agents_id': {
-      const mod = await import('./apis/put_agent_builder_agents_id.ts') as Record<string, unknown>
-      return mod['put_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_agents_id_access_control': {
-      const mod = await import('./apis/put_agent_builder_agents_id_access_control.ts') as Record<string, unknown>
-      return mod['put_agent_builder_agents_id_access_controlDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_conversations_conversation_id_access_control': {
-      const mod = await import('./apis/put_agent_builder_conversations_conversation_id_access_control.ts') as Record<string, unknown>
-      return mod['put_agent_builder_conversations_conversation_id_access_controlDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_conversations_conversation_id_attachments_attachment_id': {
-      const mod = await import('./apis/put_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
-      return mod['put_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_conversations_conversation_id_attachments_attachment_id_origin': {
-      const mod = await import('./apis/put_agent_builder_conversations_conversation_id_attachments_attachment_id_origin.ts') as Record<string, unknown>
-      return mod['put_agent_builder_conversations_conversation_id_attachments_attachment_id_originDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_skills_skillid': {
-      const mod = await import('./apis/put_agent_builder_skills_skillid.ts') as Record<string, unknown>
-      return mod['put_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_agent_builder_tools_toolid': {
-      const mod = await import('./apis/put_agent_builder_tools_toolid.ts') as Record<string, unknown>
-      return mod['put_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_alerting_rule_id': {
-      const mod = await import('./apis/put_alerting_rule_id.ts') as Record<string, unknown>
-      return mod['put_alerting_rule_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_alerting_v2_action_policies_id': {
-      const mod = await import('./apis/put_alerting_v2_action_policies_id.ts') as Record<string, unknown>
-      return mod['put_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_alerting_v2_rules_id': {
-      const mod = await import('./apis/put_alerting_v2_rules_id.ts') as Record<string, unknown>
-      return mod['put_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_context_engine_ai_index_aiindexid': {
-      const mod = await import('./apis/put_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
-      return mod['put_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_data_views_v2_id': {
-      const mod = await import('./apis/put_data_views_v2_id.ts') as Record<string, unknown>
-      return mod['put_data_views_v2_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_agent_download_sources_sourceid': {
-      const mod = await import('./apis/put_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
-      return mod['put_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_agent_policies_agentpolicyid': {
-      const mod = await import('./apis/put_fleet_agent_policies_agentpolicyid.ts') as Record<string, unknown>
-      return mod['put_fleet_agent_policies_agentpolicyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_agentless_policies_policyid': {
-      const mod = await import('./apis/put_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
-      return mod['put_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_agents_agentid': {
-      const mod = await import('./apis/put_fleet_agents_agentid.ts') as Record<string, unknown>
-      return mod['put_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_cloud_connectors_cloudconnectorid': {
-      const mod = await import('./apis/put_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
-      return mod['put_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_cloud_onboarding_deployments_id': {
-      const mod = await import('./apis/put_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
-      return mod['put_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_epm_custom_integrations_pkgname': {
-      const mod = await import('./apis/put_fleet_epm_custom_integrations_pkgname.ts') as Record<string, unknown>
-      return mod['put_fleet_epm_custom_integrations_pkgnameDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_epm_packages_pkgname': {
-      const mod = await import('./apis/put_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
-      return mod['put_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_epm_packages_pkgname_pkgversion': {
-      const mod = await import('./apis/put_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
-      return mod['put_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_fleet_server_hosts_itemid': {
-      const mod = await import('./apis/put_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
-      return mod['put_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_managed_integrations_policyid': {
-      const mod = await import('./apis/put_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
-      return mod['put_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_outputs_outputid': {
-      const mod = await import('./apis/put_fleet_outputs_outputid.ts') as Record<string, unknown>
-      return mod['put_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_package_policies_packagepolicyid': {
-      const mod = await import('./apis/put_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
-      return mod['put_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_proxies_itemid': {
-      const mod = await import('./apis/put_fleet_proxies_itemid.ts') as Record<string, unknown>
-      return mod['put_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_settings': {
-      const mod = await import('./apis/put_fleet_settings.ts') as Record<string, unknown>
-      return mod['put_fleet_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_fleet_space_settings': {
-      const mod = await import('./apis/put_fleet_space_settings.ts') as Record<string, unknown>
-      return mod['put_fleet_space_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_links_id': {
-      const mod = await import('./apis/put_links_id.ts') as Record<string, unknown>
-      return mod['put_links_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_logstash_pipeline': {
-      const mod = await import('./apis/put_logstash_pipeline.ts') as Record<string, unknown>
-      return mod['put_logstash_pipelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_markdowns_id': {
-      const mod = await import('./apis/put_markdowns_id.ts') as Record<string, unknown>
-      return mod['put_markdowns_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_model_management_feature_settings': {
-      const mod = await import('./apis/put_model_management_feature_settings.ts') as Record<string, unknown>
-      return mod['put_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_model_management_feature_settings_feature_id': {
-      const mod = await import('./apis/put_model_management_feature_settings_feature_id.ts') as Record<string, unknown>
-      return mod['put_model_management_feature_settings_feature_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_parameter': {
-      const mod = await import('./apis/put_parameter.ts') as Record<string, unknown>
-      return mod['put_parameterDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_private_location': {
-      const mod = await import('./apis/put_private_location.ts') as Record<string, unknown>
-      return mod['put_private_locationDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_saved_objects_bulk_update': {
-      const mod = await import('./apis/put_saved_objects_bulk_update.ts') as Record<string, unknown>
-      return mod['put_saved_objects_bulk_updateDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_saved_objects_type_id': {
-      const mod = await import('./apis/put_saved_objects_type_id.ts') as Record<string, unknown>
-      return mod['put_saved_objects_type_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store': {
-      const mod = await import('./apis/put_security_entity_store.ts') as Record<string, unknown>
-      return mod['put_security_entity_storeDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_entities_bulk': {
-      const mod = await import('./apis/put_security_entity_store_entities_bulk.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_entities_bulkDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_entities_entitytype': {
-      const mod = await import('./apis/put_security_entity_store_entities_entitytype.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_entities_entitytypeDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_history_snapshot_disable': {
-      const mod = await import('./apis/put_security_entity_store_history_snapshot_disable.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_history_snapshot_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_history_snapshot_enable': {
-      const mod = await import('./apis/put_security_entity_store_history_snapshot_enable.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_history_snapshot_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_resolution_rules_id_disable': {
-      const mod = await import('./apis/put_security_entity_store_resolution_rules_id_disable.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_resolution_rules_id_disableDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_resolution_rules_id_enable': {
-      const mod = await import('./apis/put_security_entity_store_resolution_rules_id_enable.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_resolution_rules_id_enableDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_start': {
-      const mod = await import('./apis/put_security_entity_store_start.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_startDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_entity_store_stop': {
-      const mod = await import('./apis/put_security_entity_store_stop.ts') as Record<string, unknown>
-      return mod['put_security_entity_store_stopDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_security_role_name': {
-      const mod = await import('./apis/put_security_role_name.ts') as Record<string, unknown>
-      return mod['put_security_role_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_spaces_space_id': {
-      const mod = await import('./apis/put_spaces_space_id.ts') as Record<string, unknown>
-      return mod['put_spaces_space_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_streams_name': {
-      const mod = await import('./apis/put_streams_name.ts') as Record<string, unknown>
-      return mod['put_streams_nameDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_streams_name_ingest': {
-      const mod = await import('./apis/put_streams_name_ingest.ts') as Record<string, unknown>
-      return mod['put_streams_name_ingestDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_streams_streamname_attachments_attachmenttype_attachmentid': {
-      const mod = await import('./apis/put_streams_streamname_attachments_attachmenttype_attachmentid.ts') as Record<string, unknown>
-      return mod['put_streams_streamname_attachments_attachmenttype_attachmentidDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_synthetic_monitor': {
-      const mod = await import('./apis/put_synthetic_monitor.ts') as Record<string, unknown>
-      return mod['put_synthetic_monitorDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_synthetic_monitors_bulk_update': {
-      const mod = await import('./apis/put_synthetic_monitors_bulk_update.ts') as Record<string, unknown>
-      return mod['put_synthetic_monitors_bulk_updateDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_tags_id': {
-      const mod = await import('./apis/put_tags_id.ts') as Record<string, unknown>
-      return mod['put_tags_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_uptime_settings': {
-      const mod = await import('./apis/put_uptime_settings.ts') as Record<string, unknown>
-      return mod['put_uptime_settingsDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_vega_id': {
-      const mod = await import('./apis/put_vega_id.ts') as Record<string, unknown>
-      return mod['put_vega_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_workflows_managed_workflow_id': {
-      const mod = await import('./apis/put_workflows_managed_workflow_id.ts') as Record<string, unknown>
-      return mod['put_workflows_managed_workflow_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'put_workflows_workflow_id': {
-      const mod = await import('./apis/put_workflows_workflow_id.ts') as Record<string, unknown>
-      return mod['put_workflows_workflow_idDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_alerts_index': {
-      const mod = await import('./apis/read_alerts_index.ts') as Record<string, unknown>
-      return mod['read_alerts_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_alerts_migration_status': {
-      const mod = await import('./apis/read_alerts_migration_status.ts') as Record<string, unknown>
-      return mod['read_alerts_migration_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_conversation': {
-      const mod = await import('./apis/read_conversation.ts') as Record<string, unknown>
-      return mod['read_conversationDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_endpoint_list_item': {
-      const mod = await import('./apis/read_endpoint_list_item.ts') as Record<string, unknown>
-      return mod['read_endpoint_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_exception_list': {
-      const mod = await import('./apis/read_exception_list.ts') as Record<string, unknown>
-      return mod['read_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_exception_list_item': {
-      const mod = await import('./apis/read_exception_list_item.ts') as Record<string, unknown>
-      return mod['read_exception_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_exception_list_summary': {
-      const mod = await import('./apis/read_exception_list_summary.ts') as Record<string, unknown>
-      return mod['read_exception_list_summaryDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_knowledge_base': {
-      const mod = await import('./apis/read_knowledge_base.ts') as Record<string, unknown>
-      return mod['read_knowledge_baseDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_knowledge_base_entry': {
-      const mod = await import('./apis/read_knowledge_base_entry.ts') as Record<string, unknown>
-      return mod['read_knowledge_base_entryDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_list': {
-      const mod = await import('./apis/read_list.ts') as Record<string, unknown>
-      return mod['read_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_list_index': {
-      const mod = await import('./apis/read_list_index.ts') as Record<string, unknown>
-      return mod['read_list_indexDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_list_item': {
-      const mod = await import('./apis/read_list_item.ts') as Record<string, unknown>
-      return mod['read_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_list_privileges': {
-      const mod = await import('./apis/read_list_privileges.ts') as Record<string, unknown>
-      return mod['read_list_privilegesDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_prebuilt_rules_and_timelines_status': {
-      const mod = await import('./apis/read_prebuilt_rules_and_timelines_status.ts') as Record<string, unknown>
-      return mod['read_prebuilt_rules_and_timelines_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_privileges': {
-      const mod = await import('./apis/read_privileges.ts') as Record<string, unknown>
-      return mod['read_privilegesDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_rule': {
-      const mod = await import('./apis/read_rule.ts') as Record<string, unknown>
-      return mod['read_ruleDefinitions'] as KbApiDefinition[]
-    }
-    case 'read_tags': {
-      const mod = await import('./apis/read_tags.ts') as Record<string, unknown>
-      return mod['read_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'receive_provisioning_callback': {
-      const mod = await import('./apis/receive_provisioning_callback.ts') as Record<string, unknown>
-      return mod['receive_provisioning_callbackDefinitions'] as KbApiDefinition[]
-    }
-    case 'replace_case_attachment_default_space': {
-      const mod = await import('./apis/replace_case_attachment_default_space.ts') as Record<string, unknown>
-      return mod['replace_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'reset_slo_op': {
-      const mod = await import('./apis/reset_slo_op.ts') as Record<string, unknown>
-      return mod['reset_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'resolve_timeline': {
-      const mod = await import('./apis/resolve_timeline.ts') as Record<string, unknown>
-      return mod['resolve_timelineDefinitions'] as KbApiDefinition[]
-    }
-    case 'resolve_url': {
-      const mod = await import('./apis/resolve_url.ts') as Record<string, unknown>
-      return mod['resolve_urlDefinitions'] as KbApiDefinition[]
-    }
-    case 'rotate_encryption_key': {
-      const mod = await import('./apis/rotate_encryption_key.ts') as Record<string, unknown>
-      return mod['rotate_encryption_keyDefinitions'] as KbApiDefinition[]
-    }
-    case 'rule_preview': {
-      const mod = await import('./apis/rule_preview.ts') as Record<string, unknown>
-      return mod['rule_previewDefinitions'] as KbApiDefinition[]
-    }
-    case 'run_script_action': {
-      const mod = await import('./apis/run_script_action.ts') as Record<string, unknown>
-      return mod['run_script_actionDefinitions'] as KbApiDefinition[]
-    }
-    case 'save_apm_server_schema': {
-      const mod = await import('./apis/save_apm_server_schema.ts') as Record<string, unknown>
-      return mod['save_apm_server_schemaDefinitions'] as KbApiDefinition[]
-    }
-    case 'schedule_monitoring_engine': {
-      const mod = await import('./apis/schedule_monitoring_engine.ts') as Record<string, unknown>
-      return mod['schedule_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_alerts': {
-      const mod = await import('./apis/search_alerts.ts') as Record<string, unknown>
-      return mod['search_alertsDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_attacks': {
-      const mod = await import('./apis/search_attacks.ts') as Record<string, unknown>
-      return mod['search_attacksDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_dashboards': {
-      const mod = await import('./apis/search_dashboards.ts') as Record<string, unknown>
-      return mod['search_dashboardsDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_discover_sessions': {
-      const mod = await import('./apis/search_discover_sessions.ts') as Record<string, unknown>
-      return mod['search_discover_sessionsDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_single_configuration': {
-      const mod = await import('./apis/search_single_configuration.ts') as Record<string, unknown>
-      return mod['search_single_configurationDefinitions'] as KbApiDefinition[]
-    }
-    case 'search_visualizations': {
-      const mod = await import('./apis/search_visualizations.ts') as Record<string, unknown>
-      return mod['search_visualizationsDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_alert_assignees': {
-      const mod = await import('./apis/set_alert_assignees.ts') as Record<string, unknown>
-      return mod['set_alert_assigneesDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_alert_tags': {
-      const mod = await import('./apis/set_alert_tags.ts') as Record<string, unknown>
-      return mod['set_alert_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_alerts_status': {
-      const mod = await import('./apis/set_alerts_status.ts') as Record<string, unknown>
-      return mod['set_alerts_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_attacks_assignees': {
-      const mod = await import('./apis/set_attacks_assignees.ts') as Record<string, unknown>
-      return mod['set_attacks_assigneesDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_attacks_status': {
-      const mod = await import('./apis/set_attacks_status.ts') as Record<string, unknown>
-      return mod['set_attacks_statusDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_attacks_tags': {
-      const mod = await import('./apis/set_attacks_tags.ts') as Record<string, unknown>
-      return mod['set_attacks_tagsDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_case_configuration_default_space': {
-      const mod = await import('./apis/set_case_configuration_default_space.ts') as Record<string, unknown>
-      return mod['set_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'set_default_datail_view_default': {
-      const mod = await import('./apis/set_default_datail_view_default.ts') as Record<string, unknown>
-      return mod['set_default_datail_view_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'swap_data_views_default': {
-      const mod = await import('./apis/swap_data_views_default.ts') as Record<string, unknown>
-      return mod['swap_data_views_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'task_manager_health': {
-      const mod = await import('./apis/task_manager_health.ts') as Record<string, unknown>
-      return mod['task_manager_healthDefinitions'] as KbApiDefinition[]
-    }
-    case 'unassign_watchlist_entities': {
-      const mod = await import('./apis/unassign_watchlist_entities.ts') as Record<string, unknown>
-      return mod['unassign_watchlist_entitiesDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_attack_discovery_schedules': {
-      const mod = await import('./apis/update_attack_discovery_schedules.ts') as Record<string, unknown>
-      return mod['update_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_case_comment_default_space': {
-      const mod = await import('./apis/update_case_comment_default_space.ts') as Record<string, unknown>
-      return mod['update_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_case_configuration_default_space': {
-      const mod = await import('./apis/update_case_configuration_default_space.ts') as Record<string, unknown>
-      return mod['update_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_case_default_space': {
-      const mod = await import('./apis/update_case_default_space.ts') as Record<string, unknown>
-      return mod['update_case_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_case_field_definition_default_space': {
-      const mod = await import('./apis/update_case_field_definition_default_space.ts') as Record<string, unknown>
-      return mod['update_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_case_template_default_space': {
-      const mod = await import('./apis/update_case_template_default_space.ts') as Record<string, unknown>
-      return mod['update_case_template_default_spaceDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_conversation': {
-      const mod = await import('./apis/update_conversation.ts') as Record<string, unknown>
-      return mod['update_conversationDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_data_view_default': {
-      const mod = await import('./apis/update_data_view_default.ts') as Record<string, unknown>
-      return mod['update_data_view_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_endpoint_list_item': {
-      const mod = await import('./apis/update_endpoint_list_item.ts') as Record<string, unknown>
-      return mod['update_endpoint_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_exception_list': {
-      const mod = await import('./apis/update_exception_list.ts') as Record<string, unknown>
-      return mod['update_exception_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_exception_list_item': {
-      const mod = await import('./apis/update_exception_list_item.ts') as Record<string, unknown>
-      return mod['update_exception_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_fields_metadata_default': {
-      const mod = await import('./apis/update_fields_metadata_default.ts') as Record<string, unknown>
-      return mod['update_fields_metadata_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_knowledge_base_entry': {
-      const mod = await import('./apis/update_knowledge_base_entry.ts') as Record<string, unknown>
-      return mod['update_knowledge_base_entryDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_list': {
-      const mod = await import('./apis/update_list.ts') as Record<string, unknown>
-      return mod['update_listDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_list_item': {
-      const mod = await import('./apis/update_list_item.ts') as Record<string, unknown>
-      return mod['update_list_itemDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_priv_mon_user': {
-      const mod = await import('./apis/update_priv_mon_user.ts') as Record<string, unknown>
-      return mod['update_priv_mon_userDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_rule': {
-      const mod = await import('./apis/update_rule.ts') as Record<string, unknown>
-      return mod['update_ruleDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_runtime_field_default': {
-      const mod = await import('./apis/update_runtime_field_default.ts') as Record<string, unknown>
-      return mod['update_runtime_field_defaultDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_slo_global_settings_op': {
-      const mod = await import('./apis/update_slo_global_settings_op.ts') as Record<string, unknown>
-      return mod['update_slo_global_settings_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_slo_op': {
-      const mod = await import('./apis/update_slo_op.ts') as Record<string, unknown>
-      return mod['update_slo_opDefinitions'] as KbApiDefinition[]
-    }
-    case 'update_watchlist': {
-      const mod = await import('./apis/update_watchlist.ts') as Record<string, unknown>
-      return mod['update_watchlistDefinitions'] as KbApiDefinition[]
-    }
-    case 'upload_source_map': {
-      const mod = await import('./apis/upload_source_map.ts') as Record<string, unknown>
-      return mod['upload_source_mapDefinitions'] as KbApiDefinition[]
-    }
-    case 'upload_watchlist_csv': {
-      const mod = await import('./apis/upload_watchlist_csv.ts') as Record<string, unknown>
-      return mod['upload_watchlist_csvDefinitions'] as KbApiDefinition[]
-    }
-    case 'upsert_dashboard': {
-      const mod = await import('./apis/upsert_dashboard.ts') as Record<string, unknown>
-      return mod['upsert_dashboardDefinitions'] as KbApiDefinition[]
-    }
-    case 'upsert_discover_session': {
-      const mod = await import('./apis/upsert_discover_session.ts') as Record<string, unknown>
-      return mod['upsert_discover_sessionDefinitions'] as KbApiDefinition[]
-    }
-    case 'upsert_visualization': {
-      const mod = await import('./apis/upsert_visualization.ts') as Record<string, unknown>
-      return mod['upsert_visualizationDefinitions'] as KbApiDefinition[]
+    case 'agent_builder.delete_agent_builder_agents_id': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_agents_id.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.delete_agent_builder_conversations_conversation_id': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_conversations_conversation_id.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_conversations_conversation_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.delete_agent_builder_conversations_conversation_id_attachments_attachment_id': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.delete_agent_builder_plugins_pluginid': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_plugins_pluginid.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_plugins_pluginidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.delete_agent_builder_skills_skillid': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_skills_skillid.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.delete_agent_builder_tools_toolid': {
+      const mod = await import('./apis/agent_builder.delete_agent_builder_tools_toolid.ts') as Record<string, unknown>
+      return mod['agent_builder_delete_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_a2a_agentid.json': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_a2a_agentid.json.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_a2a_agentid_jsonDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_agents': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_agents.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_agentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_agents_id': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_agents_id.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_agents_id_access_control': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_agents_id_access_control.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_agents_id_access_controlDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_conversations': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_conversations.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_conversationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_conversations_conversation_id': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_conversations_conversation_id.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_conversations_conversation_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_conversations_conversation_id_attachments': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_conversations_conversation_id_attachments.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_conversations_conversation_id_attachmentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_conversations_conversation_id_attachments_attachment_id': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_conversations_conversation_id_attachments_stale': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_conversations_conversation_id_attachments_stale.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_conversations_conversation_id_attachments_staleDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_plugins': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_plugins.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_pluginsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_plugins_pluginid': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_plugins_pluginid.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_plugins_pluginidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_skills': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_skills.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_skillsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_skills_skillid': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_skills_skillid.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_tools': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_tools.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_toolsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.get_agent_builder_tools_toolid': {
+      const mod = await import('./apis/agent_builder.get_agent_builder_tools_toolid.ts') as Record<string, unknown>
+      return mod['agent_builder_get_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.patch_agent_builder_conversations_conversation_id_attachments_attachment_id': {
+      const mod = await import('./apis/agent_builder.patch_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
+      return mod['agent_builder_patch_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_a2a_agentid': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_a2a_agentid.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_a2a_agentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_agents': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_agents.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_agentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_agents_agent_id_consumption': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_agents_agent_id_consumption.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_agents_agent_id_consumptionDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_conversations': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_conversations.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_conversationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_conversations_conversation_id_add_events': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_conversations_conversation_id_add_events.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_conversations_conversation_id_add_eventsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_conversations_conversation_id_attachments': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_conversations_conversation_id_attachments.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_conversations_conversation_id_attachmentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_conversations_conversation_id_attachments_attachment_id_restore': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_conversations_conversation_id_attachments_attachment_id_restore.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_conversations_conversation_id_attachments_attachment_id_restoreDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_converse': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_converse.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_converseDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_converse_async': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_converse_async.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_converse_asyncDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_mcp': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_mcp.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_mcpDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_plugins_install': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_plugins_install.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_plugins_installDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_skills': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_skills.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_skillsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_tools': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_tools.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_toolsDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_agent_builder_tools_execute': {
+      const mod = await import('./apis/agent_builder.post_agent_builder_tools_execute.ts') as Record<string, unknown>
+      return mod['agent_builder_post_agent_builder_tools_executeDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.post_chat_message': {
+      const mod = await import('./apis/agent_builder.post_chat_message.ts') as Record<string, unknown>
+      return mod['agent_builder_post_chat_messageDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_agents_id': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_agents_id.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_agents_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_agents_id_access_control': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_agents_id_access_control.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_agents_id_access_controlDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_conversations_conversation_id_access_control': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_conversations_conversation_id_access_control.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_conversations_conversation_id_access_controlDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_conversations_conversation_id_attachments_attachment_id': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_conversations_conversation_id_attachments_attachment_id.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_conversations_conversation_id_attachments_attachment_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_conversations_conversation_id_attachments_attachment_id_origin': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_conversations_conversation_id_attachments_attachment_id_origin.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_conversations_conversation_id_attachments_attachment_id_originDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_skills_skillid': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_skills_skillid.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_skills_skillidDefinitions'] as KbApiDefinition[]
+    }
+    case 'agent_builder.put_agent_builder_tools_toolid': {
+      const mod = await import('./apis/agent_builder.put_agent_builder_tools_toolid.ts') as Record<string, unknown>
+      return mod['agent_builder_put_agent_builder_tools_toolidDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.delete_alerting_rule_id': {
+      const mod = await import('./apis/alerting.delete_alerting_rule_id.ts') as Record<string, unknown>
+      return mod['alerting_delete_alerting_rule_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.delete_alerting_rule_ruleid_snooze_schedule_scheduleid': {
+      const mod = await import('./apis/alerting.delete_alerting_rule_ruleid_snooze_schedule_scheduleid.ts') as Record<string, unknown>
+      return mod['alerting_delete_alerting_rule_ruleid_snooze_schedule_scheduleidDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.delete_alerting_rules_backfill_id': {
+      const mod = await import('./apis/alerting.delete_alerting_rules_backfill_id.ts') as Record<string, unknown>
+      return mod['alerting_delete_alerting_rules_backfill_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_alerting_health': {
+      const mod = await import('./apis/alerting.get_alerting_health.ts') as Record<string, unknown>
+      return mod['alerting_get_alerting_healthDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_alerting_rule_id': {
+      const mod = await import('./apis/alerting.get_alerting_rule_id.ts') as Record<string, unknown>
+      return mod['alerting_get_alerting_rule_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_alerting_rule_id_query_inspector': {
+      const mod = await import('./apis/alerting.get_alerting_rule_id_query_inspector.ts') as Record<string, unknown>
+      return mod['alerting_get_alerting_rule_id_query_inspectorDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_alerting_rules_backfill_id': {
+      const mod = await import('./apis/alerting.get_alerting_rules_backfill_id.ts') as Record<string, unknown>
+      return mod['alerting_get_alerting_rules_backfill_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_alerting_rules_find': {
+      const mod = await import('./apis/alerting.get_alerting_rules_find.ts') as Record<string, unknown>
+      return mod['alerting_get_alerting_rules_findDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.get_rule_types': {
+      const mod = await import('./apis/alerting.get_rule_types.ts') as Record<string, unknown>
+      return mod['alerting_get_rule_typesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_disable': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_disable.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_enable': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_enable.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_mute_all': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_mute_all.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_mute_allDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_snooze_schedule': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_snooze_schedule.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_snooze_scheduleDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_unmute_all': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_unmute_all.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_unmute_allDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_id_update_api_key': {
+      const mod = await import('./apis/alerting.post_alerting_rule_id_update_api_key.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_id_update_api_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_rule_id_alert_alert_id_mute': {
+      const mod = await import('./apis/alerting.post_alerting_rule_rule_id_alert_alert_id_mute.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_rule_id_alert_alert_id_muteDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_rule_id_alert_alert_id_snooze': {
+      const mod = await import('./apis/alerting.post_alerting_rule_rule_id_alert_alert_id_snooze.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_rule_id_alert_alert_id_snoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_rule_id_alert_alert_id_unmute': {
+      const mod = await import('./apis/alerting.post_alerting_rule_rule_id_alert_alert_id_unmute.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_rule_id_alert_alert_id_unmuteDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rule_rule_id_alert_alert_id_unsnooze': {
+      const mod = await import('./apis/alerting.post_alerting_rule_rule_id_alert_alert_id_unsnooze.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rule_rule_id_alert_alert_id_unsnoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rules_backfill_find': {
+      const mod = await import('./apis/alerting.post_alerting_rules_backfill_find.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rules_backfill_findDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.post_alerting_rules_backfill_schedule': {
+      const mod = await import('./apis/alerting.post_alerting_rules_backfill_schedule.ts') as Record<string, unknown>
+      return mod['alerting_post_alerting_rules_backfill_scheduleDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting.put_alerting_rule_id': {
+      const mod = await import('./apis/alerting.put_alerting_rule_id.ts') as Record<string, unknown>
+      return mod['alerting_put_alerting_rule_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.delete_alerting_v2_action_policies_id': {
+      const mod = await import('./apis/alerting_v2.delete_alerting_v2_action_policies_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_delete_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.delete_alerting_v2_rules_id': {
+      const mod = await import('./apis/alerting_v2.delete_alerting_v2_rules_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_delete_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_action_policies': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_action_policies.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_action_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_action_policies_id': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_action_policies_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_execution_history_action_policies': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_execution_history_action_policies.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_execution_history_action_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_execution_history_rules': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_execution_history_rules.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_execution_history_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_rules': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_rules.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.get_alerting_v2_rules_id': {
+      const mod = await import('./apis/alerting_v2.get_alerting_v2_rules_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_get_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.patch_alerting_v2_action_policies_id': {
+      const mod = await import('./apis/alerting_v2.patch_alerting_v2_action_policies_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_patch_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.patch_alerting_v2_rules_id': {
+      const mod = await import('./apis/alerting_v2.patch_alerting_v2_rules_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_patch_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_delete': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_delete.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_disable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_disable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_enable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_enable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_snooze': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_snooze.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_snoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_unsnooze': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_unsnooze.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_unsnoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_bulk_update_api_key': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_bulk_update_api_key.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_bulk_update_api_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_id_disable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_id_disable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_id_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_id_enable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_id_enable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_id_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_id_snooze': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_id_snooze.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_id_snoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_id_unsnooze': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_id_unsnooze.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_id_unsnoozeDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_action_policies_id_update_api_key': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_action_policies_id_update_api_key.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_action_policies_id_update_api_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_ack': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_ack.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_ackDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_activate': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_activate.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_activateDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_assign': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_assign.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_assignDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_deactivate': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_deactivate.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_deactivateDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_tag': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_tag.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_tagDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_bulk_unack': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_bulk_unack.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_bulk_unackDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_ack': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_ack.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_ackDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_activate': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_activate.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_activateDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_assign': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_assign.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_assignDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_deactivate': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_deactivate.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_deactivateDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_tag': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_tag.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_tagDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_alerts_id_unack': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_alerts_id_unack.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_alerts_id_unackDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_create': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_create.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_createDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_delete': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_delete.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_disable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_disable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_enable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_enable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_get': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_get.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_getDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_bulk_update_api_key': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_bulk_update_api_key.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_bulk_update_api_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_delete_by_query': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_delete_by_query.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_delete_by_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_disable_by_query': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_disable_by_query.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_disable_by_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_enable_by_query': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_enable_by_query.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_enable_by_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_id_disable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_id_disable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_id_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_id_enable': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_id_enable.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_id_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_id_run': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_id_run.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_id_runDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.post_alerting_v2_rules_update_api_key_by_query': {
+      const mod = await import('./apis/alerting_v2.post_alerting_v2_rules_update_api_key_by_query.ts') as Record<string, unknown>
+      return mod['alerting_v2_post_alerting_v2_rules_update_api_key_by_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.put_alerting_v2_action_policies_id': {
+      const mod = await import('./apis/alerting_v2.put_alerting_v2_action_policies_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_put_alerting_v2_action_policies_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'alerting_v2.put_alerting_v2_rules_id': {
+      const mod = await import('./apis/alerting_v2.put_alerting_v2_rules_id.ts') as Record<string, unknown>
+      return mod['alerting_v2_put_alerting_v2_rules_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.create_update_agent_configuration': {
+      const mod = await import('./apis/apm_agent_configuration.create_update_agent_configuration.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_create_update_agent_configurationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.delete_agent_configuration': {
+      const mod = await import('./apis/apm_agent_configuration.delete_agent_configuration.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_delete_agent_configurationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.get_agent_configurations': {
+      const mod = await import('./apis/apm_agent_configuration.get_agent_configurations.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_get_agent_configurationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.get_agent_name_for_service': {
+      const mod = await import('./apis/apm_agent_configuration.get_agent_name_for_service.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_get_agent_name_for_serviceDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.get_environments_for_service': {
+      const mod = await import('./apis/apm_agent_configuration.get_environments_for_service.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_get_environments_for_serviceDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.get_single_agent_configuration': {
+      const mod = await import('./apis/apm_agent_configuration.get_single_agent_configuration.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_get_single_agent_configurationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_configuration.search_single_configuration': {
+      const mod = await import('./apis/apm_agent_configuration.search_single_configuration.ts') as Record<string, unknown>
+      return mod['apm_agent_configuration_search_single_configurationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_agent_keys.create_agent_key': {
+      const mod = await import('./apis/apm_agent_keys.create_agent_key.ts') as Record<string, unknown>
+      return mod['apm_agent_keys_create_agent_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_annotations.create_annotation': {
+      const mod = await import('./apis/apm_annotations.create_annotation.ts') as Record<string, unknown>
+      return mod['apm_annotations_create_annotationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_annotations.get_annotation': {
+      const mod = await import('./apis/apm_annotations.get_annotation.ts') as Record<string, unknown>
+      return mod['apm_annotations_get_annotationDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_server_schema.save_apm_server_schema': {
+      const mod = await import('./apis/apm_server_schema.save_apm_server_schema.ts') as Record<string, unknown>
+      return mod['apm_server_schema_save_apm_server_schemaDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_sourcemaps.delete_source_map': {
+      const mod = await import('./apis/apm_sourcemaps.delete_source_map.ts') as Record<string, unknown>
+      return mod['apm_sourcemaps_delete_source_mapDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_sourcemaps.get_source_maps': {
+      const mod = await import('./apis/apm_sourcemaps.get_source_maps.ts') as Record<string, unknown>
+      return mod['apm_sourcemaps_get_source_mapsDefinitions'] as KbApiDefinition[]
+    }
+    case 'apm_sourcemaps.upload_source_map': {
+      const mod = await import('./apis/apm_sourcemaps.upload_source_map.ts') as Record<string, unknown>
+      return mod['apm_sourcemaps_upload_source_mapDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.add_case_comment_default_space': {
+      const mod = await import('./apis/cases.add_case_comment_default_space.ts') as Record<string, unknown>
+      return mod['cases_add_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.add_case_file_default_space': {
+      const mod = await import('./apis/cases.add_case_file_default_space.ts') as Record<string, unknown>
+      return mod['cases_add_case_file_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.create_case_attachment_default_space': {
+      const mod = await import('./apis/cases.create_case_attachment_default_space.ts') as Record<string, unknown>
+      return mod['cases_create_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.create_case_default_space': {
+      const mod = await import('./apis/cases.create_case_default_space.ts') as Record<string, unknown>
+      return mod['cases_create_case_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.create_case_field_definition_default_space': {
+      const mod = await import('./apis/cases.create_case_field_definition_default_space.ts') as Record<string, unknown>
+      return mod['cases_create_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.create_case_template_default_space': {
+      const mod = await import('./apis/cases.create_case_template_default_space.ts') as Record<string, unknown>
+      return mod['cases_create_case_template_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_attachment_default_space': {
+      const mod = await import('./apis/cases.delete_case_attachment_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_attachments_default_space': {
+      const mod = await import('./apis/cases.delete_case_attachments_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_attachments_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_comment_default_space': {
+      const mod = await import('./apis/cases.delete_case_comment_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_comments_default_space': {
+      const mod = await import('./apis/cases.delete_case_comments_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_comments_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_default_space': {
+      const mod = await import('./apis/cases.delete_case_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_field_definition_default_space': {
+      const mod = await import('./apis/cases.delete_case_field_definition_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.delete_case_template_default_space': {
+      const mod = await import('./apis/cases.delete_case_template_default_space.ts') as Record<string, unknown>
+      return mod['cases_delete_case_template_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.find_case_activity_default_space': {
+      const mod = await import('./apis/cases.find_case_activity_default_space.ts') as Record<string, unknown>
+      return mod['cases_find_case_activity_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.find_case_attachments_default_space': {
+      const mod = await import('./apis/cases.find_case_attachments_default_space.ts') as Record<string, unknown>
+      return mod['cases_find_case_attachments_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.find_case_comments_default_space': {
+      const mod = await import('./apis/cases.find_case_comments_default_space.ts') as Record<string, unknown>
+      return mod['cases_find_case_comments_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.find_case_connectors_default_space': {
+      const mod = await import('./apis/cases.find_case_connectors_default_space.ts') as Record<string, unknown>
+      return mod['cases_find_case_connectors_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.find_cases_default_space': {
+      const mod = await import('./apis/cases.find_cases_default_space.ts') as Record<string, unknown>
+      return mod['cases_find_cases_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_applicable_fields_default_space': {
+      const mod = await import('./apis/cases.get_applicable_fields_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_applicable_fields_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_alerts_default_space': {
+      const mod = await import('./apis/cases.get_case_alerts_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_alerts_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_applicable_fields_default_space': {
+      const mod = await import('./apis/cases.get_case_applicable_fields_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_applicable_fields_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_attachment_default_space': {
+      const mod = await import('./apis/cases.get_case_attachment_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_comment_default_space': {
+      const mod = await import('./apis/cases.get_case_comment_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_configuration_default_space': {
+      const mod = await import('./apis/cases.get_case_configuration_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_default_space': {
+      const mod = await import('./apis/cases.get_case_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_field_definition_default_space': {
+      const mod = await import('./apis/cases.get_case_field_definition_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_field_definitions_default_space': {
+      const mod = await import('./apis/cases.get_case_field_definitions_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_field_definitions_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_reporters_default_space': {
+      const mod = await import('./apis/cases.get_case_reporters_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_reporters_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_tags_default_space': {
+      const mod = await import('./apis/cases.get_case_tags_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_tags_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_template_default_space': {
+      const mod = await import('./apis/cases.get_case_template_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_template_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_case_templates_default_space': {
+      const mod = await import('./apis/cases.get_case_templates_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_case_templates_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.get_cases_by_alert_default_space': {
+      const mod = await import('./apis/cases.get_cases_by_alert_default_space.ts') as Record<string, unknown>
+      return mod['cases_get_cases_by_alert_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.push_case_default_space': {
+      const mod = await import('./apis/cases.push_case_default_space.ts') as Record<string, unknown>
+      return mod['cases_push_case_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.replace_case_attachment_default_space': {
+      const mod = await import('./apis/cases.replace_case_attachment_default_space.ts') as Record<string, unknown>
+      return mod['cases_replace_case_attachment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.set_case_configuration_default_space': {
+      const mod = await import('./apis/cases.set_case_configuration_default_space.ts') as Record<string, unknown>
+      return mod['cases_set_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.update_case_comment_default_space': {
+      const mod = await import('./apis/cases.update_case_comment_default_space.ts') as Record<string, unknown>
+      return mod['cases_update_case_comment_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.update_case_configuration_default_space': {
+      const mod = await import('./apis/cases.update_case_configuration_default_space.ts') as Record<string, unknown>
+      return mod['cases_update_case_configuration_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.update_case_default_space': {
+      const mod = await import('./apis/cases.update_case_default_space.ts') as Record<string, unknown>
+      return mod['cases_update_case_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.update_case_field_definition_default_space': {
+      const mod = await import('./apis/cases.update_case_field_definition_default_space.ts') as Record<string, unknown>
+      return mod['cases_update_case_field_definition_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'cases.update_case_template_default_space': {
+      const mod = await import('./apis/cases.update_case_template_default_space.ts') as Record<string, unknown>
+      return mod['cases_update_case_template_default_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.delete_actions_connector_id': {
+      const mod = await import('./apis/connectors.delete_actions_connector_id.ts') as Record<string, unknown>
+      return mod['connectors_delete_actions_connector_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connector_connectorid_oauth_start': {
+      const mod = await import('./apis/connectors.get_actions_connector_connectorid_oauth_start.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connector_connectorid_oauth_startDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connector_id': {
+      const mod = await import('./apis/connectors.get_actions_connector_id.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connector_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connector_oauth_callback': {
+      const mod = await import('./apis/connectors.get_actions_connector_oauth_callback.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connector_oauth_callbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connector_oauth_callback_script': {
+      const mod = await import('./apis/connectors.get_actions_connector_oauth_callback_script.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connector_oauth_callback_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connector_types': {
+      const mod = await import('./apis/connectors.get_actions_connector_types.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connector_typesDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.get_actions_connectors': {
+      const mod = await import('./apis/connectors.get_actions_connectors.ts') as Record<string, unknown>
+      return mod['connectors_get_actions_connectorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.post_actions_connector_id': {
+      const mod = await import('./apis/connectors.post_actions_connector_id.ts') as Record<string, unknown>
+      return mod['connectors_post_actions_connector_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.post_actions_connector_id_execute': {
+      const mod = await import('./apis/connectors.post_actions_connector_id_execute.ts') as Record<string, unknown>
+      return mod['connectors_post_actions_connector_id_executeDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.post_actions_events_connector_type_id_connector_id': {
+      const mod = await import('./apis/connectors.post_actions_events_connector_type_id_connector_id.ts') as Record<string, unknown>
+      return mod['connectors_post_actions_events_connector_type_id_connector_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'connectors.put_actions_connector_id': {
+      const mod = await import('./apis/connectors.put_actions_connector_id.ts') as Record<string, unknown>
+      return mod['connectors_put_actions_connector_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.delete_context_engine_ai_index_aiindexid': {
+      const mod = await import('./apis/context_engine.delete_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
+      return mod['context_engine_delete_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.get_context_engine_ai_index': {
+      const mod = await import('./apis/context_engine.get_context_engine_ai_index.ts') as Record<string, unknown>
+      return mod['context_engine_get_context_engine_ai_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.get_context_engine_ai_index_aiindexid': {
+      const mod = await import('./apis/context_engine.get_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
+      return mod['context_engine_get_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.get_context_engine_ai_index_aiindexid_describe': {
+      const mod = await import('./apis/context_engine.get_context_engine_ai_index_aiindexid_describe.ts') as Record<string, unknown>
+      return mod['context_engine_get_context_engine_ai_index_aiindexid_describeDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.get_context_engine_memory': {
+      const mod = await import('./apis/context_engine.get_context_engine_memory.ts') as Record<string, unknown>
+      return mod['context_engine_get_context_engine_memoryDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_ai_index': {
+      const mod = await import('./apis/context_engine.post_context_engine_ai_index.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_ai_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_ai_index_query': {
+      const mod = await import('./apis/context_engine.post_context_engine_ai_index_query.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_ai_index_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_memory_forget': {
+      const mod = await import('./apis/context_engine.post_context_engine_memory_forget.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_memory_forgetDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_memory_remember': {
+      const mod = await import('./apis/context_engine.post_context_engine_memory_remember.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_memory_rememberDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_memory_save_event': {
+      const mod = await import('./apis/context_engine.post_context_engine_memory_save_event.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_memory_save_eventDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.post_context_engine_recall': {
+      const mod = await import('./apis/context_engine.post_context_engine_recall.ts') as Record<string, unknown>
+      return mod['context_engine_post_context_engine_recallDefinitions'] as KbApiDefinition[]
+    }
+    case 'context_engine.put_context_engine_ai_index_aiindexid': {
+      const mod = await import('./apis/context_engine.put_context_engine_ai_index_aiindexid.ts') as Record<string, unknown>
+      return mod['context_engine_put_context_engine_ai_index_aiindexidDefinitions'] as KbApiDefinition[]
+    }
+    case 'dashboards.create_dashboard': {
+      const mod = await import('./apis/dashboards.create_dashboard.ts') as Record<string, unknown>
+      return mod['dashboards_create_dashboardDefinitions'] as KbApiDefinition[]
+    }
+    case 'dashboards.delete_dashboard': {
+      const mod = await import('./apis/dashboards.delete_dashboard.ts') as Record<string, unknown>
+      return mod['dashboards_delete_dashboardDefinitions'] as KbApiDefinition[]
+    }
+    case 'dashboards.get_dashboard': {
+      const mod = await import('./apis/dashboards.get_dashboard.ts') as Record<string, unknown>
+      return mod['dashboards_get_dashboardDefinitions'] as KbApiDefinition[]
+    }
+    case 'dashboards.search_dashboards': {
+      const mod = await import('./apis/dashboards.search_dashboards.ts') as Record<string, unknown>
+      return mod['dashboards_search_dashboardsDefinitions'] as KbApiDefinition[]
+    }
+    case 'dashboards.upsert_dashboard': {
+      const mod = await import('./apis/dashboards.upsert_dashboard.ts') as Record<string, unknown>
+      return mod['dashboards_upsert_dashboardDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_streams.get_fleet_data_streams': {
+      const mod = await import('./apis/data_streams.get_fleet_data_streams.ts') as Record<string, unknown>
+      return mod['data_streams_get_fleet_data_streamsDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_streams.get_fleet_data_streams_data': {
+      const mod = await import('./apis/data_streams.get_fleet_data_streams_data.ts') as Record<string, unknown>
+      return mod['data_streams_get_fleet_data_streams_dataDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_streams.get_fleet_epm_data_streams': {
+      const mod = await import('./apis/data_streams.get_fleet_epm_data_streams.ts') as Record<string, unknown>
+      return mod['data_streams_get_fleet_epm_data_streamsDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.create_data_view_defaultw': {
+      const mod = await import('./apis/data_views.create_data_view_defaultw.ts') as Record<string, unknown>
+      return mod['data_views_create_data_view_defaultwDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.create_runtime_field_default': {
+      const mod = await import('./apis/data_views.create_runtime_field_default.ts') as Record<string, unknown>
+      return mod['data_views_create_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.create_update_runtime_field_default': {
+      const mod = await import('./apis/data_views.create_update_runtime_field_default.ts') as Record<string, unknown>
+      return mod['data_views_create_update_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.delete_data_view_default': {
+      const mod = await import('./apis/data_views.delete_data_view_default.ts') as Record<string, unknown>
+      return mod['data_views_delete_data_view_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.delete_runtime_field_default': {
+      const mod = await import('./apis/data_views.delete_runtime_field_default.ts') as Record<string, unknown>
+      return mod['data_views_delete_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.get_all_data_views_default': {
+      const mod = await import('./apis/data_views.get_all_data_views_default.ts') as Record<string, unknown>
+      return mod['data_views_get_all_data_views_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.get_data_view_default': {
+      const mod = await import('./apis/data_views.get_data_view_default.ts') as Record<string, unknown>
+      return mod['data_views_get_data_view_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.get_default_data_view_default': {
+      const mod = await import('./apis/data_views.get_default_data_view_default.ts') as Record<string, unknown>
+      return mod['data_views_get_default_data_view_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.get_runtime_field_default': {
+      const mod = await import('./apis/data_views.get_runtime_field_default.ts') as Record<string, unknown>
+      return mod['data_views_get_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.preview_swap_data_views_default': {
+      const mod = await import('./apis/data_views.preview_swap_data_views_default.ts') as Record<string, unknown>
+      return mod['data_views_preview_swap_data_views_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.set_default_datail_view_default': {
+      const mod = await import('./apis/data_views.set_default_datail_view_default.ts') as Record<string, unknown>
+      return mod['data_views_set_default_datail_view_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.swap_data_views_default': {
+      const mod = await import('./apis/data_views.swap_data_views_default.ts') as Record<string, unknown>
+      return mod['data_views_swap_data_views_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.update_data_view_default': {
+      const mod = await import('./apis/data_views.update_data_view_default.ts') as Record<string, unknown>
+      return mod['data_views_update_data_view_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.update_fields_metadata_default': {
+      const mod = await import('./apis/data_views.update_fields_metadata_default.ts') as Record<string, unknown>
+      return mod['data_views_update_fields_metadata_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views.update_runtime_field_default': {
+      const mod = await import('./apis/data_views.update_runtime_field_default.ts') as Record<string, unknown>
+      return mod['data_views_update_runtime_field_defaultDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views_v2.delete_data_views_v2_id': {
+      const mod = await import('./apis/data_views_v2.delete_data_views_v2_id.ts') as Record<string, unknown>
+      return mod['data_views_v2_delete_data_views_v2_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views_v2.get_data_views_v2': {
+      const mod = await import('./apis/data_views_v2.get_data_views_v2.ts') as Record<string, unknown>
+      return mod['data_views_v2_get_data_views_v2Definitions'] as KbApiDefinition[]
+    }
+    case 'data_views_v2.get_data_views_v2_id': {
+      const mod = await import('./apis/data_views_v2.get_data_views_v2_id.ts') as Record<string, unknown>
+      return mod['data_views_v2_get_data_views_v2_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'data_views_v2.post_data_views_v2': {
+      const mod = await import('./apis/data_views_v2.post_data_views_v2.ts') as Record<string, unknown>
+      return mod['data_views_v2_post_data_views_v2Definitions'] as KbApiDefinition[]
+    }
+    case 'data_views_v2.put_data_views_v2_id': {
+      const mod = await import('./apis/data_views_v2.put_data_views_v2_id.ts') as Record<string, unknown>
+      return mod['data_views_v2_put_data_views_v2_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'discover_sessions.create_discover_session': {
+      const mod = await import('./apis/discover_sessions.create_discover_session.ts') as Record<string, unknown>
+      return mod['discover_sessions_create_discover_sessionDefinitions'] as KbApiDefinition[]
+    }
+    case 'discover_sessions.delete_discover_session': {
+      const mod = await import('./apis/discover_sessions.delete_discover_session.ts') as Record<string, unknown>
+      return mod['discover_sessions_delete_discover_sessionDefinitions'] as KbApiDefinition[]
+    }
+    case 'discover_sessions.get_discover_session': {
+      const mod = await import('./apis/discover_sessions.get_discover_session.ts') as Record<string, unknown>
+      return mod['discover_sessions_get_discover_sessionDefinitions'] as KbApiDefinition[]
+    }
+    case 'discover_sessions.search_discover_sessions': {
+      const mod = await import('./apis/discover_sessions.search_discover_sessions.ts') as Record<string, unknown>
+      return mod['discover_sessions_search_discover_sessionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'discover_sessions.upsert_discover_session': {
+      const mod = await import('./apis/discover_sessions.upsert_discover_session.ts') as Record<string, unknown>
+      return mod['discover_sessions_upsert_discover_sessionDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.get_fleet_agents_action_status': {
+      const mod = await import('./apis/elastic_agent_actions.get_fleet_agents_action_status.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_get_fleet_agents_action_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_actions_actionid_cancel': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_actions_actionid_cancel.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_actions_actionid_cancelDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_actions': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_actions.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_actionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_reassign': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_reassign.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_reassignDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_remove_collector': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_remove_collector.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_remove_collectorDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_request_diagnostics': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_request_diagnostics.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_request_diagnosticsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_restart': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_restart.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_restartDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_rollback': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_rollback.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_rollbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_unenroll': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_unenroll.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_unenrollDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_agentid_upgrade': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_agentid_upgrade.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_agentid_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_reassign': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_reassign.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_reassignDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_remove_collectors': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_remove_collectors.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_remove_collectorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_request_diagnostics': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_request_diagnostics.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_request_diagnosticsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_restart': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_restart.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_restartDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_rollback': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_rollback.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_rollbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_unenroll': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_unenroll.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_unenrollDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_update_agent_tags': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_update_agent_tags.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_update_agent_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_actions.post_fleet_agents_bulk_upgrade': {
+      const mod = await import('./apis/elastic_agent_actions.post_fleet_agents_bulk_upgrade.ts') as Record<string, unknown>
+      return mod['elastic_agent_actions_post_fleet_agents_bulk_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_binary_download_sources.delete_fleet_agent_download_sources_sourceid': {
+      const mod = await import('./apis/elastic_agent_binary_download_sources.delete_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
+      return mod['elastic_agent_binary_download_sources_delete_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_binary_download_sources.get_fleet_agent_download_sources': {
+      const mod = await import('./apis/elastic_agent_binary_download_sources.get_fleet_agent_download_sources.ts') as Record<string, unknown>
+      return mod['elastic_agent_binary_download_sources_get_fleet_agent_download_sourcesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_binary_download_sources.get_fleet_agent_download_sources_sourceid': {
+      const mod = await import('./apis/elastic_agent_binary_download_sources.get_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
+      return mod['elastic_agent_binary_download_sources_get_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_binary_download_sources.post_fleet_agent_download_sources': {
+      const mod = await import('./apis/elastic_agent_binary_download_sources.post_fleet_agent_download_sources.ts') as Record<string, unknown>
+      return mod['elastic_agent_binary_download_sources_post_fleet_agent_download_sourcesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_binary_download_sources.put_fleet_agent_download_sources_sourceid': {
+      const mod = await import('./apis/elastic_agent_binary_download_sources.put_fleet_agent_download_sources_sourceid.ts') as Record<string, unknown>
+      return mod['elastic_agent_binary_download_sources_put_fleet_agent_download_sources_sourceidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies_agentpolicyid': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies_agentpolicyid.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policies_agentpolicyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_status': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_status.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policies_agentpolicyid_auto_upgrade_agents_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_download': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_download.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policies_agentpolicyid_downloadDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_full': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_full.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policies_agentpolicyid_fullDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_outputs': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_agent_policies_agentpolicyid_outputs.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_agent_policies_agentpolicyid_outputsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_kubernetes': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_kubernetes.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_kubernetesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.get_fleet_kubernetes_download': {
+      const mod = await import('./apis/elastic_agent_policies.get_fleet_kubernetes_download.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_get_fleet_kubernetes_downloadDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.post_fleet_agent_policies': {
+      const mod = await import('./apis/elastic_agent_policies.post_fleet_agent_policies.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_post_fleet_agent_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.post_fleet_agent_policies_agentpolicyid_copy': {
+      const mod = await import('./apis/elastic_agent_policies.post_fleet_agent_policies_agentpolicyid_copy.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_post_fleet_agent_policies_agentpolicyid_copyDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.post_fleet_agent_policies_bulk_get': {
+      const mod = await import('./apis/elastic_agent_policies.post_fleet_agent_policies_bulk_get.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_post_fleet_agent_policies_bulk_getDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.post_fleet_agent_policies_delete': {
+      const mod = await import('./apis/elastic_agent_policies.post_fleet_agent_policies_delete.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_post_fleet_agent_policies_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.post_fleet_agent_policies_outputs': {
+      const mod = await import('./apis/elastic_agent_policies.post_fleet_agent_policies_outputs.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_post_fleet_agent_policies_outputsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_policies.put_fleet_agent_policies_agentpolicyid': {
+      const mod = await import('./apis/elastic_agent_policies.put_fleet_agent_policies_agentpolicyid.ts') as Record<string, unknown>
+      return mod['elastic_agent_policies_put_fleet_agent_policies_agentpolicyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agent_status.get_fleet_agent_status': {
+      const mod = await import('./apis/elastic_agent_status.get_fleet_agent_status.ts') as Record<string, unknown>
+      return mod['elastic_agent_status_get_fleet_agent_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.delete_fleet_agents_agentid': {
+      const mod = await import('./apis/elastic_agents.delete_fleet_agents_agentid.ts') as Record<string, unknown>
+      return mod['elastic_agents_delete_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.delete_fleet_agents_files_fileid': {
+      const mod = await import('./apis/elastic_agents.delete_fleet_agents_files_fileid.ts') as Record<string, unknown>
+      return mod['elastic_agents_delete_fleet_agents_files_fileidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agent_status_data': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agent_status_data.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agent_status_dataDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_agentid': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_agentid.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_agentid_effective_config': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_agentid_effective_config.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_agentid_effective_configDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_agentid_uploads': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_agentid_uploads.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_agentid_uploadsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_available_versions': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_available_versions.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_available_versionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_files_fileid_filename': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_files_fileid_filename.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_files_fileid_filenameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_setup': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_setup.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_setupDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.get_fleet_agents_tags': {
+      const mod = await import('./apis/elastic_agents.get_fleet_agents_tags.ts') as Record<string, unknown>
+      return mod['elastic_agents_get_fleet_agents_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents_agentid_migrate': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents_agentid_migrate.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agents_agentid_migrateDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents_agentid_privilege_level_change': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents_agentid_privilege_level_change.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agents_agentid_privilege_level_changeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents_bulk_migrate': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents_bulk_migrate.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agents_bulk_migrateDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents_bulk_privilege_level_change': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents_bulk_privilege_level_change.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agents_bulk_privilege_level_changeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.post_fleet_agents_setup': {
+      const mod = await import('./apis/elastic_agents.post_fleet_agents_setup.ts') as Record<string, unknown>
+      return mod['elastic_agents_post_fleet_agents_setupDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_agents.put_fleet_agents_agentid': {
+      const mod = await import('./apis/elastic_agents.put_fleet_agents_agentid.ts') as Record<string, unknown>
+      return mod['elastic_agents_put_fleet_agents_agentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.delete_fleet_epm_packages_pkgname': {
+      const mod = await import('./apis/elastic_package_manager_epm.delete_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_delete_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion': {
+      const mod = await import('./apis/elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_delete_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion_datastream_assets': {
+      const mod = await import('./apis/elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion_datastream_assets.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_delete_fleet_epm_packages_pkgname_pkgversion_datastream_assetsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion_kibana_assets': {
+      const mod = await import('./apis/elastic_package_manager_epm.delete_fleet_epm_packages_pkgname_pkgversion_kibana_assets.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_delete_fleet_epm_packages_pkgname_pkgversion_kibana_assetsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_categories': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_categories.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_categoriesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packagesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_bulk_rollback_taskid': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_bulk_rollback_taskid.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_bulk_rollback_taskidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_bulk_uninstall_taskid': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_bulk_uninstall_taskid.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_bulk_uninstall_taskidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_bulk_upgrade_taskid': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_bulk_upgrade_taskid.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_bulk_upgrade_taskidDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_installed': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_installed.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_installedDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_limited': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_limited.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_limitedDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_pkgname': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion_dependencies': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion_dependencies.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_pkgname_pkgversion_dependenciesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion_filepath': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_pkgname_pkgversion_filepath.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_pkgname_pkgversion_filepathDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_packages_pkgname_stats': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_packages_pkgname_stats.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_packages_pkgname_statsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_templates_pkgname_pkgversion_inputs': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_templates_pkgname_pkgversion_inputs.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_templates_pkgname_pkgversion_inputsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.get_fleet_epm_verification_key_id': {
+      const mod = await import('./apis/elastic_package_manager_epm.get_fleet_epm_verification_key_id.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_get_fleet_epm_verification_key_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_bulk_assets': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_bulk_assets.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_bulk_assetsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_custom_integrations': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_custom_integrations.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_custom_integrationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packagesDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_bulk': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_bulk.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_bulkDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_bulk_namespace_customization': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_bulk_namespace_customization.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_bulk_namespace_customizationDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_bulk_rollback': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_bulk_rollback.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_bulk_rollbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_bulk_uninstall': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_bulk_uninstall.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_bulk_uninstallDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_bulk_upgrade': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_bulk_upgrade.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_bulk_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_kibana_assets': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_kibana_assets.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_pkgversion_kibana_assetsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_rule_assets': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_rule_assets.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_pkgversion_rule_assetsDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_transforms_authorize': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_pkgversion_transforms_authorize.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_pkgversion_transforms_authorizeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_review_upgrade': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_review_upgrade.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_review_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.post_fleet_epm_packages_pkgname_rollback': {
+      const mod = await import('./apis/elastic_package_manager_epm.post_fleet_epm_packages_pkgname_rollback.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_post_fleet_epm_packages_pkgname_rollbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.put_fleet_epm_custom_integrations_pkgname': {
+      const mod = await import('./apis/elastic_package_manager_epm.put_fleet_epm_custom_integrations_pkgname.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_put_fleet_epm_custom_integrations_pkgnameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.put_fleet_epm_packages_pkgname': {
+      const mod = await import('./apis/elastic_package_manager_epm.put_fleet_epm_packages_pkgname.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_put_fleet_epm_packages_pkgnameDefinitions'] as KbApiDefinition[]
+    }
+    case 'elastic_package_manager_epm.put_fleet_epm_packages_pkgname_pkgversion': {
+      const mod = await import('./apis/elastic_package_manager_epm.put_fleet_epm_packages_pkgname_pkgversion.ts') as Record<string, unknown>
+      return mod['elastic_package_manager_epm_put_fleet_epm_packages_pkgname_pkgversionDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.delete_fleet_agentless_policies_policyid': {
+      const mod = await import('./apis/fleet_agentless_policies.delete_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_delete_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.get_fleet_agentless_policies': {
+      const mod = await import('./apis/fleet_agentless_policies.get_fleet_agentless_policies.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_get_fleet_agentless_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.get_fleet_agentless_policies_policyid': {
+      const mod = await import('./apis/fleet_agentless_policies.get_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_get_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.post_fleet_agentless_policies': {
+      const mod = await import('./apis/fleet_agentless_policies.post_fleet_agentless_policies.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_post_fleet_agentless_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.post_fleet_agentless_policies_upgrade': {
+      const mod = await import('./apis/fleet_agentless_policies.post_fleet_agentless_policies_upgrade.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_post_fleet_agentless_policies_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.post_fleet_agentless_policies_upgrade_dryrun': {
+      const mod = await import('./apis/fleet_agentless_policies.post_fleet_agentless_policies_upgrade_dryrun.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_post_fleet_agentless_policies_upgrade_dryrunDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_agentless_policies.put_fleet_agentless_policies_policyid': {
+      const mod = await import('./apis/fleet_agentless_policies.put_fleet_agentless_policies_policyid.ts') as Record<string, unknown>
+      return mod['fleet_agentless_policies_put_fleet_agentless_policies_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.delete_fleet_cloud_connectors_cloudconnectorid': {
+      const mod = await import('./apis/fleet_cloud_connectors.delete_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_delete_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.get_fleet_cloud_connectors': {
+      const mod = await import('./apis/fleet_cloud_connectors.get_fleet_cloud_connectors.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_get_fleet_cloud_connectorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.get_fleet_cloud_connectors_cloudconnectorid': {
+      const mod = await import('./apis/fleet_cloud_connectors.get_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_get_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.get_fleet_cloud_connectors_cloudconnectorid_usage': {
+      const mod = await import('./apis/fleet_cloud_connectors.get_fleet_cloud_connectors_cloudconnectorid_usage.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_get_fleet_cloud_connectors_cloudconnectorid_usageDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.post_fleet_cloud_connectors': {
+      const mod = await import('./apis/fleet_cloud_connectors.post_fleet_cloud_connectors.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_post_fleet_cloud_connectorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_connectors.put_fleet_cloud_connectors_cloudconnectorid': {
+      const mod = await import('./apis/fleet_cloud_connectors.put_fleet_cloud_connectors_cloudconnectorid.ts') as Record<string, unknown>
+      return mod['fleet_cloud_connectors_put_fleet_cloud_connectors_cloudconnectoridDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.delete_fleet_cloud_onboarding_deployments_id': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.delete_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_delete_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_get_fleet_cloud_onboarding_deploymentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments_connector_connectorid': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments_connector_connectorid.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_get_fleet_cloud_onboarding_deployments_connector_connectoridDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments_id': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.get_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_get_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.post_fleet_cloud_onboarding_deployments': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.post_fleet_cloud_onboarding_deployments.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_post_fleet_cloud_onboarding_deploymentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_cloud_onboarding_instances.put_fleet_cloud_onboarding_deployments_id': {
+      const mod = await import('./apis/fleet_cloud_onboarding_instances.put_fleet_cloud_onboarding_deployments_id.ts') as Record<string, unknown>
+      return mod['fleet_cloud_onboarding_instances_put_fleet_cloud_onboarding_deployments_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_enrollment_api_keys.delete_fleet_enrollment_api_keys_keyid': {
+      const mod = await import('./apis/fleet_enrollment_api_keys.delete_fleet_enrollment_api_keys_keyid.ts') as Record<string, unknown>
+      return mod['fleet_enrollment_api_keys_delete_fleet_enrollment_api_keys_keyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_enrollment_api_keys.get_fleet_enrollment_api_keys': {
+      const mod = await import('./apis/fleet_enrollment_api_keys.get_fleet_enrollment_api_keys.ts') as Record<string, unknown>
+      return mod['fleet_enrollment_api_keys_get_fleet_enrollment_api_keysDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_enrollment_api_keys.get_fleet_enrollment_api_keys_keyid': {
+      const mod = await import('./apis/fleet_enrollment_api_keys.get_fleet_enrollment_api_keys_keyid.ts') as Record<string, unknown>
+      return mod['fleet_enrollment_api_keys_get_fleet_enrollment_api_keys_keyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_enrollment_api_keys.post_fleet_enrollment_api_keys': {
+      const mod = await import('./apis/fleet_enrollment_api_keys.post_fleet_enrollment_api_keys.ts') as Record<string, unknown>
+      return mod['fleet_enrollment_api_keys_post_fleet_enrollment_api_keysDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_enrollment_api_keys.post_fleet_enrollment_api_keys_bulk_delete': {
+      const mod = await import('./apis/fleet_enrollment_api_keys.post_fleet_enrollment_api_keys_bulk_delete.ts') as Record<string, unknown>
+      return mod['fleet_enrollment_api_keys_post_fleet_enrollment_api_keys_bulk_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_ia_c_provisioner.receive_provisioning_callback': {
+      const mod = await import('./apis/fleet_ia_c_provisioner.receive_provisioning_callback.ts') as Record<string, unknown>
+      return mod['fleet_ia_c_provisioner_receive_provisioning_callbackDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.get_fleet_check_permissions': {
+      const mod = await import('./apis/fleet_internals.get_fleet_check_permissions.ts') as Record<string, unknown>
+      return mod['fleet_internals_get_fleet_check_permissionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.get_fleet_settings': {
+      const mod = await import('./apis/fleet_internals.get_fleet_settings.ts') as Record<string, unknown>
+      return mod['fleet_internals_get_fleet_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.get_fleet_space_settings': {
+      const mod = await import('./apis/fleet_internals.get_fleet_space_settings.ts') as Record<string, unknown>
+      return mod['fleet_internals_get_fleet_space_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.post_fleet_health_check': {
+      const mod = await import('./apis/fleet_internals.post_fleet_health_check.ts') as Record<string, unknown>
+      return mod['fleet_internals_post_fleet_health_checkDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.post_fleet_setup': {
+      const mod = await import('./apis/fleet_internals.post_fleet_setup.ts') as Record<string, unknown>
+      return mod['fleet_internals_post_fleet_setupDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.put_fleet_settings': {
+      const mod = await import('./apis/fleet_internals.put_fleet_settings.ts') as Record<string, unknown>
+      return mod['fleet_internals_put_fleet_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_internals.put_fleet_space_settings': {
+      const mod = await import('./apis/fleet_internals.put_fleet_space_settings.ts') as Record<string, unknown>
+      return mod['fleet_internals_put_fleet_space_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.delete_fleet_managed_integrations_policyid': {
+      const mod = await import('./apis/fleet_managed_integrations.delete_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_delete_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.get_fleet_managed_integrations': {
+      const mod = await import('./apis/fleet_managed_integrations.get_fleet_managed_integrations.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_get_fleet_managed_integrationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.get_fleet_managed_integrations_policyid': {
+      const mod = await import('./apis/fleet_managed_integrations.get_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_get_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.post_fleet_managed_integrations': {
+      const mod = await import('./apis/fleet_managed_integrations.post_fleet_managed_integrations.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_post_fleet_managed_integrationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.post_fleet_managed_integrations_upgrade': {
+      const mod = await import('./apis/fleet_managed_integrations.post_fleet_managed_integrations_upgrade.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_post_fleet_managed_integrations_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.post_fleet_managed_integrations_upgrade_dryrun': {
+      const mod = await import('./apis/fleet_managed_integrations.post_fleet_managed_integrations_upgrade_dryrun.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_post_fleet_managed_integrations_upgrade_dryrunDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_managed_integrations.put_fleet_managed_integrations_policyid': {
+      const mod = await import('./apis/fleet_managed_integrations.put_fleet_managed_integrations_policyid.ts') as Record<string, unknown>
+      return mod['fleet_managed_integrations_put_fleet_managed_integrations_policyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.delete_fleet_outputs_outputid': {
+      const mod = await import('./apis/fleet_outputs.delete_fleet_outputs_outputid.ts') as Record<string, unknown>
+      return mod['fleet_outputs_delete_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.get_fleet_outputs': {
+      const mod = await import('./apis/fleet_outputs.get_fleet_outputs.ts') as Record<string, unknown>
+      return mod['fleet_outputs_get_fleet_outputsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.get_fleet_outputs_outputid': {
+      const mod = await import('./apis/fleet_outputs.get_fleet_outputs_outputid.ts') as Record<string, unknown>
+      return mod['fleet_outputs_get_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.get_fleet_outputs_outputid_health': {
+      const mod = await import('./apis/fleet_outputs.get_fleet_outputs_outputid_health.ts') as Record<string, unknown>
+      return mod['fleet_outputs_get_fleet_outputs_outputid_healthDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.post_fleet_logstash_api_keys': {
+      const mod = await import('./apis/fleet_outputs.post_fleet_logstash_api_keys.ts') as Record<string, unknown>
+      return mod['fleet_outputs_post_fleet_logstash_api_keysDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.post_fleet_outputs': {
+      const mod = await import('./apis/fleet_outputs.post_fleet_outputs.ts') as Record<string, unknown>
+      return mod['fleet_outputs_post_fleet_outputsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_outputs.put_fleet_outputs_outputid': {
+      const mod = await import('./apis/fleet_outputs.put_fleet_outputs_outputid.ts') as Record<string, unknown>
+      return mod['fleet_outputs_put_fleet_outputs_outputidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.delete_fleet_package_policies_packagepolicyid': {
+      const mod = await import('./apis/fleet_package_policies.delete_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_delete_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.get_fleet_package_policies': {
+      const mod = await import('./apis/fleet_package_policies.get_fleet_package_policies.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_get_fleet_package_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.get_fleet_package_policies_packagepolicyid': {
+      const mod = await import('./apis/fleet_package_policies.get_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_get_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.post_fleet_package_policies': {
+      const mod = await import('./apis/fleet_package_policies.post_fleet_package_policies.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_post_fleet_package_policiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.post_fleet_package_policies_bulk_get': {
+      const mod = await import('./apis/fleet_package_policies.post_fleet_package_policies_bulk_get.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_post_fleet_package_policies_bulk_getDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.post_fleet_package_policies_delete': {
+      const mod = await import('./apis/fleet_package_policies.post_fleet_package_policies_delete.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_post_fleet_package_policies_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.post_fleet_package_policies_upgrade': {
+      const mod = await import('./apis/fleet_package_policies.post_fleet_package_policies_upgrade.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_post_fleet_package_policies_upgradeDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.post_fleet_package_policies_upgrade_dryrun': {
+      const mod = await import('./apis/fleet_package_policies.post_fleet_package_policies_upgrade_dryrun.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_post_fleet_package_policies_upgrade_dryrunDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_package_policies.put_fleet_package_policies_packagepolicyid': {
+      const mod = await import('./apis/fleet_package_policies.put_fleet_package_policies_packagepolicyid.ts') as Record<string, unknown>
+      return mod['fleet_package_policies_put_fleet_package_policies_packagepolicyidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_proxies.delete_fleet_proxies_itemid': {
+      const mod = await import('./apis/fleet_proxies.delete_fleet_proxies_itemid.ts') as Record<string, unknown>
+      return mod['fleet_proxies_delete_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_proxies.get_fleet_proxies': {
+      const mod = await import('./apis/fleet_proxies.get_fleet_proxies.ts') as Record<string, unknown>
+      return mod['fleet_proxies_get_fleet_proxiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_proxies.get_fleet_proxies_itemid': {
+      const mod = await import('./apis/fleet_proxies.get_fleet_proxies_itemid.ts') as Record<string, unknown>
+      return mod['fleet_proxies_get_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_proxies.post_fleet_proxies': {
+      const mod = await import('./apis/fleet_proxies.post_fleet_proxies.ts') as Record<string, unknown>
+      return mod['fleet_proxies_post_fleet_proxiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_proxies.put_fleet_proxies_itemid': {
+      const mod = await import('./apis/fleet_proxies.put_fleet_proxies_itemid.ts') as Record<string, unknown>
+      return mod['fleet_proxies_put_fleet_proxies_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_remote_synced_integrations.get_fleet_remote_synced_integrations_outputid_remote_status': {
+      const mod = await import('./apis/fleet_remote_synced_integrations.get_fleet_remote_synced_integrations_outputid_remote_status.ts') as Record<string, unknown>
+      return mod['fleet_remote_synced_integrations_get_fleet_remote_synced_integrations_outputid_remote_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_remote_synced_integrations.get_fleet_remote_synced_integrations_status': {
+      const mod = await import('./apis/fleet_remote_synced_integrations.get_fleet_remote_synced_integrations_status.ts') as Record<string, unknown>
+      return mod['fleet_remote_synced_integrations_get_fleet_remote_synced_integrations_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_server_hosts.delete_fleet_fleet_server_hosts_itemid': {
+      const mod = await import('./apis/fleet_server_hosts.delete_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
+      return mod['fleet_server_hosts_delete_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_server_hosts.get_fleet_fleet_server_hosts': {
+      const mod = await import('./apis/fleet_server_hosts.get_fleet_fleet_server_hosts.ts') as Record<string, unknown>
+      return mod['fleet_server_hosts_get_fleet_fleet_server_hostsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_server_hosts.get_fleet_fleet_server_hosts_itemid': {
+      const mod = await import('./apis/fleet_server_hosts.get_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
+      return mod['fleet_server_hosts_get_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_server_hosts.post_fleet_fleet_server_hosts': {
+      const mod = await import('./apis/fleet_server_hosts.post_fleet_fleet_server_hosts.ts') as Record<string, unknown>
+      return mod['fleet_server_hosts_post_fleet_fleet_server_hostsDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_server_hosts.put_fleet_fleet_server_hosts_itemid': {
+      const mod = await import('./apis/fleet_server_hosts.put_fleet_fleet_server_hosts_itemid.ts') as Record<string, unknown>
+      return mod['fleet_server_hosts_put_fleet_fleet_server_hosts_itemidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_service_tokens.post_fleet_service_tokens': {
+      const mod = await import('./apis/fleet_service_tokens.post_fleet_service_tokens.ts') as Record<string, unknown>
+      return mod['fleet_service_tokens_post_fleet_service_tokensDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_uninstall_tokens.get_fleet_uninstall_tokens': {
+      const mod = await import('./apis/fleet_uninstall_tokens.get_fleet_uninstall_tokens.ts') as Record<string, unknown>
+      return mod['fleet_uninstall_tokens_get_fleet_uninstall_tokensDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_uninstall_tokens.get_fleet_uninstall_tokens_uninstalltokenid': {
+      const mod = await import('./apis/fleet_uninstall_tokens.get_fleet_uninstall_tokens_uninstalltokenid.ts') as Record<string, unknown>
+      return mod['fleet_uninstall_tokens_get_fleet_uninstall_tokens_uninstalltokenidDefinitions'] as KbApiDefinition[]
+    }
+    case 'fleet_uninstall_tokens.post_fleet_uninstall_tokens_agentpolicyid_rotate': {
+      const mod = await import('./apis/fleet_uninstall_tokens.post_fleet_uninstall_tokens_agentpolicyid_rotate.ts') as Record<string, unknown>
+      return mod['fleet_uninstall_tokens_post_fleet_uninstall_tokens_agentpolicyid_rotateDefinitions'] as KbApiDefinition[]
+    }
+    case 'links.delete_links_id': {
+      const mod = await import('./apis/links.delete_links_id.ts') as Record<string, unknown>
+      return mod['links_delete_links_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'links.get_links': {
+      const mod = await import('./apis/links.get_links.ts') as Record<string, unknown>
+      return mod['links_get_linksDefinitions'] as KbApiDefinition[]
+    }
+    case 'links.get_links_id': {
+      const mod = await import('./apis/links.get_links_id.ts') as Record<string, unknown>
+      return mod['links_get_links_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'links.post_links': {
+      const mod = await import('./apis/links.post_links.ts') as Record<string, unknown>
+      return mod['links_post_linksDefinitions'] as KbApiDefinition[]
+    }
+    case 'links.put_links_id': {
+      const mod = await import('./apis/links.put_links_id.ts') as Record<string, unknown>
+      return mod['links_put_links_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'logstash.delete_logstash_pipeline': {
+      const mod = await import('./apis/logstash.delete_logstash_pipeline.ts') as Record<string, unknown>
+      return mod['logstash_delete_logstash_pipelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'logstash.get_logstash_pipeline': {
+      const mod = await import('./apis/logstash.get_logstash_pipeline.ts') as Record<string, unknown>
+      return mod['logstash_get_logstash_pipelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'logstash.get_logstash_pipelines': {
+      const mod = await import('./apis/logstash.get_logstash_pipelines.ts') as Record<string, unknown>
+      return mod['logstash_get_logstash_pipelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'logstash.put_logstash_pipeline': {
+      const mod = await import('./apis/logstash.put_logstash_pipeline.ts') as Record<string, unknown>
+      return mod['logstash_put_logstash_pipelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.delete_maintenance_window_id': {
+      const mod = await import('./apis/maintenance_window.delete_maintenance_window_id.ts') as Record<string, unknown>
+      return mod['maintenance_window_delete_maintenance_window_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.get_maintenance_window_find': {
+      const mod = await import('./apis/maintenance_window.get_maintenance_window_find.ts') as Record<string, unknown>
+      return mod['maintenance_window_get_maintenance_window_findDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.get_maintenance_window_id': {
+      const mod = await import('./apis/maintenance_window.get_maintenance_window_id.ts') as Record<string, unknown>
+      return mod['maintenance_window_get_maintenance_window_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.patch_maintenance_window_id': {
+      const mod = await import('./apis/maintenance_window.patch_maintenance_window_id.ts') as Record<string, unknown>
+      return mod['maintenance_window_patch_maintenance_window_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.post_maintenance_window': {
+      const mod = await import('./apis/maintenance_window.post_maintenance_window.ts') as Record<string, unknown>
+      return mod['maintenance_window_post_maintenance_windowDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.post_maintenance_window_id_archive': {
+      const mod = await import('./apis/maintenance_window.post_maintenance_window_id_archive.ts') as Record<string, unknown>
+      return mod['maintenance_window_post_maintenance_window_id_archiveDefinitions'] as KbApiDefinition[]
+    }
+    case 'maintenance_window.post_maintenance_window_id_unarchive': {
+      const mod = await import('./apis/maintenance_window.post_maintenance_window_id_unarchive.ts') as Record<string, unknown>
+      return mod['maintenance_window_post_maintenance_window_id_unarchiveDefinitions'] as KbApiDefinition[]
+    }
+    case 'markdowns.delete_markdowns_id': {
+      const mod = await import('./apis/markdowns.delete_markdowns_id.ts') as Record<string, unknown>
+      return mod['markdowns_delete_markdowns_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'markdowns.get_markdowns': {
+      const mod = await import('./apis/markdowns.get_markdowns.ts') as Record<string, unknown>
+      return mod['markdowns_get_markdownsDefinitions'] as KbApiDefinition[]
+    }
+    case 'markdowns.get_markdowns_id': {
+      const mod = await import('./apis/markdowns.get_markdowns_id.ts') as Record<string, unknown>
+      return mod['markdowns_get_markdowns_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'markdowns.post_markdowns': {
+      const mod = await import('./apis/markdowns.post_markdowns.ts') as Record<string, unknown>
+      return mod['markdowns_post_markdownsDefinitions'] as KbApiDefinition[]
+    }
+    case 'markdowns.put_markdowns_id': {
+      const mod = await import('./apis/markdowns.put_markdowns_id.ts') as Record<string, unknown>
+      return mod['markdowns_put_markdowns_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'message_signing_service.post_fleet_message_signing_service_rotate_key_pair': {
+      const mod = await import('./apis/message_signing_service.post_fleet_message_signing_service_rotate_key_pair.ts') as Record<string, unknown>
+      return mod['message_signing_service_post_fleet_message_signing_service_rotate_key_pairDefinitions'] as KbApiDefinition[]
+    }
+    case 'misc.post_security_role_query': {
+      const mod = await import('./apis/misc.post_security_role_query.ts') as Record<string, unknown>
+      return mod['misc_post_security_role_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'misc.post_spaces_resolve_copy_saved_objects_errors': {
+      const mod = await import('./apis/misc.post_spaces_resolve_copy_saved_objects_errors.ts') as Record<string, unknown>
+      return mod['misc_post_spaces_resolve_copy_saved_objects_errorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'ml.ml_sync': {
+      const mod = await import('./apis/ml.ml_sync.ts') as Record<string, unknown>
+      return mod['ml_ml_syncDefinitions'] as KbApiDefinition[]
+    }
+    case 'ml.ml_update_jobs_spaces': {
+      const mod = await import('./apis/ml.ml_update_jobs_spaces.ts') as Record<string, unknown>
+      return mod['ml_ml_update_jobs_spacesDefinitions'] as KbApiDefinition[]
+    }
+    case 'ml.ml_update_trained_models_spaces': {
+      const mod = await import('./apis/ml.ml_update_trained_models_spaces.ts') as Record<string, unknown>
+      return mod['ml_ml_update_trained_models_spacesDefinitions'] as KbApiDefinition[]
+    }
+    case 'model_management.get_model_management_feature_settings': {
+      const mod = await import('./apis/model_management.get_model_management_feature_settings.ts') as Record<string, unknown>
+      return mod['model_management_get_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'model_management.put_model_management_feature_settings': {
+      const mod = await import('./apis/model_management.put_model_management_feature_settings.ts') as Record<string, unknown>
+      return mod['model_management_put_model_management_feature_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'model_management.put_model_management_feature_settings_feature_id': {
+      const mod = await import('./apis/model_management.put_model_management_feature_settings_feature_id.ts') as Record<string, unknown>
+      return mod['model_management_put_model_management_feature_settings_feature_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'observabilityaiassistant.observability_ai_assistant_chat_complete': {
+      const mod = await import('./apis/observabilityaiassistant.observability_ai_assistant_chat_complete.ts') as Record<string, unknown>
+      return mod['observabilityaiassistant_observability_ai_assistant_chat_completeDefinitions'] as KbApiDefinition[]
+    }
+    case 'roles.delete_security_role_name': {
+      const mod = await import('./apis/roles.delete_security_role_name.ts') as Record<string, unknown>
+      return mod['roles_delete_security_role_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'roles.get_security_role': {
+      const mod = await import('./apis/roles.get_security_role.ts') as Record<string, unknown>
+      return mod['roles_get_security_roleDefinitions'] as KbApiDefinition[]
+    }
+    case 'roles.get_security_role_name': {
+      const mod = await import('./apis/roles.get_security_role_name.ts') as Record<string, unknown>
+      return mod['roles_get_security_role_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'roles.post_security_roles': {
+      const mod = await import('./apis/roles.post_security_roles.ts') as Record<string, unknown>
+      return mod['roles_post_security_rolesDefinitions'] as KbApiDefinition[]
+    }
+    case 'roles.put_security_role_name': {
+      const mod = await import('./apis/roles.put_security_role_name.ts') as Record<string, unknown>
+      return mod['roles_put_security_role_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.delete_saved_objects_type_id': {
+      const mod = await import('./apis/saved_objects.delete_saved_objects_type_id.ts') as Record<string, unknown>
+      return mod['saved_objects_delete_saved_objects_type_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.get_saved_objects_find': {
+      const mod = await import('./apis/saved_objects.get_saved_objects_find.ts') as Record<string, unknown>
+      return mod['saved_objects_get_saved_objects_findDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.get_saved_objects_resolve_type_id': {
+      const mod = await import('./apis/saved_objects.get_saved_objects_resolve_type_id.ts') as Record<string, unknown>
+      return mod['saved_objects_get_saved_objects_resolve_type_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.get_saved_objects_type_id': {
+      const mod = await import('./apis/saved_objects.get_saved_objects_type_id.ts') as Record<string, unknown>
+      return mod['saved_objects_get_saved_objects_type_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_bulk_create': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_bulk_create.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_bulk_createDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_bulk_delete': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_bulk_delete.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_bulk_deleteDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_bulk_get': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_bulk_get.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_bulk_getDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_bulk_resolve': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_bulk_resolve.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_bulk_resolveDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_export': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_export.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_exportDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_import': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_import.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_importDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_resolve_import_errors': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_resolve_import_errors.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_resolve_import_errorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_type': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_type.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_typeDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.post_saved_objects_type_id': {
+      const mod = await import('./apis/saved_objects.post_saved_objects_type_id.ts') as Record<string, unknown>
+      return mod['saved_objects_post_saved_objects_type_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.put_saved_objects_bulk_update': {
+      const mod = await import('./apis/saved_objects.put_saved_objects_bulk_update.ts') as Record<string, unknown>
+      return mod['saved_objects_put_saved_objects_bulk_updateDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.put_saved_objects_type_id': {
+      const mod = await import('./apis/saved_objects.put_saved_objects_type_id.ts') as Record<string, unknown>
+      return mod['saved_objects_put_saved_objects_type_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'saved_objects.rotate_encryption_key': {
+      const mod = await import('./apis/saved_objects.rotate_encryption_key.ts') as Record<string, unknown>
+      return mod['saved_objects_rotate_encryption_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.chat_complete': {
+      const mod = await import('./apis/security_ai_assistant_api.chat_complete.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_chat_completeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.create_conversation': {
+      const mod = await import('./apis/security_ai_assistant_api.create_conversation.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_create_conversationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.create_knowledge_base': {
+      const mod = await import('./apis/security_ai_assistant_api.create_knowledge_base.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_create_knowledge_baseDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.create_knowledge_base_entry': {
+      const mod = await import('./apis/security_ai_assistant_api.create_knowledge_base_entry.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_create_knowledge_base_entryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.delete_all_conversations': {
+      const mod = await import('./apis/security_ai_assistant_api.delete_all_conversations.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_delete_all_conversationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.delete_conversation': {
+      const mod = await import('./apis/security_ai_assistant_api.delete_conversation.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_delete_conversationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.delete_knowledge_base_entry': {
+      const mod = await import('./apis/security_ai_assistant_api.delete_knowledge_base_entry.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_delete_knowledge_base_entryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.find_anonymization_fields': {
+      const mod = await import('./apis/security_ai_assistant_api.find_anonymization_fields.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_find_anonymization_fieldsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.find_conversations': {
+      const mod = await import('./apis/security_ai_assistant_api.find_conversations.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_find_conversationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.find_knowledge_base_entries': {
+      const mod = await import('./apis/security_ai_assistant_api.find_knowledge_base_entries.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_find_knowledge_base_entriesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.find_prompts': {
+      const mod = await import('./apis/security_ai_assistant_api.find_prompts.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_find_promptsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.get_knowledge_base': {
+      const mod = await import('./apis/security_ai_assistant_api.get_knowledge_base.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_get_knowledge_baseDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.perform_anonymization_fields_bulk_action': {
+      const mod = await import('./apis/security_ai_assistant_api.perform_anonymization_fields_bulk_action.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_perform_anonymization_fields_bulk_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.perform_knowledge_base_entry_bulk_action': {
+      const mod = await import('./apis/security_ai_assistant_api.perform_knowledge_base_entry_bulk_action.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_perform_knowledge_base_entry_bulk_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.perform_prompts_bulk_action': {
+      const mod = await import('./apis/security_ai_assistant_api.perform_prompts_bulk_action.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_perform_prompts_bulk_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.post_knowledge_base': {
+      const mod = await import('./apis/security_ai_assistant_api.post_knowledge_base.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_post_knowledge_baseDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.read_conversation': {
+      const mod = await import('./apis/security_ai_assistant_api.read_conversation.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_read_conversationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.read_knowledge_base': {
+      const mod = await import('./apis/security_ai_assistant_api.read_knowledge_base.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_read_knowledge_baseDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.read_knowledge_base_entry': {
+      const mod = await import('./apis/security_ai_assistant_api.read_knowledge_base_entry.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_read_knowledge_base_entryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.update_conversation': {
+      const mod = await import('./apis/security_ai_assistant_api.update_conversation.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_update_conversationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_ai_assistant_api.update_knowledge_base_entry': {
+      const mod = await import('./apis/security_ai_assistant_api.update_knowledge_base_entry.ts') as Record<string, unknown>
+      return mod['security_ai_assistant_api_update_knowledge_base_entryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.attack_discovery_find': {
+      const mod = await import('./apis/security_attack_discovery_api.attack_discovery_find.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_attack_discovery_findDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.bulk_delete_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.bulk_delete_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_bulk_delete_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.bulk_disable_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.bulk_disable_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_bulk_disable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.bulk_enable_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.bulk_enable_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_bulk_enable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.create_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.create_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_create_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.delete_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.delete_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_delete_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.disable_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.disable_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_disable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.enable_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.enable_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_enable_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.find_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.find_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_find_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.get_attack_discovery_generation': {
+      const mod = await import('./apis/security_attack_discovery_api.get_attack_discovery_generation.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_get_attack_discovery_generationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.get_attack_discovery_generations': {
+      const mod = await import('./apis/security_attack_discovery_api.get_attack_discovery_generations.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_get_attack_discovery_generationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.get_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.get_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_get_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.post_attack_discovery_bulk': {
+      const mod = await import('./apis/security_attack_discovery_api.post_attack_discovery_bulk.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_post_attack_discovery_bulkDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.post_attack_discovery_generate': {
+      const mod = await import('./apis/security_attack_discovery_api.post_attack_discovery_generate.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_post_attack_discovery_generateDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.post_attack_discovery_generations_dismiss': {
+      const mod = await import('./apis/security_attack_discovery_api.post_attack_discovery_generations_dismiss.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_post_attack_discovery_generations_dismissDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_attack_discovery_api.update_attack_discovery_schedules': {
+      const mod = await import('./apis/security_attack_discovery_api.update_attack_discovery_schedules.ts') as Record<string, unknown>
+      return mod['security_attack_discovery_api_update_attack_discovery_schedulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.alerts_migration_cleanup': {
+      const mod = await import('./apis/security_detections_api.alerts_migration_cleanup.ts') as Record<string, unknown>
+      return mod['security_detections_api_alerts_migration_cleanupDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.create_alerts_index': {
+      const mod = await import('./apis/security_detections_api.create_alerts_index.ts') as Record<string, unknown>
+      return mod['security_detections_api_create_alerts_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.create_alerts_migration': {
+      const mod = await import('./apis/security_detections_api.create_alerts_migration.ts') as Record<string, unknown>
+      return mod['security_detections_api_create_alerts_migrationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.create_rule': {
+      const mod = await import('./apis/security_detections_api.create_rule.ts') as Record<string, unknown>
+      return mod['security_detections_api_create_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.delete_alerts_index': {
+      const mod = await import('./apis/security_detections_api.delete_alerts_index.ts') as Record<string, unknown>
+      return mod['security_detections_api_delete_alerts_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.delete_rule': {
+      const mod = await import('./apis/security_detections_api.delete_rule.ts') as Record<string, unknown>
+      return mod['security_detections_api_delete_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.export_rules': {
+      const mod = await import('./apis/security_detections_api.export_rules.ts') as Record<string, unknown>
+      return mod['security_detections_api_export_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.finalize_alerts_migration': {
+      const mod = await import('./apis/security_detections_api.finalize_alerts_migration.ts') as Record<string, unknown>
+      return mod['security_detections_api_finalize_alerts_migrationDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.find_rules': {
+      const mod = await import('./apis/security_detections_api.find_rules.ts') as Record<string, unknown>
+      return mod['security_detections_api_find_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.import_rules': {
+      const mod = await import('./apis/security_detections_api.import_rules.ts') as Record<string, unknown>
+      return mod['security_detections_api_import_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.install_prebuilt_rules_and_timelines': {
+      const mod = await import('./apis/security_detections_api.install_prebuilt_rules_and_timelines.ts') as Record<string, unknown>
+      return mod['security_detections_api_install_prebuilt_rules_and_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.patch_rule': {
+      const mod = await import('./apis/security_detections_api.patch_rule.ts') as Record<string, unknown>
+      return mod['security_detections_api_patch_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.perform_rules_bulk_action': {
+      const mod = await import('./apis/security_detections_api.perform_rules_bulk_action.ts') as Record<string, unknown>
+      return mod['security_detections_api_perform_rules_bulk_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_alerts_index': {
+      const mod = await import('./apis/security_detections_api.read_alerts_index.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_alerts_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_alerts_migration_status': {
+      const mod = await import('./apis/security_detections_api.read_alerts_migration_status.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_alerts_migration_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_prebuilt_rules_and_timelines_status': {
+      const mod = await import('./apis/security_detections_api.read_prebuilt_rules_and_timelines_status.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_prebuilt_rules_and_timelines_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_privileges': {
+      const mod = await import('./apis/security_detections_api.read_privileges.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_privilegesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_rule': {
+      const mod = await import('./apis/security_detections_api.read_rule.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.read_tags': {
+      const mod = await import('./apis/security_detections_api.read_tags.ts') as Record<string, unknown>
+      return mod['security_detections_api_read_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.rule_preview': {
+      const mod = await import('./apis/security_detections_api.rule_preview.ts') as Record<string, unknown>
+      return mod['security_detections_api_rule_previewDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.search_alerts': {
+      const mod = await import('./apis/security_detections_api.search_alerts.ts') as Record<string, unknown>
+      return mod['security_detections_api_search_alertsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.search_attacks': {
+      const mod = await import('./apis/security_detections_api.search_attacks.ts') as Record<string, unknown>
+      return mod['security_detections_api_search_attacksDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_alert_assignees': {
+      const mod = await import('./apis/security_detections_api.set_alert_assignees.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_alert_assigneesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_alert_tags': {
+      const mod = await import('./apis/security_detections_api.set_alert_tags.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_alert_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_alerts_status': {
+      const mod = await import('./apis/security_detections_api.set_alerts_status.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_alerts_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_attacks_assignees': {
+      const mod = await import('./apis/security_detections_api.set_attacks_assignees.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_attacks_assigneesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_attacks_status': {
+      const mod = await import('./apis/security_detections_api.set_attacks_status.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_attacks_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.set_attacks_tags': {
+      const mod = await import('./apis/security_detections_api.set_attacks_tags.ts') as Record<string, unknown>
+      return mod['security_detections_api_set_attacks_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.update_rule': {
+      const mod = await import('./apis/security_detections_api.update_rule.ts') as Record<string, unknown>
+      return mod['security_detections_api_update_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.create_endpoint_list': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.create_endpoint_list.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_create_endpoint_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.create_endpoint_list_item': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.create_endpoint_list_item.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_create_endpoint_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.delete_endpoint_list_item': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.delete_endpoint_list_item.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_delete_endpoint_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.find_endpoint_list_items': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.find_endpoint_list_items.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_find_endpoint_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.read_endpoint_list_item': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.read_endpoint_list_item.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_read_endpoint_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_exceptions_api.update_endpoint_list_item': {
+      const mod = await import('./apis/security_endpoint_exceptions_api.update_endpoint_list_item.ts') as Record<string, unknown>
+      return mod['security_endpoint_exceptions_api_update_endpoint_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.cancel_action': {
+      const mod = await import('./apis/security_endpoint_management_api.cancel_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_cancel_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.create_update_protection_updates_note': {
+      const mod = await import('./apis/security_endpoint_management_api.create_update_protection_updates_note.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_create_update_protection_updates_noteDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_execute_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_execute_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_execute_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_file_download': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_file_download.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_file_downloadDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_file_info': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_file_info.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_file_infoDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_generate_memory_dump': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_generate_memory_dump.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_generate_memory_dumpDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_actions_details': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_actions_details.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_actions_detailsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_actions_list': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_actions_list.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_actions_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_actions_state': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_actions_state.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_actions_stateDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_actions_status': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_actions_status.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_actions_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_file_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_file_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_file_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_get_processes_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_get_processes_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_get_processes_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_isolate_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_isolate_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_isolate_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_kill_process_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_kill_process_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_kill_process_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_scan_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_scan_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_scan_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_create_script': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_create_script.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_create_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_delete_script': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_delete_script.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_delete_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_download_script': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_download_script.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_download_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_get_one_script': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_get_one_script.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_get_one_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_list_scripts': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_list_scripts.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_list_scriptsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_script_library_patch_update_script': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_script_library_patch_update_script.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_script_library_patch_update_scriptDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_suspend_process_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_suspend_process_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_suspend_process_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_unisolate_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_unisolate_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_unisolate_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.endpoint_upload_action': {
+      const mod = await import('./apis/security_endpoint_management_api.endpoint_upload_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_endpoint_upload_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.get_endpoint_metadata': {
+      const mod = await import('./apis/security_endpoint_management_api.get_endpoint_metadata.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_get_endpoint_metadataDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.get_endpoint_metadata_list': {
+      const mod = await import('./apis/security_endpoint_management_api.get_endpoint_metadata_list.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_get_endpoint_metadata_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.get_policy_response': {
+      const mod = await import('./apis/security_endpoint_management_api.get_policy_response.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_get_policy_responseDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.get_protection_updates_note': {
+      const mod = await import('./apis/security_endpoint_management_api.get_protection_updates_note.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_get_protection_updates_noteDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_endpoint_management_api.run_script_action': {
+      const mod = await import('./apis/security_endpoint_management_api.run_script_action.ts') as Record<string, unknown>
+      return mod['security_endpoint_management_api_run_script_actionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.assign_watchlist_entities': {
+      const mod = await import('./apis/security_entity_analytics_api.assign_watchlist_entities.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_assign_watchlist_entitiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.bulk_upsert_asset_criticality_records': {
+      const mod = await import('./apis/security_entity_analytics_api.bulk_upsert_asset_criticality_records.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_bulk_upsert_asset_criticality_recordsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.clean_up_risk_engine': {
+      const mod = await import('./apis/security_entity_analytics_api.clean_up_risk_engine.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_clean_up_risk_engineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.configure_risk_engine_saved_object': {
+      const mod = await import('./apis/security_entity_analytics_api.configure_risk_engine_saved_object.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_configure_risk_engine_saved_objectDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.create_asset_criticality_record': {
+      const mod = await import('./apis/security_entity_analytics_api.create_asset_criticality_record.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_create_asset_criticality_recordDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.create_priv_mon_user': {
+      const mod = await import('./apis/security_entity_analytics_api.create_priv_mon_user.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_create_priv_mon_userDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.create_watchlist': {
+      const mod = await import('./apis/security_entity_analytics_api.create_watchlist.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_create_watchlistDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.delete_asset_criticality_record': {
+      const mod = await import('./apis/security_entity_analytics_api.delete_asset_criticality_record.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_delete_asset_criticality_recordDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.delete_monitoring_engine': {
+      const mod = await import('./apis/security_entity_analytics_api.delete_monitoring_engine.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_delete_monitoring_engineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.delete_priv_mon_user': {
+      const mod = await import('./apis/security_entity_analytics_api.delete_priv_mon_user.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_delete_priv_mon_userDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.disable_monitoring_engine': {
+      const mod = await import('./apis/security_entity_analytics_api.disable_monitoring_engine.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_disable_monitoring_engineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.find_asset_criticality_records': {
+      const mod = await import('./apis/security_entity_analytics_api.find_asset_criticality_records.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_find_asset_criticality_recordsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.get_asset_criticality_record': {
+      const mod = await import('./apis/security_entity_analytics_api.get_asset_criticality_record.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_get_asset_criticality_recordDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.get_privileged_access_detection_package_status': {
+      const mod = await import('./apis/security_entity_analytics_api.get_privileged_access_detection_package_status.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_get_privileged_access_detection_package_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.get_risk_score_history': {
+      const mod = await import('./apis/security_entity_analytics_api.get_risk_score_history.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_get_risk_score_historyDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.get_watchlist': {
+      const mod = await import('./apis/security_entity_analytics_api.get_watchlist.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_get_watchlistDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.init_monitoring_engine': {
+      const mod = await import('./apis/security_entity_analytics_api.init_monitoring_engine.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_init_monitoring_engineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.install_privileged_access_detection_package': {
+      const mod = await import('./apis/security_entity_analytics_api.install_privileged_access_detection_package.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_install_privileged_access_detection_packageDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.list_priv_mon_users': {
+      const mod = await import('./apis/security_entity_analytics_api.list_priv_mon_users.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_list_priv_mon_usersDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.list_watchlists': {
+      const mod = await import('./apis/security_entity_analytics_api.list_watchlists.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_list_watchlistsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.priv_mon_health': {
+      const mod = await import('./apis/security_entity_analytics_api.priv_mon_health.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_priv_mon_healthDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.priv_mon_privileges': {
+      const mod = await import('./apis/security_entity_analytics_api.priv_mon_privileges.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_priv_mon_privilegesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.privmon_bulk_upload_users_csv': {
+      const mod = await import('./apis/security_entity_analytics_api.privmon_bulk_upload_users_csv.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_privmon_bulk_upload_users_csvDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.schedule_monitoring_engine': {
+      const mod = await import('./apis/security_entity_analytics_api.schedule_monitoring_engine.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_schedule_monitoring_engineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.unassign_watchlist_entities': {
+      const mod = await import('./apis/security_entity_analytics_api.unassign_watchlist_entities.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_unassign_watchlist_entitiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.update_priv_mon_user': {
+      const mod = await import('./apis/security_entity_analytics_api.update_priv_mon_user.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_update_priv_mon_userDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.update_watchlist': {
+      const mod = await import('./apis/security_entity_analytics_api.update_watchlist.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_update_watchlistDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_analytics_api.upload_watchlist_csv': {
+      const mod = await import('./apis/security_entity_analytics_api.upload_watchlist_csv.ts') as Record<string, unknown>
+      return mod['security_entity_analytics_api_upload_watchlist_csvDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.delete_security_entity_store_entities': {
+      const mod = await import('./apis/security_entity_store.delete_security_entity_store_entities.ts') as Record<string, unknown>
+      return mod['security_entity_store_delete_security_entity_store_entitiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.get_security_entity_store_entities': {
+      const mod = await import('./apis/security_entity_store.get_security_entity_store_entities.ts') as Record<string, unknown>
+      return mod['security_entity_store_get_security_entity_store_entitiesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.get_security_entity_store_resolution_group': {
+      const mod = await import('./apis/security_entity_store.get_security_entity_store_resolution_group.ts') as Record<string, unknown>
+      return mod['security_entity_store_get_security_entity_store_resolution_groupDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.get_security_entity_store_resolution_rules': {
+      const mod = await import('./apis/security_entity_store.get_security_entity_store_resolution_rules.ts') as Record<string, unknown>
+      return mod['security_entity_store_get_security_entity_store_resolution_rulesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.get_security_entity_store_status': {
+      const mod = await import('./apis/security_entity_store.get_security_entity_store_status.ts') as Record<string, unknown>
+      return mod['security_entity_store_get_security_entity_store_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_entities_entitytype': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_entities_entitytype.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_entities_entitytypeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_install': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_install.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_installDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_resolution_link': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_resolution_link.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_resolution_linkDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_resolution_unlink': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_resolution_unlink.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_resolution_unlinkDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_uninstall': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_uninstall.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_uninstallDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.post_security_entity_store_update_api_key': {
+      const mod = await import('./apis/security_entity_store.post_security_entity_store_update_api_key.ts') as Record<string, unknown>
+      return mod['security_entity_store_post_security_entity_store_update_api_keyDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_storeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_entities_bulk': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_entities_bulk.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_entities_bulkDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_entities_entitytype': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_entities_entitytype.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_entities_entitytypeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_history_snapshot_disable': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_history_snapshot_disable.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_history_snapshot_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_history_snapshot_enable': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_history_snapshot_enable.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_history_snapshot_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_resolution_rules_id_disable': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_resolution_rules_id_disable.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_resolution_rules_id_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_resolution_rules_id_enable': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_resolution_rules_id_enable.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_resolution_rules_id_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_start': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_start.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_startDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_entity_store.put_security_entity_store_stop': {
+      const mod = await import('./apis/security_entity_store.put_security_entity_store_stop.ts') as Record<string, unknown>
+      return mod['security_entity_store_put_security_entity_store_stopDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.create_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.create_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_create_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.create_exception_list_item': {
+      const mod = await import('./apis/security_exceptions_api.create_exception_list_item.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_create_exception_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.create_rule_exception_list_items': {
+      const mod = await import('./apis/security_exceptions_api.create_rule_exception_list_items.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_create_rule_exception_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.create_shared_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.create_shared_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_create_shared_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.delete_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.delete_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_delete_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.delete_exception_list_item': {
+      const mod = await import('./apis/security_exceptions_api.delete_exception_list_item.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_delete_exception_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.duplicate_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.duplicate_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_duplicate_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.export_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.export_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_export_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.find_exception_list_items': {
+      const mod = await import('./apis/security_exceptions_api.find_exception_list_items.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_find_exception_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.find_exception_lists': {
+      const mod = await import('./apis/security_exceptions_api.find_exception_lists.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_find_exception_listsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.import_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.import_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_import_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.read_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.read_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_read_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.read_exception_list_item': {
+      const mod = await import('./apis/security_exceptions_api.read_exception_list_item.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_read_exception_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.read_exception_list_summary': {
+      const mod = await import('./apis/security_exceptions_api.read_exception_list_summary.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_read_exception_list_summaryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.update_exception_list': {
+      const mod = await import('./apis/security_exceptions_api.update_exception_list.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_update_exception_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_exceptions_api.update_exception_list_item': {
+      const mod = await import('./apis/security_exceptions_api.update_exception_list_item.ts') as Record<string, unknown>
+      return mod['security_exceptions_api_update_exception_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.create_list': {
+      const mod = await import('./apis/security_lists_api.create_list.ts') as Record<string, unknown>
+      return mod['security_lists_api_create_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.create_list_index': {
+      const mod = await import('./apis/security_lists_api.create_list_index.ts') as Record<string, unknown>
+      return mod['security_lists_api_create_list_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.create_list_item': {
+      const mod = await import('./apis/security_lists_api.create_list_item.ts') as Record<string, unknown>
+      return mod['security_lists_api_create_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.delete_list': {
+      const mod = await import('./apis/security_lists_api.delete_list.ts') as Record<string, unknown>
+      return mod['security_lists_api_delete_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.delete_list_index': {
+      const mod = await import('./apis/security_lists_api.delete_list_index.ts') as Record<string, unknown>
+      return mod['security_lists_api_delete_list_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.delete_list_item': {
+      const mod = await import('./apis/security_lists_api.delete_list_item.ts') as Record<string, unknown>
+      return mod['security_lists_api_delete_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.export_list_items': {
+      const mod = await import('./apis/security_lists_api.export_list_items.ts') as Record<string, unknown>
+      return mod['security_lists_api_export_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.find_list_items': {
+      const mod = await import('./apis/security_lists_api.find_list_items.ts') as Record<string, unknown>
+      return mod['security_lists_api_find_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.find_lists': {
+      const mod = await import('./apis/security_lists_api.find_lists.ts') as Record<string, unknown>
+      return mod['security_lists_api_find_listsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.import_list_items': {
+      const mod = await import('./apis/security_lists_api.import_list_items.ts') as Record<string, unknown>
+      return mod['security_lists_api_import_list_itemsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.patch_list': {
+      const mod = await import('./apis/security_lists_api.patch_list.ts') as Record<string, unknown>
+      return mod['security_lists_api_patch_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.patch_list_item': {
+      const mod = await import('./apis/security_lists_api.patch_list_item.ts') as Record<string, unknown>
+      return mod['security_lists_api_patch_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.read_list': {
+      const mod = await import('./apis/security_lists_api.read_list.ts') as Record<string, unknown>
+      return mod['security_lists_api_read_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.read_list_index': {
+      const mod = await import('./apis/security_lists_api.read_list_index.ts') as Record<string, unknown>
+      return mod['security_lists_api_read_list_indexDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.read_list_item': {
+      const mod = await import('./apis/security_lists_api.read_list_item.ts') as Record<string, unknown>
+      return mod['security_lists_api_read_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.read_list_privileges': {
+      const mod = await import('./apis/security_lists_api.read_list_privileges.ts') as Record<string, unknown>
+      return mod['security_lists_api_read_list_privilegesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.update_list': {
+      const mod = await import('./apis/security_lists_api.update_list.ts') as Record<string, unknown>
+      return mod['security_lists_api_update_listDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_lists_api.update_list_item': {
+      const mod = await import('./apis/security_lists_api.update_list_item.ts') as Record<string, unknown>
+      return mod['security_lists_api_update_list_itemDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_copy_packs': {
+      const mod = await import('./apis/security_osquery_api.osquery_copy_packs.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_copy_packsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_copy_saved_query': {
+      const mod = await import('./apis/security_osquery_api.osquery_copy_saved_query.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_copy_saved_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_create_live_query': {
+      const mod = await import('./apis/security_osquery_api.osquery_create_live_query.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_create_live_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_create_packs': {
+      const mod = await import('./apis/security_osquery_api.osquery_create_packs.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_create_packsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_create_saved_query': {
+      const mod = await import('./apis/security_osquery_api.osquery_create_saved_query.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_create_saved_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_delete_packs': {
+      const mod = await import('./apis/security_osquery_api.osquery_delete_packs.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_delete_packsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_delete_saved_query': {
+      const mod = await import('./apis/security_osquery_api.osquery_delete_saved_query.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_delete_saved_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_export_live_query_results': {
+      const mod = await import('./apis/security_osquery_api.osquery_export_live_query_results.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_export_live_query_resultsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_export_scheduled_query_results': {
+      const mod = await import('./apis/security_osquery_api.osquery_export_scheduled_query_results.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_export_scheduled_query_resultsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_find_live_queries': {
+      const mod = await import('./apis/security_osquery_api.osquery_find_live_queries.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_find_live_queriesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_find_packs': {
+      const mod = await import('./apis/security_osquery_api.osquery_find_packs.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_find_packsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_find_saved_queries': {
+      const mod = await import('./apis/security_osquery_api.osquery_find_saved_queries.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_find_saved_queriesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_live_query_details': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_live_query_details.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_live_query_detailsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_live_query_results': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_live_query_results.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_live_query_resultsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_packs_details': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_packs_details.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_packs_detailsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_saved_query_details': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_saved_query_details.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_saved_query_detailsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_scheduled_action_results': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_scheduled_action_results.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_scheduled_action_resultsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_scheduled_query_results': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_scheduled_query_results.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_scheduled_query_resultsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_get_unified_history': {
+      const mod = await import('./apis/security_osquery_api.osquery_get_unified_history.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_get_unified_historyDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_update_packs': {
+      const mod = await import('./apis/security_osquery_api.osquery_update_packs.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_update_packsDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_osquery_api.osquery_update_saved_query': {
+      const mod = await import('./apis/security_osquery_api.osquery_update_saved_query.ts') as Record<string, unknown>
+      return mod['security_osquery_api_osquery_update_saved_queryDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_solution_initialization_api.initialize_security_solution': {
+      const mod = await import('./apis/security_solution_initialization_api.initialize_security_solution.ts') as Record<string, unknown>
+      return mod['security_solution_initialization_api_initialize_security_solutionDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.clean_draft_timelines': {
+      const mod = await import('./apis/security_timeline_api.clean_draft_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_clean_draft_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.copy_timeline': {
+      const mod = await import('./apis/security_timeline_api.copy_timeline.ts') as Record<string, unknown>
+      return mod['security_timeline_api_copy_timelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.create_timelines': {
+      const mod = await import('./apis/security_timeline_api.create_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_create_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.delete_note': {
+      const mod = await import('./apis/security_timeline_api.delete_note.ts') as Record<string, unknown>
+      return mod['security_timeline_api_delete_noteDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.delete_timelines': {
+      const mod = await import('./apis/security_timeline_api.delete_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_delete_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.export_timelines': {
+      const mod = await import('./apis/security_timeline_api.export_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_export_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.get_draft_timelines': {
+      const mod = await import('./apis/security_timeline_api.get_draft_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_get_draft_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.get_notes': {
+      const mod = await import('./apis/security_timeline_api.get_notes.ts') as Record<string, unknown>
+      return mod['security_timeline_api_get_notesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.get_timeline': {
+      const mod = await import('./apis/security_timeline_api.get_timeline.ts') as Record<string, unknown>
+      return mod['security_timeline_api_get_timelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.get_timelines': {
+      const mod = await import('./apis/security_timeline_api.get_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_get_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.import_timelines': {
+      const mod = await import('./apis/security_timeline_api.import_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_import_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.install_prepacked_timelines': {
+      const mod = await import('./apis/security_timeline_api.install_prepacked_timelines.ts') as Record<string, unknown>
+      return mod['security_timeline_api_install_prepacked_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.patch_timeline': {
+      const mod = await import('./apis/security_timeline_api.patch_timeline.ts') as Record<string, unknown>
+      return mod['security_timeline_api_patch_timelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.persist_favorite_route': {
+      const mod = await import('./apis/security_timeline_api.persist_favorite_route.ts') as Record<string, unknown>
+      return mod['security_timeline_api_persist_favorite_routeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.persist_note_route': {
+      const mod = await import('./apis/security_timeline_api.persist_note_route.ts') as Record<string, unknown>
+      return mod['security_timeline_api_persist_note_routeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.persist_pinned_event_route': {
+      const mod = await import('./apis/security_timeline_api.persist_pinned_event_route.ts') as Record<string, unknown>
+      return mod['security_timeline_api_persist_pinned_event_routeDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_timeline_api.resolve_timeline': {
+      const mod = await import('./apis/security_timeline_api.resolve_timeline.ts') as Record<string, unknown>
+      return mod['security_timeline_api_resolve_timelineDefinitions'] as KbApiDefinition[]
+    }
+    case 'short_url.delete_url': {
+      const mod = await import('./apis/short_url.delete_url.ts') as Record<string, unknown>
+      return mod['short_url_delete_urlDefinitions'] as KbApiDefinition[]
+    }
+    case 'short_url.get_url': {
+      const mod = await import('./apis/short_url.get_url.ts') as Record<string, unknown>
+      return mod['short_url_get_urlDefinitions'] as KbApiDefinition[]
+    }
+    case 'short_url.post_url': {
+      const mod = await import('./apis/short_url.post_url.ts') as Record<string, unknown>
+      return mod['short_url_post_urlDefinitions'] as KbApiDefinition[]
+    }
+    case 'short_url.resolve_url': {
+      const mod = await import('./apis/short_url.resolve_url.ts') as Record<string, unknown>
+      return mod['short_url_resolve_urlDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.bulk_delete_op': {
+      const mod = await import('./apis/slo.bulk_delete_op.ts') as Record<string, unknown>
+      return mod['slo_bulk_delete_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.bulk_delete_status_op': {
+      const mod = await import('./apis/slo.bulk_delete_status_op.ts') as Record<string, unknown>
+      return mod['slo_bulk_delete_status_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.bulk_snapshot_op': {
+      const mod = await import('./apis/slo.bulk_snapshot_op.ts') as Record<string, unknown>
+      return mod['slo_bulk_snapshot_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.create_slo_op': {
+      const mod = await import('./apis/slo.create_slo_op.ts') as Record<string, unknown>
+      return mod['slo_create_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.delete_rollup_data_op': {
+      const mod = await import('./apis/slo.delete_rollup_data_op.ts') as Record<string, unknown>
+      return mod['slo_delete_rollup_data_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.delete_slo_instances_op': {
+      const mod = await import('./apis/slo.delete_slo_instances_op.ts') as Record<string, unknown>
+      return mod['slo_delete_slo_instances_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.delete_slo_op': {
+      const mod = await import('./apis/slo.delete_slo_op.ts') as Record<string, unknown>
+      return mod['slo_delete_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.disable_slo_op': {
+      const mod = await import('./apis/slo.disable_slo_op.ts') as Record<string, unknown>
+      return mod['slo_disable_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.enable_slo_op': {
+      const mod = await import('./apis/slo.enable_slo_op.ts') as Record<string, unknown>
+      return mod['slo_enable_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.find_slos_op': {
+      const mod = await import('./apis/slo.find_slos_op.ts') as Record<string, unknown>
+      return mod['slo_find_slos_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.get_definitions_op': {
+      const mod = await import('./apis/slo.get_definitions_op.ts') as Record<string, unknown>
+      return mod['slo_get_definitions_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.get_slo_global_settings_op': {
+      const mod = await import('./apis/slo.get_slo_global_settings_op.ts') as Record<string, unknown>
+      return mod['slo_get_slo_global_settings_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.get_slo_op': {
+      const mod = await import('./apis/slo.get_slo_op.ts') as Record<string, unknown>
+      return mod['slo_get_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.get_snapshot_op': {
+      const mod = await import('./apis/slo.get_snapshot_op.ts') as Record<string, unknown>
+      return mod['slo_get_snapshot_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.reset_slo_op': {
+      const mod = await import('./apis/slo.reset_slo_op.ts') as Record<string, unknown>
+      return mod['slo_reset_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.update_slo_global_settings_op': {
+      const mod = await import('./apis/slo.update_slo_global_settings_op.ts') as Record<string, unknown>
+      return mod['slo_update_slo_global_settings_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'slo.update_slo_op': {
+      const mod = await import('./apis/slo.update_slo_op.ts') as Record<string, unknown>
+      return mod['slo_update_slo_opDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.delete_spaces_space_id': {
+      const mod = await import('./apis/spaces.delete_spaces_space_id.ts') as Record<string, unknown>
+      return mod['spaces_delete_spaces_space_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.get_spaces_space': {
+      const mod = await import('./apis/spaces.get_spaces_space.ts') as Record<string, unknown>
+      return mod['spaces_get_spaces_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.get_spaces_space_id': {
+      const mod = await import('./apis/spaces.get_spaces_space_id.ts') as Record<string, unknown>
+      return mod['spaces_get_spaces_space_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.post_spaces_copy_saved_objects': {
+      const mod = await import('./apis/spaces.post_spaces_copy_saved_objects.ts') as Record<string, unknown>
+      return mod['spaces_post_spaces_copy_saved_objectsDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.post_spaces_disable_legacy_url_aliases': {
+      const mod = await import('./apis/spaces.post_spaces_disable_legacy_url_aliases.ts') as Record<string, unknown>
+      return mod['spaces_post_spaces_disable_legacy_url_aliasesDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.post_spaces_get_shareable_references': {
+      const mod = await import('./apis/spaces.post_spaces_get_shareable_references.ts') as Record<string, unknown>
+      return mod['spaces_post_spaces_get_shareable_referencesDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.post_spaces_space': {
+      const mod = await import('./apis/spaces.post_spaces_space.ts') as Record<string, unknown>
+      return mod['spaces_post_spaces_spaceDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.post_spaces_update_objects_spaces': {
+      const mod = await import('./apis/spaces.post_spaces_update_objects_spaces.ts') as Record<string, unknown>
+      return mod['spaces_post_spaces_update_objects_spacesDefinitions'] as KbApiDefinition[]
+    }
+    case 'spaces.put_spaces_space_id': {
+      const mod = await import('./apis/spaces.put_spaces_space_id.ts') as Record<string, unknown>
+      return mod['spaces_put_spaces_space_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.delete_streams_name': {
+      const mod = await import('./apis/streams.delete_streams_name.ts') as Record<string, unknown>
+      return mod['streams_delete_streams_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.delete_streams_streamname_attachments_attachmenttype_attachmentid': {
+      const mod = await import('./apis/streams.delete_streams_streamname_attachments_attachmenttype_attachmentid.ts') as Record<string, unknown>
+      return mod['streams_delete_streams_streamname_attachments_attachmenttype_attachmentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.get_streams': {
+      const mod = await import('./apis/streams.get_streams.ts') as Record<string, unknown>
+      return mod['streams_get_streamsDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.get_streams_name': {
+      const mod = await import('./apis/streams.get_streams_name.ts') as Record<string, unknown>
+      return mod['streams_get_streams_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.get_streams_name_ingest': {
+      const mod = await import('./apis/streams.get_streams_name_ingest.ts') as Record<string, unknown>
+      return mod['streams_get_streams_name_ingestDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.get_streams_streamname_attachments': {
+      const mod = await import('./apis/streams.get_streams_streamname_attachments.ts') as Record<string, unknown>
+      return mod['streams_get_streams_streamname_attachmentsDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_disable': {
+      const mod = await import('./apis/streams.post_streams_disable.ts') as Record<string, unknown>
+      return mod['streams_post_streams_disableDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_enable': {
+      const mod = await import('./apis/streams.post_streams_enable.ts') as Record<string, unknown>
+      return mod['streams_post_streams_enableDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_name_content_export': {
+      const mod = await import('./apis/streams.post_streams_name_content_export.ts') as Record<string, unknown>
+      return mod['streams_post_streams_name_content_exportDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_name_content_import': {
+      const mod = await import('./apis/streams.post_streams_name_content_import.ts') as Record<string, unknown>
+      return mod['streams_post_streams_name_content_importDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_name_fork': {
+      const mod = await import('./apis/streams.post_streams_name_fork.ts') as Record<string, unknown>
+      return mod['streams_post_streams_name_forkDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_resync': {
+      const mod = await import('./apis/streams.post_streams_resync.ts') as Record<string, unknown>
+      return mod['streams_post_streams_resyncDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.post_streams_streamname_attachments_bulk': {
+      const mod = await import('./apis/streams.post_streams_streamname_attachments_bulk.ts') as Record<string, unknown>
+      return mod['streams_post_streams_streamname_attachments_bulkDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.put_streams_name': {
+      const mod = await import('./apis/streams.put_streams_name.ts') as Record<string, unknown>
+      return mod['streams_put_streams_nameDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.put_streams_name_ingest': {
+      const mod = await import('./apis/streams.put_streams_name_ingest.ts') as Record<string, unknown>
+      return mod['streams_put_streams_name_ingestDefinitions'] as KbApiDefinition[]
+    }
+    case 'streams.put_streams_streamname_attachments_attachmenttype_attachmentid': {
+      const mod = await import('./apis/streams.put_streams_streamname_attachments_attachmenttype_attachmentid.ts') as Record<string, unknown>
+      return mod['streams_put_streams_streamname_attachments_attachmenttype_attachmentidDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.delete_parameter': {
+      const mod = await import('./apis/synthetics.delete_parameter.ts') as Record<string, unknown>
+      return mod['synthetics_delete_parameterDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.delete_parameters': {
+      const mod = await import('./apis/synthetics.delete_parameters.ts') as Record<string, unknown>
+      return mod['synthetics_delete_parametersDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.delete_private_location': {
+      const mod = await import('./apis/synthetics.delete_private_location.ts') as Record<string, unknown>
+      return mod['synthetics_delete_private_locationDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.delete_synthetic_monitor': {
+      const mod = await import('./apis/synthetics.delete_synthetic_monitor.ts') as Record<string, unknown>
+      return mod['synthetics_delete_synthetic_monitorDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.delete_synthetic_monitors': {
+      const mod = await import('./apis/synthetics.delete_synthetic_monitors.ts') as Record<string, unknown>
+      return mod['synthetics_delete_synthetic_monitorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_parameter': {
+      const mod = await import('./apis/synthetics.get_parameter.ts') as Record<string, unknown>
+      return mod['synthetics_get_parameterDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_parameters': {
+      const mod = await import('./apis/synthetics.get_parameters.ts') as Record<string, unknown>
+      return mod['synthetics_get_parametersDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_private_location': {
+      const mod = await import('./apis/synthetics.get_private_location.ts') as Record<string, unknown>
+      return mod['synthetics_get_private_locationDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_private_locations': {
+      const mod = await import('./apis/synthetics.get_private_locations.ts') as Record<string, unknown>
+      return mod['synthetics_get_private_locationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_synthetic_monitor': {
+      const mod = await import('./apis/synthetics.get_synthetic_monitor.ts') as Record<string, unknown>
+      return mod['synthetics_get_synthetic_monitorDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.get_synthetic_monitors': {
+      const mod = await import('./apis/synthetics.get_synthetic_monitors.ts') as Record<string, unknown>
+      return mod['synthetics_get_synthetic_monitorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.post_parameters': {
+      const mod = await import('./apis/synthetics.post_parameters.ts') as Record<string, unknown>
+      return mod['synthetics_post_parametersDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.post_private_location': {
+      const mod = await import('./apis/synthetics.post_private_location.ts') as Record<string, unknown>
+      return mod['synthetics_post_private_locationDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.post_synthetic_monitors': {
+      const mod = await import('./apis/synthetics.post_synthetic_monitors.ts') as Record<string, unknown>
+      return mod['synthetics_post_synthetic_monitorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.post_synthetic_monitors_bulk_create': {
+      const mod = await import('./apis/synthetics.post_synthetic_monitors_bulk_create.ts') as Record<string, unknown>
+      return mod['synthetics_post_synthetic_monitors_bulk_createDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.post_synthetics_monitor_test': {
+      const mod = await import('./apis/synthetics.post_synthetics_monitor_test.ts') as Record<string, unknown>
+      return mod['synthetics_post_synthetics_monitor_testDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.put_parameter': {
+      const mod = await import('./apis/synthetics.put_parameter.ts') as Record<string, unknown>
+      return mod['synthetics_put_parameterDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.put_private_location': {
+      const mod = await import('./apis/synthetics.put_private_location.ts') as Record<string, unknown>
+      return mod['synthetics_put_private_locationDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.put_synthetic_monitor': {
+      const mod = await import('./apis/synthetics.put_synthetic_monitor.ts') as Record<string, unknown>
+      return mod['synthetics_put_synthetic_monitorDefinitions'] as KbApiDefinition[]
+    }
+    case 'synthetics.put_synthetic_monitors_bulk_update': {
+      const mod = await import('./apis/synthetics.put_synthetic_monitors_bulk_update.ts') as Record<string, unknown>
+      return mod['synthetics_put_synthetic_monitors_bulk_updateDefinitions'] as KbApiDefinition[]
+    }
+    case 'system.get_features': {
+      const mod = await import('./apis/system.get_features.ts') as Record<string, unknown>
+      return mod['system_get_featuresDefinitions'] as KbApiDefinition[]
+    }
+    case 'system.get_status': {
+      const mod = await import('./apis/system.get_status.ts') as Record<string, unknown>
+      return mod['system_get_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'tags.delete_tags_id': {
+      const mod = await import('./apis/tags.delete_tags_id.ts') as Record<string, unknown>
+      return mod['tags_delete_tags_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'tags.get_tags': {
+      const mod = await import('./apis/tags.get_tags.ts') as Record<string, unknown>
+      return mod['tags_get_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'tags.get_tags_id': {
+      const mod = await import('./apis/tags.get_tags_id.ts') as Record<string, unknown>
+      return mod['tags_get_tags_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'tags.post_tags': {
+      const mod = await import('./apis/tags.post_tags.ts') as Record<string, unknown>
+      return mod['tags_post_tagsDefinitions'] as KbApiDefinition[]
+    }
+    case 'tags.put_tags_id': {
+      const mod = await import('./apis/tags.put_tags_id.ts') as Record<string, unknown>
+      return mod['tags_put_tags_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'task_manager.task_manager_health': {
+      const mod = await import('./apis/task_manager.task_manager_health.ts') as Record<string, unknown>
+      return mod['task_manager_task_manager_healthDefinitions'] as KbApiDefinition[]
+    }
+    case 'universal_profiling.get_profiling_setup_es_resources': {
+      const mod = await import('./apis/universal_profiling.get_profiling_setup_es_resources.ts') as Record<string, unknown>
+      return mod['universal_profiling_get_profiling_setup_es_resourcesDefinitions'] as KbApiDefinition[]
+    }
+    case 'universal_profiling.post_profiling_setup_es_resources': {
+      const mod = await import('./apis/universal_profiling.post_profiling_setup_es_resources.ts') as Record<string, unknown>
+      return mod['universal_profiling_post_profiling_setup_es_resourcesDefinitions'] as KbApiDefinition[]
+    }
+    case 'upgrade.get_upgrade_status': {
+      const mod = await import('./apis/upgrade.get_upgrade_status.ts') as Record<string, unknown>
+      return mod['upgrade_get_upgrade_statusDefinitions'] as KbApiDefinition[]
+    }
+    case 'uptime.get_uptime_settings': {
+      const mod = await import('./apis/uptime.get_uptime_settings.ts') as Record<string, unknown>
+      return mod['uptime_get_uptime_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'uptime.put_uptime_settings': {
+      const mod = await import('./apis/uptime.put_uptime_settings.ts') as Record<string, unknown>
+      return mod['uptime_put_uptime_settingsDefinitions'] as KbApiDefinition[]
+    }
+    case 'user_session.post_security_session_invalidate': {
+      const mod = await import('./apis/user_session.post_security_session_invalidate.ts') as Record<string, unknown>
+      return mod['user_session_post_security_session_invalidateDefinitions'] as KbApiDefinition[]
+    }
+    case 'vega.delete_vega_id': {
+      const mod = await import('./apis/vega.delete_vega_id.ts') as Record<string, unknown>
+      return mod['vega_delete_vega_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'vega.get_vega': {
+      const mod = await import('./apis/vega.get_vega.ts') as Record<string, unknown>
+      return mod['vega_get_vegaDefinitions'] as KbApiDefinition[]
+    }
+    case 'vega.get_vega_id': {
+      const mod = await import('./apis/vega.get_vega_id.ts') as Record<string, unknown>
+      return mod['vega_get_vega_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'vega.post_vega': {
+      const mod = await import('./apis/vega.post_vega.ts') as Record<string, unknown>
+      return mod['vega_post_vegaDefinitions'] as KbApiDefinition[]
+    }
+    case 'vega.put_vega_id': {
+      const mod = await import('./apis/vega.put_vega_id.ts') as Record<string, unknown>
+      return mod['vega_put_vega_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'visualizations.create_visualization': {
+      const mod = await import('./apis/visualizations.create_visualization.ts') as Record<string, unknown>
+      return mod['visualizations_create_visualizationDefinitions'] as KbApiDefinition[]
+    }
+    case 'visualizations.delete_visualization': {
+      const mod = await import('./apis/visualizations.delete_visualization.ts') as Record<string, unknown>
+      return mod['visualizations_delete_visualizationDefinitions'] as KbApiDefinition[]
+    }
+    case 'visualizations.get_visualization': {
+      const mod = await import('./apis/visualizations.get_visualization.ts') as Record<string, unknown>
+      return mod['visualizations_get_visualizationDefinitions'] as KbApiDefinition[]
+    }
+    case 'visualizations.search_visualizations': {
+      const mod = await import('./apis/visualizations.search_visualizations.ts') as Record<string, unknown>
+      return mod['visualizations_search_visualizationsDefinitions'] as KbApiDefinition[]
+    }
+    case 'visualizations.upsert_visualization': {
+      const mod = await import('./apis/visualizations.upsert_visualization.ts') as Record<string, unknown>
+      return mod['visualizations_upsert_visualizationDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.delete_workflows': {
+      const mod = await import('./apis/workflows.delete_workflows.ts') as Record<string, unknown>
+      return mod['workflows_delete_workflowsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.delete_workflows_workflow_id': {
+      const mod = await import('./apis/workflows.delete_workflows_workflow_id.ts') as Record<string, unknown>
+      return mod['workflows_delete_workflows_workflow_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows': {
+      const mod = await import('./apis/workflows.get_workflows.ts') as Record<string, unknown>
+      return mod['workflows_get_workflowsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_aggs': {
+      const mod = await import('./apis/workflows.get_workflows_aggs.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_aggsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_connectors': {
+      const mod = await import('./apis/workflows.get_workflows_connectors.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_connectorsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionidDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_children': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_children.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_childrenDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_logs': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_logs.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_logsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_step_stepexecutionid': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_step_stepexecutionid.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_step_stepexecutionidDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_steps': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_steps.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_stepsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_steps_stepid_resume_external': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_steps_stepid_resume_external.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_steps_stepid_resume_externalDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_executions_executionid_steps_stepid_resume_external_form': {
+      const mod = await import('./apis/workflows.get_workflows_executions_executionid_steps_stepid_resume_external_form.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_executions_executionid_steps_stepid_resume_external_formDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_schema': {
+      const mod = await import('./apis/workflows.get_workflows_schema.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_schemaDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_stats': {
+      const mod = await import('./apis/workflows.get_workflows_stats.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_statsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_workflow_executions': {
+      const mod = await import('./apis/workflows.get_workflows_workflow_executions.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_workflow_executionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_workflow_id': {
+      const mod = await import('./apis/workflows.get_workflows_workflow_id.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_workflow_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_workflow_workflowid_executions': {
+      const mod = await import('./apis/workflows.get_workflows_workflow_workflowid_executions.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_workflow_workflowid_executionsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.get_workflows_workflow_workflowid_executions_steps': {
+      const mod = await import('./apis/workflows.get_workflows_workflow_workflowid_executions_steps.ts') as Record<string, unknown>
+      return mod['workflows_get_workflows_workflow_workflowid_executions_stepsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows': {
+      const mod = await import('./apis/workflows.post_workflows.ts') as Record<string, unknown>
+      return mod['workflows_post_workflowsDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_executions_executionid_cancel': {
+      const mod = await import('./apis/workflows.post_workflows_executions_executionid_cancel.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_executions_executionid_cancelDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_executions_executionid_resume': {
+      const mod = await import('./apis/workflows.post_workflows_executions_executionid_resume.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_executions_executionid_resumeDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_executions_executionid_steps_stepid_resume_external': {
+      const mod = await import('./apis/workflows.post_workflows_executions_executionid_steps_stepid_resume_external.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_executions_executionid_steps_stepid_resume_externalDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_export': {
+      const mod = await import('./apis/workflows.post_workflows_export.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_exportDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_mget': {
+      const mod = await import('./apis/workflows.post_workflows_mget.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_mgetDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_step_test': {
+      const mod = await import('./apis/workflows.post_workflows_step_test.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_step_testDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_test': {
+      const mod = await import('./apis/workflows.post_workflows_test.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_testDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_workflow': {
+      const mod = await import('./apis/workflows.post_workflows_workflow.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_workflowDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_workflow_id_clone': {
+      const mod = await import('./apis/workflows.post_workflows_workflow_id_clone.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_workflow_id_cloneDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_workflow_id_run': {
+      const mod = await import('./apis/workflows.post_workflows_workflow_id_run.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_workflow_id_runDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.post_workflows_workflow_workflowid_executions_cancel': {
+      const mod = await import('./apis/workflows.post_workflows_workflow_workflowid_executions_cancel.ts') as Record<string, unknown>
+      return mod['workflows_post_workflows_workflow_workflowid_executions_cancelDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.put_workflows_managed_workflow_id': {
+      const mod = await import('./apis/workflows.put_workflows_managed_workflow_id.ts') as Record<string, unknown>
+      return mod['workflows_put_workflows_managed_workflow_idDefinitions'] as KbApiDefinition[]
+    }
+    case 'workflows.put_workflows_workflow_id': {
+      const mod = await import('./apis/workflows.put_workflows_workflow_id.ts') as Record<string, unknown>
+      return mod['workflows_put_workflows_workflow_idDefinitions'] as KbApiDefinition[]
     }
     default: return []
   }

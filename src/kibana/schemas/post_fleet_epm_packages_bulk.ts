@@ -21,7 +21,8 @@ export const Kibana_HTTP_APIs_bulk_install_packages_from_registry_request = z.ob
     name: z.string(),
     prerelease: z.boolean().optional(),
     version: z.string()
-  }), z.string()]))
+  }), z.string()])),
+  skip_asset_verification: z.boolean().optional()
 }).meta({ id: 'Kibana_HTTP_APIs_bulk_install_packages_from_registry_request' })
 export type Kibana_HTTP_APIs_bulk_install_packages_from_registry_request = z.infer<typeof Kibana_HTTP_APIs_bulk_install_packages_from_registry_request>
 

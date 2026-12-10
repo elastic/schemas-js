@@ -232,6 +232,23 @@ export const Cases_field_definition_response = z.object({
 }).meta({ id: 'Cases_field_definition_response' })
 export type Cases_field_definition_response = z.infer<typeof Cases_field_definition_response>
 
+export const Cases_observable_type_settings_request = z.array(z.object({
+  key: z.string(),
+  paths: z.array(z.object({
+    enabled: z.boolean(),
+    excludedValues: z.array(z.string()).optional(),
+    path: z.string()
+  })).optional(),
+  valuePattern: z.string().optional()
+})).meta({ id: 'Cases_observable_type_settings_request' })
+export type Cases_observable_type_settings_request = z.infer<typeof Cases_observable_type_settings_request>
+
+export const Cases_observable_types_request = z.array(z.object({
+  key: z.string(),
+  label: z.string()
+})).meta({ id: 'Cases_observable_types_request' })
+export type Cases_observable_types_request = z.infer<typeof Cases_observable_types_request>
+
 export const Cases_owner = z.enum(['cases', 'observability', 'securitySolution']).meta({ id: 'Cases_owner' })
 export type Cases_owner = z.infer<typeof Cases_owner>
 

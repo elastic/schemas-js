@@ -47,6 +47,15 @@ export const GetCaseConfigurationResponse = z.array(z.object({
     key: z.string().optional(),
     label: z.string().optional()
   })).optional(),
+  observableTypeSettings: z.array(z.object({
+    key: z.string().optional(),
+    paths: z.array(z.object({
+      enabled: z.boolean().optional(),
+      excludedValues: z.array(z.string()).optional(),
+      path: z.string().optional()
+    })).optional(),
+    valuePattern: z.string().optional()
+  })).optional(),
   owner: Cases_owner.optional(),
   templates: Cases_templates.optional(),
   updated_at: z.string().nullable().optional(),

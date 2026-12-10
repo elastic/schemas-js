@@ -12,6 +12,6 @@
 import type { ApiRegistryMeta } from './types.ts'
 
 export const autoOpsManifest: readonly ApiRegistryMeta[] = [
-  { id: 'insights.search-insights', name: 'search-insights', namespace: 'insights', description: 'Search insights', namespaceFile: 'searchInsights', destructive: false, readOnly: true },
-  { id: 'insights.get-insight-by-id', name: 'get-insight-by-id', namespace: 'insights', description: 'Get insight by ID', namespaceFile: 'getInsightById', destructive: false, readOnly: true },
+  { id: 'insights.search-insights', name: 'search-insights', namespace: 'insights', description: 'Search insights', namespaceFile: 'insights.searchInsights', destructive: false, readOnly: true },
+  { id: 'insights.get-insight-by-id', name: 'get-insight-by-id', namespace: 'insights', description: 'Get insight by ID', namespaceFile: 'insights.getInsightById', destructive: false, readOnly: true },
 ]
