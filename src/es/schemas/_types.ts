@@ -323,6 +323,9 @@ export type EpochTime = z.infer<typeof EpochTime>
 export const DateTime = z.union([z.string(), z.lazy(() => EpochTime)]).meta({ id: 'DateTime' })
 export type DateTime = z.infer<typeof DateTime>
 
+export const VersionString = z.string().meta({ id: 'VersionString' })
+export type VersionString = z.infer<typeof VersionString>
+
 /**
  * A date histogram interval. Similar to `Duration` with additional units: `w` (week), `M` (month), `q` (quarter) and
  * `y` (year)
@@ -701,9 +704,6 @@ export type LifecycleOperationMode = z.infer<typeof LifecycleOperationMode>
 export const Uuid = z.string().meta({ id: 'Uuid' })
 export type Uuid = z.infer<typeof Uuid>
 
-export const VersionString = z.string().meta({ id: 'VersionString' })
-export type VersionString = z.infer<typeof VersionString>
-
 export const ClusterSearchStatus = z.enum(['running', 'successful', 'partial', 'skipped', 'failed']).meta({ id: 'ClusterSearchStatus' })
 export type ClusterSearchStatus = z.infer<typeof ClusterSearchStatus>
 
@@ -823,6 +823,14 @@ export const DocStats = z.object({
   total_size: z.lazy(() => ByteSize).describe('Human readable total_size_in_bytes').optional()
 }).meta({ id: 'DocStats' })
 export type DocStats = z.infer<typeof DocStats>
+
+/**
+ * A duration expressed as a string, such as `7d` or `30d`. Units can be `nanos`, `micros`, `ms` (milliseconds),
+ * `s` (seconds), `m` (minutes), `h` (hours) and `d` (days).
+ * Unlike `Duration`, it doesn't accept the JSON numbers `-1` and `0`.
+ */
+export const DurationString = z.string().meta({ id: 'DurationString' })
+export type DurationString = z.infer<typeof DurationString>
 
 export const FieldMemoryUsage = z.object({
   memory_size: z.lazy(() => ByteSize).optional(),

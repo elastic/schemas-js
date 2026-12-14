@@ -11,6 +11,18 @@ import type { ScriptShape, ScriptSourceShape } from './_types.js'
 import { MappingDenseVectorSimilarity, MappingRuntimeFields } from './_types.mapping.js'
 import { MappingTimeSeriesMetricType } from './field_caps.js'
 
+export const AnalysisIcuCollationAlternate = z.enum(['shifted', 'non-ignorable']).meta({ id: 'AnalysisIcuCollationAlternate' })
+export type AnalysisIcuCollationAlternate = z.infer<typeof AnalysisIcuCollationAlternate>
+
+export const AnalysisIcuCollationCaseFirst = z.enum(['lower', 'upper']).meta({ id: 'AnalysisIcuCollationCaseFirst' })
+export type AnalysisIcuCollationCaseFirst = z.infer<typeof AnalysisIcuCollationCaseFirst>
+
+export const AnalysisIcuCollationDecomposition = z.enum(['no', 'identical']).meta({ id: 'AnalysisIcuCollationDecomposition' })
+export type AnalysisIcuCollationDecomposition = z.infer<typeof AnalysisIcuCollationDecomposition>
+
+export const AnalysisIcuCollationStrength = z.enum(['primary', 'secondary', 'tertiary', 'quaternary', 'identical']).meta({ id: 'AnalysisIcuCollationStrength' })
+export type AnalysisIcuCollationStrength = z.infer<typeof AnalysisIcuCollationStrength>
+
 export const MappingRuntimeFieldType = z.enum(['boolean', 'composite', 'date', 'double', 'geo_point', 'geo_shape', 'ip', 'keyword', 'long', 'lookup']).meta({ id: 'MappingRuntimeFieldType' })
 export type MappingRuntimeFieldType = z.infer<typeof MappingRuntimeFieldType>
 
@@ -54,18 +66,6 @@ export type MappingRuntimeField = z.infer<typeof MappingRuntimeField>
 
 export const short = z.number().meta({ id: 'short' })
 export type short = z.infer<typeof short>
-
-export const AnalysisIcuCollationAlternate = z.enum(['shifted', 'non-ignorable']).meta({ id: 'AnalysisIcuCollationAlternate' })
-export type AnalysisIcuCollationAlternate = z.infer<typeof AnalysisIcuCollationAlternate>
-
-export const AnalysisIcuCollationCaseFirst = z.enum(['lower', 'upper']).meta({ id: 'AnalysisIcuCollationCaseFirst' })
-export type AnalysisIcuCollationCaseFirst = z.infer<typeof AnalysisIcuCollationCaseFirst>
-
-export const AnalysisIcuCollationDecomposition = z.enum(['no', 'identical']).meta({ id: 'AnalysisIcuCollationDecomposition' })
-export type AnalysisIcuCollationDecomposition = z.infer<typeof AnalysisIcuCollationDecomposition>
-
-export const AnalysisIcuCollationStrength = z.enum(['primary', 'secondary', 'tertiary', 'quaternary', 'identical']).meta({ id: 'AnalysisIcuCollationStrength' })
-export type AnalysisIcuCollationStrength = z.infer<typeof AnalysisIcuCollationStrength>
 
 /** Configuration object for doc values when sub-parameters are needed. */
 export const MappingDocValuesConfig = z.object({

@@ -45,6 +45,11 @@ import { IndicesAlias } from './indices.js'
  * * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index.
  * * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard.
  * * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index.
+ *
+ * **Security requirements for aliases**
+ *
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+ * Your permissions on each alias must be a subset of your permissions on the target index.
  */
 export const IndicesShrinkRequest = z.object({
   index: z.lazy(() => IndexName).describe('Name of the source index to shrink.').meta({ found_in: 'path' }),

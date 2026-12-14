@@ -538,6 +538,14 @@ export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range = z.obj
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range>
 
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of = z.object({
+  field: z.string(),
+  negate: z.boolean().optional(),
+  operator: z.enum(['is_one_of']),
+  value: z.union([z.array(z.string()), z.array(z.number()), z.array(z.boolean())])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of>
+
 export const Kibana_HTTP_APIs_kbn_as_code_meta = z.object({
   created_at: z.string().optional(),
   created_by: z.string().optional(),
@@ -2216,6 +2224,9 @@ export type Kibana_HTTP_APIs_FieldDefinition = z.infer<typeof Kibana_HTTP_APIs_F
 
 export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.discriminatedUnion('operator', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is_one_of, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_exists]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema>
+
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema = z.discriminatedUnion('operator', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is, Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_exists]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema>
 
 export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_esql_control = z.object({
   config: z.discriminatedUnion('control_type', [Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_static_values, Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query]),
@@ -4234,6 +4245,18 @@ export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSc
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema>
 
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema = z.object({
+  condition: Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema,
+  controlled_by: z.string().optional(),
+  data_view_id: z.string().optional(),
+  disabled: z.boolean().optional(),
+  is_multi_index: z.boolean().optional(),
+  label: z.string().optional(),
+  negate: z.boolean().optional(),
+  type: z.enum(['esql_condition'])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema>
+
 export const Kibana_HTTP_APIs_kbn_dashboard_panel_type_aiops_change_point_chart = z.object({
   config: Kibana_HTTP_APIs_aiops_change_point_chart,
   grid: Kibana_HTTP_APIs_kbn_dashboard_panel_grid,
@@ -5066,7 +5089,7 @@ export type Kibana_HTTP_APIs_visXyAnnotationLayerESQL = z.infer<typeof Kibana_HT
 export const Kibana_HTTP_APIs_visXyLegend: z.ZodTypeAny = z.union([Kibana_HTTP_APIs_visXyLegendInside.loose(), Kibana_HTTP_APIs_visXyLegendOutsideHorizontal.loose(), Kibana_HTTP_APIs_visXyLegendOutsideVertical]).meta({ id: 'Kibana_HTTP_APIs_visXyLegend' })
 export type Kibana_HTTP_APIs_visXyLegend = z.infer<typeof Kibana_HTTP_APIs_visXyLegend>
 
-export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.discriminatedUnion('type', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeGroupFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeDSLFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeSpatialFilterSchema]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema' })
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.discriminatedUnion('type', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeGroupFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeDSLFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeSpatialFilterSchema]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema>
 
 export const Kibana_HTTP_APIs_kbn_composite_runtime_field_schema: z.ZodTypeAny = z.object({

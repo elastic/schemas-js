@@ -10,11 +10,12 @@ import { DateTime, Metadata, integer } from './_types.js'
 import { DataRecoveryRecoveryRunStatus } from './data_recovery.list_recoveries.js'
 import { DataRecoveryResolvedRecoverySource, DataRecoveryStartRecoveryRecoveryMode, DataRecoveryStartRecoveryRenameStrategy } from './data_recovery.start_recovery.js'
 
-export const DataRecoveryPoint = z.object({
-  start_time: z.lazy(() => DateTime).describe('The time when creation of the recovery point started.'),
-  end_time: z.lazy(() => DateTime).describe('The time when creation of the recovery point completed.')
-}).meta({ id: 'DataRecoveryPoint' })
-export type DataRecoveryPoint = z.infer<typeof DataRecoveryPoint>
+export const DataRecoveryBackup = z.object({
+  id: z.string().describe('The identifier of the backup. It is the end time of the backup in ISO 8601 basic format, for example `20261001T100013000Z`.'),
+  start_time: z.lazy(() => DateTime).describe('The time when creation of the backup started.'),
+  end_time: z.lazy(() => DateTime).describe('The time when creation of the backup completed.')
+}).meta({ id: 'DataRecoveryBackup' })
+export type DataRecoveryBackup = z.infer<typeof DataRecoveryBackup>
 
 export const DataRecoveryRecoveryProgress = z.object({
   percent_complete: z.lazy(() => integer).describe('The estimated percentage of the recovery that has completed, from `0` to `100`. It is omitted when the progress cannot currently be determined, for example before the recovery starts moving data. It is `100` once the recovery has completed.').optional()
@@ -31,9 +32,10 @@ export type DataRecoveryRecoveryFailure = z.infer<typeof DataRecoveryRecoveryFai
 export const DataRecoveryRecovery = z.object({
   recovery_id: z.string().describe('The identifier of the recovery.'),
   status: z.lazy(() => DataRecoveryRecoveryRunStatus).describe('The status of the recovery.'),
-  recovery_point: z.lazy(() => DataRecoveryPoint).describe('The recovery point that the sources are recovered from.'),
+  backup_id: z.string().describe('The identifier of the backup that the sources are recovered from.'),
   destination_mode: z.lazy(() => DataRecoveryStartRecoveryRecoveryMode).describe('Whether the sources are recovered in place (`replace`) or under new names (`rename`).'),
   rename_strategy: z.lazy(() => DataRecoveryStartRecoveryRenameStrategy).describe('The naming strategy supplied when the recovery was started, if recorded.').optional(),
+  requested_sources: z.array(z.string()).describe('The source expressions that were supplied when the recovery was started, as they were written, including any wildcards and `-` exclusions. The `sources` field lists what they resolved to. It is omitted for a recovery that was started before the expressions were recorded.').optional(),
   sources: z.array(z.lazy(() => DataRecoveryResolvedRecoverySource)).describe('The sources that the requested source expressions resolved to, with the destinations that they are recovered to.'),
   metadata: z.lazy(() => Metadata).describe('The custom metadata that was provided when the recovery was started.'),
   started_at: z.lazy(() => DateTime).describe('The time when the recovery started.'),

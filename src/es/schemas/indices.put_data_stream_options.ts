@@ -6,11 +6,11 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
 
-import { AcknowledgedResponseBase, DataStreamNames, Duration, ExpandWildcards } from './_types.js'
+import { AcknowledgedResponseBase, DataStreamNames, Duration, DurationString, ExpandWildcards } from './_types.js'
 
 /** The failure store lifecycle configures the data stream lifecycle configuration for failure indices. */
 export const IndicesFailureStoreLifecycle = z.object({
-  data_retention: z.lazy(() => Duration).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
+  data_retention: z.lazy(() => DurationString).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
   enabled: z.boolean().describe('If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that\'s disabled (enabled: `false`) will have no effect on the data stream.').optional()
 }).meta({ id: 'IndicesFailureStoreLifecycle' })
 export type IndicesFailureStoreLifecycle = z.infer<typeof IndicesFailureStoreLifecycle>

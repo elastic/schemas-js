@@ -59,7 +59,7 @@ export const PostContextEngineRecallRequest = z.object({
   query: z.string(),
   session_ids: z.array(z.string()).optional(),
   token_budget: z.number().optional(),
-  user_id: z.string()
+  user_id: z.string().optional()
 }).meta({ id: 'PostContextEngineRecallRequest' })
 export type PostContextEngineRecallRequest = z.infer<typeof PostContextEngineRecallRequest>
 

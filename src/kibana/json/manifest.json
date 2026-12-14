@@ -9754,23 +9754,6 @@
     }
   },
   {
-    "id": "security-entity-analytics-api.get-privileged-access-detection-package-status",
-    "name": "get-privileged-access-detection-package-status",
-    "namespace": "security-entity-analytics-api",
-    "description": "Gets the status of the privileged access detection package for the Entity Analytics privileged user monitoring experience",
-    "namespaceFile": "security-entity-analytics-api.get-privileged-access-detection-package-status",
-    "destructive": false,
-    "readOnly": true,
-    "availability": {
-      "stack": {
-        "stability": "stable"
-      },
-      "serverless": {
-        "stability": "stable"
-      }
-    }
-  },
-  {
     "id": "security-entity-analytics-api.get-risk-score-history",
     "name": "get-risk-score-history",
     "namespace": "security-entity-analytics-api",
@@ -9812,23 +9795,6 @@
     "namespace": "security-entity-analytics-api",
     "description": "Initialize the Privilege Monitoring Engine",
     "namespaceFile": "security-entity-analytics-api.init-monitoring-engine",
-    "destructive": true,
-    "readOnly": false,
-    "availability": {
-      "stack": {
-        "stability": "stable"
-      },
-      "serverless": {
-        "stability": "stable"
-      }
-    }
-  },
-  {
-    "id": "security-entity-analytics-api.install-privileged-access-detection-package",
-    "name": "install-privileged-access-detection-package",
-    "namespace": "security-entity-analytics-api",
-    "description": "Installs the privileged access detection package for the Entity Analytics privileged user monitoring experience",
-    "namespaceFile": "security-entity-analytics-api.install-privileged-access-detection-package",
     "destructive": true,
     "readOnly": false,
     "availability": {

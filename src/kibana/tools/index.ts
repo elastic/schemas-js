@@ -2239,10 +2239,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/security_entity_analytics_api.get_asset_criticality_record.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_get_asset_criticality_recordDefinitions'] as KbApiDefinition[]
     }
-    case 'security_entity_analytics_api.get_privileged_access_detection_package_status': {
-      const mod = await import('./apis/security_entity_analytics_api.get_privileged_access_detection_package_status.ts') as Record<string, unknown>
-      return mod['security_entity_analytics_api_get_privileged_access_detection_package_statusDefinitions'] as KbApiDefinition[]
-    }
     case 'security_entity_analytics_api.get_risk_score_history': {
       const mod = await import('./apis/security_entity_analytics_api.get_risk_score_history.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_get_risk_score_historyDefinitions'] as KbApiDefinition[]
@@ -2254,10 +2250,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'security_entity_analytics_api.init_monitoring_engine': {
       const mod = await import('./apis/security_entity_analytics_api.init_monitoring_engine.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_init_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'security_entity_analytics_api.install_privileged_access_detection_package': {
-      const mod = await import('./apis/security_entity_analytics_api.install_privileged_access_detection_package.ts') as Record<string, unknown>
-      return mod['security_entity_analytics_api_install_privileged_access_detection_packageDefinitions'] as KbApiDefinition[]
     }
     case 'security_entity_analytics_api.list_priv_mon_users': {
       const mod = await import('./apis/security_entity_analytics_api.list_priv_mon_users.ts') as Record<string, unknown>

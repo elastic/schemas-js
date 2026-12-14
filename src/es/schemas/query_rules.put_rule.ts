@@ -49,7 +49,7 @@ export const QueryRulesPutRuleRequest = z.object({
   type: QueryRulesQueryRuleType.describe('The type of rule.').meta({ found_in: 'body' }),
   criteria: z.union([QueryRulesQueryRuleCriteria, z.array(QueryRulesQueryRuleCriteria)]).describe('The criteria that must be met for the rule to be applied. If multiple criteria are specified for a rule, all criteria must be met for the rule to be applied.').meta({ found_in: 'body' }),
   actions: QueryRulesQueryRuleActions.describe('The actions to take when the rule is matched. The format of this action depends on the rule type.').meta({ found_in: 'body' }),
-  priority: z.lazy(() => integer).optional().meta({ found_in: 'body' })
+  priority: z.lazy(() => integer).describe('The priority of the rule. Rules with a priority are applied first, in ascending order of priority. Rules without a priority are applied next, in the order they appear in the ruleset. The value must be between 0 and 1000000. If the rule has no priority, updating it with this API moves it to the end of the ruleset.').optional().meta({ found_in: 'body' })
 }).meta({ id: 'QueryRulesPutRuleRequest' })
 export type QueryRulesPutRuleRequest = z.infer<typeof QueryRulesPutRuleRequest>
 
