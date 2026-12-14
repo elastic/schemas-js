@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"revoke-pending-cluster-api-keys","x-api":{"id":"rotation-of-api-keys.revoke-pending-cluster-api-keys","name":"revoke-pending-cluster-api-keys","namespace":"rotation-of-api-keys"},"type":"object","properties":{}}

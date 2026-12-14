@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"patch-cluster","x-api":{"id":"clusters.patch-cluster","name":"patch-cluster","namespace":"clusters"},"$ref":"./_defs.json#/$defs/ClusterPatched"}

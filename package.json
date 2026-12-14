@@ -99,7 +99,18 @@
       "import": "./lib/auto-ops/tools/*.js",
       "require": "./lib/cjs/auto-ops/tools/*.js"
     },
-    "./auto-ops/json/*.json": "./src/auto-ops/json/*.json"
+    "./auto-ops/json/*.json": "./src/auto-ops/json/*.json",
+    "./cloud-connect/schemas/*.js": {
+      "types": "./lib/cloud-connect/schemas/*.d.ts",
+      "import": "./lib/cloud-connect/schemas/*.js",
+      "require": "./lib/cjs/cloud-connect/schemas/*.js"
+    },
+    "./cloud-connect/tools/*.js": {
+      "types": "./lib/cloud-connect/tools/*.d.ts",
+      "import": "./lib/cloud-connect/tools/*.js",
+      "require": "./lib/cjs/cloud-connect/tools/*.js"
+    },
+    "./cloud-connect/json/*.json": "./src/cloud-connect/json/*.json"
   },
   "types": "lib/index.d.ts",
   "files": [
@@ -109,6 +120,7 @@
     "src/cloud/json/",
     "src/serverless/json/",
     "src/auto-ops/json/",
+    "src/cloud-connect/json/",
     "LICENSE",
     "NOTICE.txt",
     "README.md"

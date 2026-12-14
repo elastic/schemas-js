@@ -8,6 +8,7 @@ import { esRegistry } from '../src/es/tools/index.ts'
 import { cloudRegistry } from '../src/cloud/tools/index.ts'
 import { kibanaRegistry } from '../src/kibana/tools/index.ts'
 import { serverlessRegistry } from '../src/serverless/tools/index.ts'
+import { cloudConnectRegistry } from '../src/cloud-connect/tools/index.ts'
 import type { ApiRegistry } from '../src/registry.ts'
 
 describe('spot-check known read-only classifications', () => {
@@ -52,6 +53,7 @@ describe('read-only and destructive flags are consistent across every definition
     ['es', esRegistry],
     ['kibana', kibanaRegistry],
     ['serverless', serverlessRegistry],
+    ['cloudConnect', cloudConnectRegistry],
   ]
 
   for (const [product, registry] of registries) {

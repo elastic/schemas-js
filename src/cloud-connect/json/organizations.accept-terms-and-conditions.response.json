@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"accept-terms-and-conditions","x-api":{"id":"organizations.accept-terms-and-conditions","name":"accept-terms-and-conditions","namespace":"organizations"},"$ref":"./_defs.json#/$defs/TermsAndConditionsInfo"}

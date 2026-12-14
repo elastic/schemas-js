@@ -141,6 +141,8 @@ However, if you do need a full export as one object, the following exports are p
 | `ServerlessTools` | Serverless tool registry + `serverlessRegistry` |
 | `AutoOpsSchemas` | Zod schemas for AutoOps insight APIs |
 | `AutoOpsTools` | AutoOps tool registry + `autoOpsRegistry` |
+| `CloudConnectSchemas` | Zod schemas for Cloud Connect APIs |
+| `CloudConnectTools` | Cloud Connect tool registry + `cloudConnectRegistry` |
 | `ApiRegistryMeta` | Shared type for manifest entries |
 
 ## Version support

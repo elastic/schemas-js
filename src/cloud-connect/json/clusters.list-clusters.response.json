@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"list-clusters","x-api":{"id":"clusters.list-clusters","name":"list-clusters","namespace":"clusters"},"$ref":"./_defs.json#/$defs/ClusterList"}
