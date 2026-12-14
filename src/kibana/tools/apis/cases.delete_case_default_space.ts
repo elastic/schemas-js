@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/cases.delete-case.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const cases_delete_case_default_spaceDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const cases_delete_case_default_spaceDefinitions: KbApiDefinition[] = [
     path: '/api/cases',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

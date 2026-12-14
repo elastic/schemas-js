@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/saved-objects.put-saved-objects-bulk-update.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const saved_objects_put_saved_objects_bulk_updateDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const saved_objects_put_saved_objects_bulk_updateDefinitions: KbApiDefini
     path: '/api/saved_objects/_bulk_update',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]
