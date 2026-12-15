@@ -1,0 +1,110 @@
+[
+  {
+    "id": "clusters.create-cluster",
+    "name": "create-cluster",
+    "namespace": "clusters",
+    "description": "Create a Cloud Connected cluster.",
+    "namespaceFile": "clusters.create-cluster",
+    "destructive": false,
+    "readOnly": false
+  },
+  {
+    "id": "clusters.delete-cluster",
+    "name": "delete-cluster",
+    "namespace": "clusters",
+    "description": "Disconnect a Cloud Connected cluster",
+    "namespaceFile": "clusters.delete-cluster",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "clusters.get-cluster",
+    "name": "get-cluster",
+    "namespace": "clusters",
+    "description": "Get a Cloud Connected cluster",
+    "namespaceFile": "clusters.get-cluster",
+    "destructive": false,
+    "readOnly": true
+  },
+  {
+    "id": "clusters.list-clusters",
+    "name": "list-clusters",
+    "namespace": "clusters",
+    "description": "Get Cloud Connected clusters",
+    "namespaceFile": "clusters.list-clusters",
+    "destructive": false,
+    "readOnly": true
+  },
+  {
+    "id": "clusters.patch-cluster",
+    "name": "patch-cluster",
+    "namespace": "clusters",
+    "description": "Update a Cloud Connected cluster",
+    "namespaceFile": "clusters.patch-cluster",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "organizations.accept-terms-and-conditions",
+    "name": "accept-terms-and-conditions",
+    "namespace": "organizations",
+    "description": "Accept terms and conditions",
+    "namespaceFile": "organizations.accept-terms-and-conditions",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "organizations.get-subscription",
+    "name": "get-subscription",
+    "namespace": "organizations",
+    "description": "Get subscription state",
+    "namespaceFile": "organizations.get-subscription",
+    "destructive": false,
+    "readOnly": true
+  },
+  {
+    "id": "organizations.get-terms-and-conditions",
+    "name": "get-terms-and-conditions",
+    "namespace": "organizations",
+    "description": "Get acceptance info of terms and conditions",
+    "namespaceFile": "organizations.get-terms-and-conditions",
+    "destructive": false,
+    "readOnly": true
+  },
+  {
+    "id": "rotation-of-api-keys.revoke-pending-cluster-api-keys",
+    "name": "revoke-pending-cluster-api-keys",
+    "namespace": "rotation-of-api-keys",
+    "description": "Revoke previously rotated Cluster API Keys",
+    "namespaceFile": "rotation-of-api-keys.revoke-pending-cluster-api-keys",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "rotation-of-api-keys.revoke-pending-service-api-keys",
+    "name": "revoke-pending-service-api-keys",
+    "namespace": "rotation-of-api-keys",
+    "description": "Revoke previously rotated service API Keys",
+    "namespaceFile": "rotation-of-api-keys.revoke-pending-service-api-keys",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "rotation-of-api-keys.rotate-cluster-api-key",
+    "name": "rotate-cluster-api-key",
+    "namespace": "rotation-of-api-keys",
+    "description": "Rotate the Cloud Connected cluster API Key",
+    "namespaceFile": "rotation-of-api-keys.rotate-cluster-api-key",
+    "destructive": true,
+    "readOnly": false
+  },
+  {
+    "id": "rotation-of-api-keys.rotate-service-api-key",
+    "name": "rotate-service-api-key",
+    "namespace": "rotation-of-api-keys",
+    "description": "Rotate a Cloud Connected service API Key",
+    "namespaceFile": "rotation-of-api-keys.rotate-service-api-key",
+    "destructive": true,
+    "readOnly": false
+  }
+]

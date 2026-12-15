@@ -21,6 +21,7 @@ export interface ApiRequest {
   readonly method: string
   readonly path: string
   readonly querystring?: Record<string, unknown>
+  readonly headers?: Record<string, unknown>
   readonly body?: unknown
   readonly bulkBody?: unknown
   readonly multipartFields?: Record<string, string>
@@ -81,6 +82,7 @@ export function buildRequest (
 ): ApiRequest {
   let path = selectPath(definition, input)
   const querystring: Record<string, unknown> = {}
+  const headers: Record<string, unknown> = {}
   const body: Record<string, unknown> = {}
   let rootBody: unknown
 
@@ -95,6 +97,8 @@ export function buildRequest (
       path = path.replace(`{${key}}`, encodeURIComponent(String(value)))
     } else if (foundIn === 'query') {
       querystring[key] = value
+    } else if (foundIn === 'header') {
+      headers[key] = value
     } else if (foundIn === 'body' && propSchema?.['x-body-root'] === true) {
       rootBody = value
     } else if (foundIn === 'body') {
@@ -108,11 +112,13 @@ export function buildRequest (
     method: string
     path: string
     querystring?: Record<string, unknown>
+    headers?: Record<string, unknown>
     body?: unknown
     bulkBody?: unknown
   } = { method: definition.method, path }
 
   if (Object.keys(querystring).length > 0) result.querystring = querystring
+  if (Object.keys(headers).length > 0) result.headers = headers
 
   if (rootBody !== undefined) {
     if (definition.bodyFormat === 'ndjson') result.bulkBody = rootBody

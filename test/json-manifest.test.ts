@@ -12,6 +12,7 @@ import { kibanaJsonManifest } from '../src/kibana/tools/json-manifest.ts'
 import { cloudJsonManifest } from '../src/cloud/tools/json-manifest.ts'
 import { serverlessJsonManifest } from '../src/serverless/tools/json-manifest.ts'
 import { autoOpsJsonManifest } from '../src/auto-ops/tools/json-manifest.ts'
+import { cloudConnectJsonManifest } from '../src/cloud-connect/tools/json-manifest.ts'
 
 const srcDir = join(fileURLToPath(import.meta.url), '..', '..', 'src')
 
@@ -21,6 +22,7 @@ const manifests: Record<string, readonly string[]> = {
   cloud: cloudJsonManifest,
   serverless: serverlessJsonManifest,
   'auto-ops': autoOpsJsonManifest,
+  'cloud-connect': cloudConnectJsonManifest,
 }
 
 describe('JSON schema manifests', () => {

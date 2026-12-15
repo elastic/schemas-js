@@ -19,6 +19,7 @@ const modules = {
   ...import.meta.glob('../src/kibana/tools/apis/*.ts', { eager: true }),
   ...import.meta.glob('../src/cloud/tools/apis/*.ts', { eager: true }),
   ...import.meta.glob('../src/auto-ops/tools/apis/*.ts', { eager: true }),
+  ...import.meta.glob('../src/cloud-connect/tools/apis/*.ts', { eager: true }),
 } as Record<string, Record<string, unknown>>
 
 function pathParams (path: string): Set<string> {
@@ -43,7 +44,7 @@ function schemaPathProps (def: Definition): Set<string> {
 describe('path parameters match x-found-in:"path" schema properties', () => {
   for (const [file, mod] of Object.entries(modules)) {
     for (const [exportName, value] of Object.entries(mod)) {
-      const definitionExport = exportName.endsWith('_definitions') || (file.includes('auto-ops') && exportName.endsWith('Definitions'))
+      const definitionExport = exportName.endsWith('_definitions') || ((file.includes('auto-ops') || file.includes('cloud-connect')) && exportName.endsWith('Definitions'))
       if (!definitionExport || !Array.isArray(value)) continue
 
       for (const def of value as Definition[]) {

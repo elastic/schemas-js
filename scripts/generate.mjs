@@ -80,6 +80,7 @@ const PRESERVE = new Set([
   join(srcDir, 'cloud', 'tools', 'types.ts'),
   join(srcDir, 'serverless', 'tools', 'types.ts'),
   join(srcDir, 'auto-ops', 'tools', 'types.ts'),
+  join(srcDir, 'cloud-connect', 'tools', 'types.ts'),
   join(srcDir, 'registry.ts'),
 ])
 
@@ -178,7 +179,8 @@ const generators = [
     lint: false,
     jsonManifest: true,
   },
-  // json-schema-auto-ops runs `npm run clean`. Keep it last.
+  // json-schema-auto-ops and json-schema-cloud-connect each run `npm run clean`.
+  // Keep each one after that product's zod and tools scripts.
   {
     name: 'Zod: AutoOps',
     npmScript: 'zod-auto-ops',
@@ -196,6 +198,26 @@ const generators = [
     npmScript: 'json-schema-auto-ops',
     outputSubdir: join('json-schema', 'auto-ops'),
     srcSubdir: join('auto-ops', 'json'),
+    lint: false,
+    jsonManifest: true,
+  },
+  {
+    name: 'Zod: Cloud Connect',
+    npmScript: 'zod-cloud-connect',
+    outputSubdir: 'cloud-connect',
+    srcSubdir: join('cloud-connect', 'schemas'),
+  },
+  {
+    name: 'AB tools: Cloud Connect',
+    npmScript: 'ab-tools-cloud-connect',
+    outputSubdir: join('ab-tools', 'cloud-connect'),
+    srcSubdir: join('cloud-connect', 'tools'),
+  },
+  {
+    name: 'JSON Schema: Cloud Connect',
+    npmScript: 'json-schema-cloud-connect',
+    outputSubdir: join('json-schema', 'cloud-connect'),
+    srcSubdir: join('cloud-connect', 'json'),
     lint: false,
     jsonManifest: true,
   },

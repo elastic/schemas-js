@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"rotate-service-api-key","x-api":{"id":"rotation-of-api-keys.rotate-service-api-key","name":"rotate-service-api-key","namespace":"rotation-of-api-keys"},"$ref":"./_defs.json#/$defs/RotatedServiceAPIKey"}

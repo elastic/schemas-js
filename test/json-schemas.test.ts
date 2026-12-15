@@ -12,7 +12,7 @@ import Ajv from 'ajv/dist/2020.js'
 const ajv = new Ajv({ strict: false })
 
 const srcDir = join(fileURLToPath(import.meta.url), '..', '..', 'src')
-const jsonDirs = ['es/json', 'kibana/json', 'cloud/json', 'auto-ops/json']
+const jsonDirs = ['es/json', 'kibana/json', 'cloud/json', 'auto-ops/json', 'cloud-connect/json']
 
 for (const dir of jsonDirs) {
   const fullDir = join(srcDir, dir)
