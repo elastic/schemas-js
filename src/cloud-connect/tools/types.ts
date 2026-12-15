@@ -29,7 +29,8 @@ export interface CloudConnectApiDefinition {
    * Every top-level property under `properties` must carry an `x-found-in` annotation:
    * - `"path"` is interpolated into the URL path template
    * - `"query"` is sent as a URL querystring parameter
-   * - `"body"` is included in the request body (default when absent)
+   * - `"header"` is sent as an HTTP header
+   * - `"body"` is included in the request body
    */
   input?: JsonSchemaObject
   /** When 'ndjson', the success response is newline-delimited JSON (parsed into an array). */

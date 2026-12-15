@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest'
 import { buildRequest, createRegistry } from '../src/registry.ts'
 import { UnknownApiError } from '../src/registry.ts'
+import { cloudConnectRegistry } from '../src/cloud-connect/tools/index.ts'
 import type { ApiRegistryDefinition, ApiRegistryMeta } from '../src/registry.ts'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -173,6 +174,37 @@ describe('buildRequest', () => {
     const def: ApiRegistryDefinition = { name: 'test', description: 'Test', method: 'GET', path: '/_test', destructive: false, readOnly: true }
     expect(buildRequest(def, { unknown: 'value' }).querystring).toEqual({ unknown: 'value' })
   })
+
+  const headerDef: ApiRegistryDefinition = {
+    name: 'delete-cluster',
+    description: 'Disconnect a cluster',
+    method: 'DELETE',
+    path: '/api/v1/cloud-connected/clusters/{id}',
+    input: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', 'x-found-in': 'path' },
+        'If-Match': { type: 'string', 'x-found-in': 'header' },
+        name: { type: 'string', 'x-found-in': 'body' },
+      },
+    },
+    destructive: true,
+    readOnly: false,
+  }
+
+  it('puts header params in headers', () => {
+    const req = buildRequest(headerDef, { id: '../x?#', 'If-Match': 'etag\r\nX-Injected: 1', name: 'n' })
+    expect(req.path).toBe('/api/v1/cloud-connected/clusters/..%2Fx%3F%23')
+    expect(req.headers).toEqual({ 'If-Match': 'etag\r\nX-Injected: 1' })
+    expect(req.querystring).toBeUndefined()
+    expect(req.body).toEqual({ name: 'n' })
+  })
+
+  it('omits headers when the header param is absent', () => {
+    const req = buildRequest(headerDef, { id: 'abc' })
+    expect(req.headers).toBeUndefined()
+    expect(req.querystring).toBeUndefined()
+  })
 })
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -240,5 +272,23 @@ describe('createRegistry', () => {
     const loaded = await registry.loadApi('query-rules.delete_rule')
     expect(loaded.definition.name).toBe('delete-rule')
     expect(loaded.definition.namespace).toBe('query-rules')
+  })
+})
+
+describe('cloud connect If-Match', () => {
+  it('sends If-Match as a header on delete-cluster', async () => {
+    const loaded = await cloudConnectRegistry.loadApi('clusters.delete-cluster')
+    const req = loaded.buildRequest({ id: '../x?#', 'If-Match': 'etag' })
+    expect(req.path).toBe('/api/v1/cloud-connected/clusters/..%2Fx%3F%23')
+    expect(req.headers).toEqual({ 'If-Match': 'etag' })
+    expect(req.querystring).toBeUndefined()
+    expect(req.body).toBeUndefined()
+  })
+
+  it('leaves If-Match off the request when it is omitted', async () => {
+    const loaded = await cloudConnectRegistry.loadApi('clusters.patch-cluster')
+    const req = loaded.buildRequest({ id: 'c1', name: 'renamed' })
+    expect(req.headers).toBeUndefined()
+    expect(req.body).toEqual({ name: 'renamed' })
   })
 })
