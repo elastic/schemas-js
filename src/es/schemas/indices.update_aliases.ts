@@ -20,8 +20,7 @@ export const IndicesUpdateAliasesAddAction = z.object({
   is_hidden: z.boolean().describe('If `true`, the alias is hidden.').optional(),
   is_write_index: z.boolean().describe('If `true`, sets the write index or data stream for the alias.').optional(),
   routing: z.string().describe('Value used to route indexing and search operations to a specific shard. Data stream aliases don’t support this parameter.').optional(),
-  search_routing: z.string().describe('Value used to route search operations to a specific shard. If specified, this overwrites the `routing` value for search operations. Data stream aliases don’t support this parameter.').optional(),
-  must_exist: z.boolean().describe('If `true`, the alias must exist to perform the action.').optional()
+  search_routing: z.string().describe('Value used to route search operations to a specific shard. If specified, this overwrites the `routing` value for search operations. Data stream aliases don’t support this parameter.').optional()
 }).meta({ id: 'IndicesUpdateAliasesAddAction' })
 export type IndicesUpdateAliasesAddAction = z.infer<typeof IndicesUpdateAliasesAddAction>
 
@@ -30,14 +29,13 @@ export const IndicesUpdateAliasesRemoveAction = z.object({
   aliases: z.union([IndexAlias, z.array(IndexAlias)]).describe('Aliases for the action. Index alias names support date math.').optional(),
   index: z.lazy(() => IndexName).describe('Data stream or index for the action. Supports wildcards (`*`).').optional(),
   indices: z.lazy(() => Indices).describe('Data streams or indices for the action. Supports wildcards (`*`).').optional(),
-  must_exist: z.boolean().describe('If `true`, the alias must exist to perform the action.').optional()
+  must_exist: z.boolean().describe('If `true`, the request fails if the alias doesn\'t exist on the target, and none of the actions in the request are applied.').optional()
 }).meta({ id: 'IndicesUpdateAliasesRemoveAction' })
 export type IndicesUpdateAliasesRemoveAction = z.infer<typeof IndicesUpdateAliasesRemoveAction>
 
 export const IndicesUpdateAliasesRemoveIndexAction = z.object({
   index: z.lazy(() => IndexName).describe('Data stream or index for the action. Supports wildcards (`*`).').optional(),
-  indices: z.lazy(() => Indices).describe('Data streams or indices for the action. Supports wildcards (`*`).').optional(),
-  must_exist: z.boolean().describe('If `true`, the alias must exist to perform the action.').optional()
+  indices: z.lazy(() => Indices).describe('Data streams or indices for the action. Supports wildcards (`*`).').optional()
 }).meta({ id: 'IndicesUpdateAliasesRemoveIndexAction' })
 export type IndicesUpdateAliasesRemoveIndexAction = z.infer<typeof IndicesUpdateAliasesRemoveIndexAction>
 

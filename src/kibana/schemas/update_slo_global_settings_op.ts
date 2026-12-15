@@ -13,10 +13,13 @@
 import { z } from 'zod'
 
 export const UpdateSloGlobalSettingsOpRequest = z.object({
+  sliIndexRounding: z.object({
+    rounding: z.enum(['monthly', 'weekly', 'daily'])
+  }).optional(),
   sliRetention: z.object({
     enabled: z.boolean(),
     periodDays: z.number()
-  })
+  }).optional()
 }).meta({ id: 'UpdateSloGlobalSettingsOpRequest' })
 export type UpdateSloGlobalSettingsOpRequest = z.infer<typeof UpdateSloGlobalSettingsOpRequest>
 

@@ -22,7 +22,7 @@ export const elastic_agent_actions_post_fleet_agents_agentid_actionsDefinitions:
     description: 'Create an agent action',
     method: 'POST',
     path: '/api/fleet/agents/{agentId}/actions',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

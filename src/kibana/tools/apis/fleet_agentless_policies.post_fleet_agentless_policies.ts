@@ -22,7 +22,7 @@ export const fleet_agentless_policies_post_fleet_agentless_policiesDefinitions: 
     description: 'Deprecated: Create a managed integration',
     method: 'POST',
     path: '/api/fleet/agentless_policies',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

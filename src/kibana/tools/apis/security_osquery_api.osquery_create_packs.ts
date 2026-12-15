@@ -22,7 +22,7 @@ export const security_osquery_api_osquery_create_packsDefinitions: KbApiDefiniti
     description: 'Create a pack',
     method: 'POST',
     path: '/api/osquery/packs',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

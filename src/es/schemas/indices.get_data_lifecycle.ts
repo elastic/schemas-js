@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
 
-import { DataStreamName, DataStreamNames, Duration, ExpandWildcards } from './_types.js'
+import { DataStreamName, DataStreamNames, Duration, DurationString, ExpandWildcards } from './_types.js'
 import { IndicesDataStreamLifecycleWithRollover } from './indices.js'
 
 export const IndicesGetDataLifecycleDataStreamWithLifecycle = z.object({
@@ -29,8 +29,8 @@ export const IndicesGetDataLifecycleRequest = z.object({
 export type IndicesGetDataLifecycleRequest = z.infer<typeof IndicesGetDataLifecycleRequest>
 
 export const IndicesGetDataLifecycleGlobalRetention = z.object({
-  max_retention: z.lazy(() => Duration).optional(),
-  default_retention: z.lazy(() => Duration).optional()
+  max_retention: z.lazy(() => DurationString).optional(),
+  default_retention: z.lazy(() => DurationString).optional()
 }).meta({ id: 'IndicesGetDataLifecycleGlobalRetention' })
 export type IndicesGetDataLifecycleGlobalRetention = z.infer<typeof IndicesGetDataLifecycleGlobalRetention>
 

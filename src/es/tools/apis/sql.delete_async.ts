@@ -22,8 +22,8 @@ export const sql_delete_async_definitions: EsApiDefinition[] = [
     description: 'Delete an async SQL search.',
     method: 'DELETE',
     path: '/_sql/async/delete/{id}',
-    destructive: true,
-    readOnly: false,
+    destructive: false,
+    readOnly: true,
     input: _inputSchema,
   },
 ]

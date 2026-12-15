@@ -22,7 +22,7 @@ export const security_endpoint_exceptions_api_create_endpoint_list_itemDefinitio
     description: 'Create an Elastic Endpoint rule exception list item',
     method: 'POST',
     path: '/api/endpoint_list/items',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

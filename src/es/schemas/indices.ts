@@ -7,9 +7,9 @@
 import { z } from 'zod'
 
 import { SpecUtilsStringified, SpecUtilsWithNullValue } from './_spec_utils.js'
-import { ByteSize, DFIIndependenceMeasure, DFRAfterEffect, DFRBasicModel, DataStreamName, DateTime, Duration, EpochTime, Field, Fields, IBDistribution, IBLambda, IndexName, Metadata, Name, Names, Normalization, PipelineName, Script, ScriptSource, Uuid, VersionNumber, VersionString, double, integer, long } from './_types.js'
+import { ByteSize, DFIIndependenceMeasure, DFRAfterEffect, DFRBasicModel, DataStreamName, DateTime, Duration, DurationString, EpochTime, Field, Fields, IBDistribution, IBLambda, IndexName, Metadata, Name, Names, Normalization, PipelineName, Script, ScriptSource, Uuid, VersionNumber, VersionString, double, integer, long } from './_types.js'
 import type { ScriptSourceShape } from './_types.js'
-import { AnalysisAnalyzer, AnalysisCharFilter, AnalysisNormalizer, AnalysisTokenFilter, AnalysisTokenizer } from './_types.analysis.js'
+import { AnalysisAnalyzer, AnalysisCharFilterDefinition, AnalysisNormalizer, AnalysisTokenFilterDefinition, AnalysisTokenizerDefinition } from './_types.analysis.js'
 import { MappingTypeMapping } from './_types.mapping.js'
 import { QueryDslQueryContainer } from './_types.query_dsl.js'
 import { IndicesIndexTemplateDataStreamConfiguration } from './indices.get_index_template.js'
@@ -167,10 +167,10 @@ export type IndicesSettingsQueryString = z.infer<typeof IndicesSettingsQueryStri
 
 export const IndicesIndexSettingsAnalysis = z.object({
   analyzer: z.record(z.string(), z.lazy(() => AnalysisAnalyzer)).optional(),
-  char_filter: z.record(z.string(), z.lazy(() => AnalysisCharFilter)).optional(),
-  filter: z.record(z.string(), z.lazy(() => AnalysisTokenFilter)).optional(),
+  char_filter: z.record(z.string(), z.lazy(() => AnalysisCharFilterDefinition)).optional(),
+  filter: z.record(z.string(), z.lazy(() => AnalysisTokenFilterDefinition)).optional(),
   normalizer: z.record(z.string(), z.lazy(() => AnalysisNormalizer)).optional(),
-  tokenizer: z.record(z.string(), z.lazy(() => AnalysisTokenizer)).optional()
+  tokenizer: z.record(z.string(), z.lazy(() => AnalysisTokenizerDefinition)).optional()
 }).meta({ id: 'IndicesIndexSettingsAnalysis' })
 export type IndicesIndexSettingsAnalysis = z.infer<typeof IndicesIndexSettingsAnalysis>
 
@@ -467,8 +467,8 @@ export type IndicesRetentionSource = z.infer<typeof IndicesRetentionSource>
 
 /** Data stream lifecycle denotes that a data stream is managed by the data stream lifecycle and contains the configuration. */
 export const IndicesDataStreamLifecycle = z.object({
-  data_retention: z.lazy(() => Duration).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
-  effective_retention: z.lazy(() => Duration).describe('The least amount of time data should be kept by elasticsearch.').optional(),
+  data_retention: z.lazy(() => DurationString).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
+  effective_retention: z.lazy(() => DurationString).describe('The least amount of time data should be kept by elasticsearch.').optional(),
   retention_determined_by: IndicesRetentionSource.describe('Configuration source that can influence the retention of a data stream.').optional(),
   downsampling: z.array(z.lazy(() => IndicesDownsamplingRound)).describe('The list of downsampling rounds to execute as part of this downsampling configuration').optional(),
   downsampling_method: z.lazy(() => IndicesSamplingMethod).describe('The method used to downsample the data. There are two options `aggregate` and `last_value`. It requires `downsampling` to be defined. Defaults to `aggregate`.').optional(),

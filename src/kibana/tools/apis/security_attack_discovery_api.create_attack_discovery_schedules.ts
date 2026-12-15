@@ -22,7 +22,7 @@ export const security_attack_discovery_api_create_attack_discovery_schedulesDefi
     description: 'Create Attack Discovery schedule',
     method: 'POST',
     path: '/api/attack_discovery/schedules',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

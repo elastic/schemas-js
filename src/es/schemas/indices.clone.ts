@@ -56,6 +56,11 @@ import { IndicesAlias } from './indices.js'
  * **Wait for active shards**
  *
  * Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well.
+ *
+ * **Security requirements for aliases**
+ *
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+ * Your permissions on each alias must be a subset of your permissions on the target index.
  */
 export const IndicesCloneRequest = z.object({
   index: z.lazy(() => IndexName).describe('Name of the source index to clone.').meta({ found_in: 'path' }),

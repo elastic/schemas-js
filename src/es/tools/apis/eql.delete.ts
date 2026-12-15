@@ -22,8 +22,8 @@ export const eql_delete_definitions: EsApiDefinition[] = [
     description: 'Delete an async EQL search.',
     method: 'DELETE',
     path: '/_eql/search/{id}',
-    destructive: true,
-    readOnly: false,
+    destructive: false,
+    readOnly: true,
     input: _inputSchema,
   },
 ]

@@ -22,7 +22,7 @@ export const open_point_in_time_definitions: EsApiDefinition[] = [
     method: 'POST',
     path: '/{index}/_pit',
     destructive: false,
-    readOnly: false,
+    readOnly: true,
     input: _inputSchema,
   },
 ]

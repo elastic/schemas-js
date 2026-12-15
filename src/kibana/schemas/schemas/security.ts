@@ -295,6 +295,9 @@ export type Security_Detections_API_ExternalRuleHasBaseVersion = z.infer<typeof 
 export const Security_Detections_API_FindRulesSortField = z.enum(['created_at', 'createdAt', 'enabled', 'execution_summary.last_execution.date', 'execution_summary.last_execution.metrics.execution_gap_duration_s', 'execution_summary.last_execution.metrics.total_indexing_duration_ms', 'execution_summary.last_execution.metrics.total_search_duration_ms', 'execution_summary.last_execution.status', 'name', 'risk_score', 'riskScore', 'severity', 'updated_at', 'updatedAt']).meta({ id: 'Security_Detections_API_FindRulesSortField' })
 export type Security_Detections_API_FindRulesSortField = z.infer<typeof Security_Detections_API_FindRulesSortField>
 
+export const Security_Detections_API_GapReason = z.enum(['rule_disabled', 'rule_did_not_run']).meta({ id: 'Security_Detections_API_GapReason' })
+export type Security_Detections_API_GapReason = z.infer<typeof Security_Detections_API_GapReason>
+
 export const Security_Detections_API_HistoryWindowStart = z.string().meta({ id: 'Security_Detections_API_HistoryWindowStart' })
 export type Security_Detections_API_HistoryWindowStart = z.infer<typeof Security_Detections_API_HistoryWindowStart>
 
@@ -1468,6 +1471,29 @@ export const Security_Detections_API_RuleExceptionList = z.object({
   type: Security_Detections_API_ExceptionListType
 }).meta({ id: 'Security_Detections_API_RuleExceptionList' })
 export type Security_Detections_API_RuleExceptionList = z.infer<typeof Security_Detections_API_RuleExceptionList>
+
+export const Security_Detections_API_GapAutoFillScheduler = z.object({
+  created_at: z.string(),
+  created_by: z.string().nullable(),
+  enabled: z.boolean(),
+  excluded_reasons: z.array(Security_Detections_API_GapReason),
+  gap_fill_range: z.string(),
+  id: z.string(),
+  max_backfills: z.number(),
+  name: z.string(),
+  num_retries: z.number(),
+  rule_types: z.array(z.object({
+    consumer: z.string(),
+    type: z.string()
+  })),
+  schedule: z.object({
+    interval: z.string()
+  }),
+  scope: z.array(z.string()),
+  updated_at: z.string(),
+  updated_by: z.string().nullable()
+}).meta({ id: 'Security_Detections_API_GapAutoFillScheduler' })
+export type Security_Detections_API_GapAutoFillScheduler = z.infer<typeof Security_Detections_API_GapAutoFillScheduler>
 
 export const Security_Detections_API_ExternalRuleSource = z.object({
   customized_fields: Security_Detections_API_ExternalRuleCustomizedFields,

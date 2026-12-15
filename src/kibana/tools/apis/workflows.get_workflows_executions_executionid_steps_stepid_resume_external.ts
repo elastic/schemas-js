@@ -22,7 +22,7 @@ export const workflows_get_workflows_executions_executionid_steps_stepid_resume_
     description: 'Resume a workflow execution from an external link',
     method: 'GET',
     path: '/api/workflows/executions/{executionId}/steps/{stepId}/resume/external',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

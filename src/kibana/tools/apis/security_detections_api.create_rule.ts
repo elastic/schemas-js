@@ -22,7 +22,7 @@ export const security_detections_api_create_ruleDefinitions: KbApiDefinition[] =
     description: 'Create a detection rule',
     method: 'POST',
     path: '/api/detection_engine/rules',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

@@ -1951,6 +1951,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/security_detections_api.delete_alerts_index.ts') as Record<string, unknown>
       return mod['security_detections_api_delete_alerts_indexDefinitions'] as KbApiDefinition[]
     }
+    case 'security_detections_api.delete_gap_auto_fill_scheduler': {
+      const mod = await import('./apis/security_detections_api.delete_gap_auto_fill_scheduler.ts') as Record<string, unknown>
+      return mod['security_detections_api_delete_gap_auto_fill_schedulerDefinitions'] as KbApiDefinition[]
+    }
     case 'security_detections_api.delete_rule': {
       const mod = await import('./apis/security_detections_api.delete_rule.ts') as Record<string, unknown>
       return mod['security_detections_api_delete_ruleDefinitions'] as KbApiDefinition[]
@@ -1967,6 +1971,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/security_detections_api.find_rules.ts') as Record<string, unknown>
       return mod['security_detections_api_find_rulesDefinitions'] as KbApiDefinition[]
     }
+    case 'security_detections_api.get_gap_auto_fill_scheduler': {
+      const mod = await import('./apis/security_detections_api.get_gap_auto_fill_scheduler.ts') as Record<string, unknown>
+      return mod['security_detections_api_get_gap_auto_fill_schedulerDefinitions'] as KbApiDefinition[]
+    }
     case 'security_detections_api.import_rules': {
       const mod = await import('./apis/security_detections_api.import_rules.ts') as Record<string, unknown>
       return mod['security_detections_api_import_rulesDefinitions'] as KbApiDefinition[]
@@ -1974,6 +1982,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'security_detections_api.install_prebuilt_rules_and_timelines': {
       const mod = await import('./apis/security_detections_api.install_prebuilt_rules_and_timelines.ts') as Record<string, unknown>
       return mod['security_detections_api_install_prebuilt_rules_and_timelinesDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.patch_gap_auto_fill_scheduler': {
+      const mod = await import('./apis/security_detections_api.patch_gap_auto_fill_scheduler.ts') as Record<string, unknown>
+      return mod['security_detections_api_patch_gap_auto_fill_schedulerDefinitions'] as KbApiDefinition[]
     }
     case 'security_detections_api.patch_rule': {
       const mod = await import('./apis/security_detections_api.patch_rule.ts') as Record<string, unknown>
@@ -2046,6 +2058,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'security_detections_api.update_rule': {
       const mod = await import('./apis/security_detections_api.update_rule.ts') as Record<string, unknown>
       return mod['security_detections_api_update_ruleDefinitions'] as KbApiDefinition[]
+    }
+    case 'security_detections_api.upsert_gap_auto_fill_scheduler': {
+      const mod = await import('./apis/security_detections_api.upsert_gap_auto_fill_scheduler.ts') as Record<string, unknown>
+      return mod['security_detections_api_upsert_gap_auto_fill_schedulerDefinitions'] as KbApiDefinition[]
     }
     case 'security_endpoint_exceptions_api.create_endpoint_list': {
       const mod = await import('./apis/security_endpoint_exceptions_api.create_endpoint_list.ts') as Record<string, unknown>
@@ -2239,10 +2255,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/security_entity_analytics_api.get_asset_criticality_record.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_get_asset_criticality_recordDefinitions'] as KbApiDefinition[]
     }
-    case 'security_entity_analytics_api.get_privileged_access_detection_package_status': {
-      const mod = await import('./apis/security_entity_analytics_api.get_privileged_access_detection_package_status.ts') as Record<string, unknown>
-      return mod['security_entity_analytics_api_get_privileged_access_detection_package_statusDefinitions'] as KbApiDefinition[]
-    }
     case 'security_entity_analytics_api.get_risk_score_history': {
       const mod = await import('./apis/security_entity_analytics_api.get_risk_score_history.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_get_risk_score_historyDefinitions'] as KbApiDefinition[]
@@ -2254,10 +2266,6 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
     case 'security_entity_analytics_api.init_monitoring_engine': {
       const mod = await import('./apis/security_entity_analytics_api.init_monitoring_engine.ts') as Record<string, unknown>
       return mod['security_entity_analytics_api_init_monitoring_engineDefinitions'] as KbApiDefinition[]
-    }
-    case 'security_entity_analytics_api.install_privileged_access_detection_package': {
-      const mod = await import('./apis/security_entity_analytics_api.install_privileged_access_detection_package.ts') as Record<string, unknown>
-      return mod['security_entity_analytics_api_install_privileged_access_detection_packageDefinitions'] as KbApiDefinition[]
     }
     case 'security_entity_analytics_api.list_priv_mon_users': {
       const mod = await import('./apis/security_entity_analytics_api.list_priv_mon_users.ts') as Record<string, unknown>

@@ -17,6 +17,7 @@ export const PostContextEngineMemoryRememberRequest = z.object({
   attributes: z.record(z.string(), z.string()).optional(),
   content: z.string(),
   id: z.string().optional(),
+  occurred_at: z.string().optional(),
   session_id: z.string(),
   user_id: z.string().optional()
 }).meta({ id: 'PostContextEngineMemoryRememberRequest' })

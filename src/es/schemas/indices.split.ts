@@ -45,6 +45,11 @@ import { IndicesAlias } from './indices.js'
  * * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index.
  * * The number of primary shards in the target index must be a divisor of the source index's `index.number_of_routing_shards`.
  * * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index.
+ *
+ * **Security requirements for aliases**
+ *
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+ * Your permissions on each alias must be a subset of your permissions on the target index.
  */
 export const IndicesSplitRequest = z.object({
   index: z.lazy(() => IndexName).describe('Name of the source index to split.').meta({ found_in: 'path' }),
