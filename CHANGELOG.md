@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.16.0](https://github.com/elastic/schemas-js/compare/v0.15.0...v0.16.0) (2026-12-15)
+
+
+### Features
+
+* **es:** drop must\_exist from indices.update\_aliases add and remove-index actions ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **es:** export SearchHighlightFields as a standalone schema ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **es:** narrow data stream retention fields to duration strings ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **es:** rename analysis definition types used in index settings ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **es:** rename data recovery recovery points to backups ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** add configuration field to change-point-grid dashboard panels ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** add gap auto-fill scheduler APIs ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** add installed\_space\_ids to install-kibana-assets response and more visMetric icons ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** add optional occurred\_at field and make user\_id optional on context engine APIs ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** add SLO index rounding settings ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** allow assigning alerts by query ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** support ES\|QL conditions in as-code filters ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* mark operations whose response carries a usable credential with x-response-credentials ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+
+
+### Bug Fixes
+
+* **es:** add missing description to query rule priority field ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **es:** correct read-only classification for several search-state APIs ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+* **kibana:** correct destructive classification for several APIs ([e7ab092](https://github.com/elastic/schemas-js/commit/e7ab092242a5704a32f270b12e9a7d26b436da04))
+
 ## [0.15.0](https://github.com/elastic/schemas-js/compare/v0.14.0...v0.15.0) (2026-12-15)
 
 
