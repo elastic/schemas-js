@@ -22,7 +22,7 @@ export const fleet_package_policies_post_fleet_package_policiesDefinitions: KbAp
     description: 'Create a package policy',
     method: 'POST',
     path: '/api/fleet/package_policies',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

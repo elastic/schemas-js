@@ -22,7 +22,7 @@ export const workflows_post_workflows_workflowDefinitions: KbApiDefinition[] = [
     description: 'Create a workflow',
     method: 'POST',
     path: '/api/workflows/workflow',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

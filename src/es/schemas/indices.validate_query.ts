@@ -38,7 +38,7 @@ export const IndicesValidateQueryRequest = z.object({
   rewrite: z.boolean().describe('If `true`, returns a more detailed explanation showing the actual Lucene query that will be executed.').optional().meta({ found_in: 'query' }),
   q: z.string().describe('Query in the Lucene query string syntax.').optional().meta({ found_in: 'query' }),
   routing: z.lazy(() => Routing).describe('A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.').optional().meta({ found_in: 'query' }),
-  query: z.lazy(() => QueryDslQueryContainer).describe('Query in the Lucene query string syntax.').optional().meta({ found_in: 'body' })
+  query: z.lazy(() => QueryDslQueryContainer).describe('The query to validate, written in Query DSL.').optional().meta({ found_in: 'body' })
 }).meta({ id: 'IndicesValidateQueryRequest' })
 export type IndicesValidateQueryRequest = z.infer<typeof IndicesValidateQueryRequest>
 

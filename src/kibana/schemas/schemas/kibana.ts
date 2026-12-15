@@ -450,6 +450,7 @@ export const Kibana_HTTP_APIs_IngestStreamLifecycle = z.union([z.object({
 export type Kibana_HTTP_APIs_IngestStreamLifecycle = z.infer<typeof Kibana_HTTP_APIs_IngestStreamLifecycle>
 
 export const Kibana_HTTP_APIs_install_kibana_assets_response = z.object({
+  installed_space_ids: z.array(z.string()).optional(),
   success: z.boolean()
 }).meta({ id: 'Kibana_HTTP_APIs_install_kibana_assets_response' })
 export type Kibana_HTTP_APIs_install_kibana_assets_response = z.infer<typeof Kibana_HTTP_APIs_install_kibana_assets_response>
@@ -537,6 +538,14 @@ export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range = z.obj
   })
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range>
+
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of = z.object({
+  field: z.string(),
+  negate: z.boolean().optional(),
+  operator: z.enum(['is_one_of']),
+  value: z.union([z.array(z.string()), z.array(z.number()), z.array(z.boolean())])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of>
 
 export const Kibana_HTTP_APIs_kbn_as_code_meta = z.object({
   created_at: z.string().optional(),
@@ -2056,7 +2065,7 @@ export type Kibana_HTTP_APIs_visMetricComplementaryTrend = z.infer<typeof Kibana
 
 export const Kibana_HTTP_APIs_visMetricIconConfig = z.object({
   alignment: z.enum(['left', 'right']).optional(),
-  name: z.union([z.enum(['alert']), z.enum(['asterisk']), z.enum(['bell']), z.enum(['bolt']), z.enum(['bug']), z.enum(['compute']), z.enum(['editor_comment']), z.enum(['flag']), z.enum(['globe']), z.enum(['heart']), z.enum(['map_marker']), z.enum(['pin']), z.enum(['popout']), z.enum(['sort_down']), z.enum(['sort_up']), z.enum(['star_empty']), z.enum(['tag']), z.enum(['temperature'])])
+  name: z.union([z.enum(['alert']), z.enum(['asterisk']), z.enum(['bell']), z.enum(['bolt']), z.enum(['bug']), z.enum(['compute']), z.enum(['editor_comment']), z.enum(['flag']), z.enum(['globe']), z.enum(['heart']), z.enum(['map_marker']), z.enum(['pin']), z.enum(['popout']), z.enum(['sort_down']), z.enum(['sort_up']), z.enum(['star_empty']), z.enum(['tag']), z.enum(['temperature']), z.enum(['article']), z.enum(['branch']), z.enum(['calendar']), z.enum(['document']), z.enum(['documents']), z.enum(['money']), z.enum(['payment']), z.enum(['product_agent']), z.enum(['server']), z.enum(['user']), z.enum(['users'])])
 }).meta({ id: 'Kibana_HTTP_APIs_visMetricIconConfig' })
 export type Kibana_HTTP_APIs_visMetricIconConfig = z.infer<typeof Kibana_HTTP_APIs_visMetricIconConfig>
 
@@ -2216,6 +2225,9 @@ export type Kibana_HTTP_APIs_FieldDefinition = z.infer<typeof Kibana_HTTP_APIs_F
 
 export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.discriminatedUnion('operator', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is_one_of, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_range, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_exists]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_conditionSchema>
+
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema = z.discriminatedUnion('operator', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_is, Kibana_HTTP_APIs_kbn_as_code_filters_schema_esql_condition_is_one_of, Kibana_HTTP_APIs_kbn_as_code_filters_schema_condition_exists]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema>
 
 export const Kibana_HTTP_APIs_kbn_controls_schemas_controls_group_schema_esql_control = z.object({
   config: z.discriminatedUnion('control_type', [Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_static_values, Kibana_HTTP_APIs_kbn_controls_schemas_options_list_esql_control_schema_values_from_query]),
@@ -3410,6 +3422,11 @@ export const Kibana_HTTP_APIs_kbn_dashboard_panel_type_slo_error_budget = z.obje
 export type Kibana_HTTP_APIs_kbn_dashboard_panel_type_slo_error_budget = z.infer<typeof Kibana_HTTP_APIs_kbn_dashboard_panel_type_slo_error_budget>
 
 export const Kibana_HTTP_APIs_SLOGlobalSettingsResponse = z.object({
+  sliIndexRounding: z.object({
+    rounding: z.enum(['monthly', 'weekly', 'daily']),
+    source: z.enum(['default', 'settings']),
+    updatedAt: z.string().nullable()
+  }).passthrough(),
   sliRetention: z.object({
     effective: Kibana_HTTP_APIs_SLOEffectiveSliRetention,
     enabled: z.boolean(),
@@ -4233,6 +4250,18 @@ export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSc
   type: z.enum(['condition'])
 }).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema>
+
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema = z.object({
+  condition: Kibana_HTTP_APIs_kbn_as_code_filters_schema_esqlConditionSchema,
+  controlled_by: z.string().optional(),
+  data_view_id: z.string().optional(),
+  disabled: z.boolean().optional(),
+  is_multi_index: z.boolean().optional(),
+  label: z.string().optional(),
+  negate: z.boolean().optional(),
+  type: z.enum(['esql_condition'])
+}).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema' })
+export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema>
 
 export const Kibana_HTTP_APIs_kbn_dashboard_panel_type_aiops_change_point_chart = z.object({
   config: Kibana_HTTP_APIs_aiops_change_point_chart,
@@ -5066,7 +5095,7 @@ export type Kibana_HTTP_APIs_visXyAnnotationLayerESQL = z.infer<typeof Kibana_HT
 export const Kibana_HTTP_APIs_visXyLegend: z.ZodTypeAny = z.union([Kibana_HTTP_APIs_visXyLegendInside.loose(), Kibana_HTTP_APIs_visXyLegendOutsideHorizontal.loose(), Kibana_HTTP_APIs_visXyLegendOutsideVertical]).meta({ id: 'Kibana_HTTP_APIs_visXyLegend' })
 export type Kibana_HTTP_APIs_visXyLegend = z.infer<typeof Kibana_HTTP_APIs_visXyLegend>
 
-export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.discriminatedUnion('type', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeGroupFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeDSLFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeSpatialFilterSchema]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema' })
+export const Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.discriminatedUnion('type', [Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeEsqlConditionFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeGroupFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeDSLFilterSchema, Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeSpatialFilterSchema]).meta({ id: 'Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema' })
 export type Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema = z.infer<typeof Kibana_HTTP_APIs_kbn_as_code_filters_schema_asCodeFilterSchema>
 
 export const Kibana_HTTP_APIs_kbn_composite_runtime_field_schema: z.ZodTypeAny = z.object({
@@ -5799,6 +5828,16 @@ export type Kibana_HTTP_APIs_visXyYUniqueCountMetric = z.infer<typeof Kibana_HTT
 export const Kibana_HTTP_APIs_kbn_dashboard_panel_type_change_point_grid = z.object({
   config: z.object({
     apply_dashboard_context: z.boolean().optional(),
+    configuration: z.union([z.object({
+      aggregation_function: z.enum(['avg', 'sum', 'min', 'max']),
+      data_view_id: z.string(),
+      metric_field: z.string(),
+      mode: z.enum(['form']),
+      partitions: z.array(z.string()).optional(),
+      split_field: z.string().optional()
+    }), z.object({
+      mode: z.enum(['esql'])
+    })]).optional(),
     description: z.string().optional(),
     esql: z.string(),
     hide_border: z.boolean().optional(),

@@ -167,6 +167,10 @@ export const SearchHighlightField = z.object({
 }).meta({ id: 'SearchHighlightField' })
 export type SearchHighlightField = z.infer<typeof SearchHighlightField>
 
+export type SearchHighlightFieldsShape = Record<Field, SearchHighlightFieldShape> | Array<Record<Field, SearchHighlightFieldShape>>
+export const SearchHighlightFields: z.ZodType<SearchHighlightFieldsShape> = z.union([z.record(z.lazy(() => Field), z.lazy(() => SearchHighlightField)), z.array(z.record(z.lazy(() => Field), z.lazy(() => SearchHighlightField)))]).meta({ id: 'SearchHighlightFields' })
+export type SearchHighlightFields = z.infer<typeof SearchHighlightFields>
+
 export interface SearchHighlightShape {
   type?: SearchHighlighterType | undefined
   boundary_chars?: string | undefined
@@ -190,7 +194,7 @@ export interface SearchHighlightShape {
   require_field_match?: boolean | undefined
   tags_schema?: SearchHighlighterTagsSchema | undefined
   encoder?: SearchHighlighterEncoder | undefined
-  fields: Record<Field, SearchHighlightFieldShape> | Array<Record<Field, SearchHighlightFieldShape>>
+  fields: SearchHighlightFieldsShape
 }
 export const SearchHighlight = z.object({
   type: SearchHighlighterType.optional(),
@@ -215,7 +219,7 @@ export const SearchHighlight = z.object({
   require_field_match: z.boolean().describe('By default, only fields that contains a query match are highlighted. Set to `false` to highlight all fields.').optional(),
   tags_schema: SearchHighlighterTagsSchema.describe('Set to `styled` to use the built-in tag schema.').optional(),
   encoder: SearchHighlighterEncoder.optional(),
-  get fields (): z.ZodUnion<readonly [z.ZodRecord<typeof Field, typeof SearchHighlightField>, z.ZodArray<z.ZodRecord<typeof Field, typeof SearchHighlightField>>]> { return z.union([z.record(Field, SearchHighlightField), z.array(z.record(Field, SearchHighlightField))]) }
+  get fields () { return SearchHighlightFields.describe('The fields to retrieve highlights for. You can use wildcards to specify fields. Elasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered. To be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each.') }
 }).meta({ id: 'SearchHighlight' })
 export type SearchHighlight = z.infer<typeof SearchHighlight>
 

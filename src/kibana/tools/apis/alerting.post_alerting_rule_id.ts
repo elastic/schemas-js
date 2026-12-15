@@ -22,7 +22,7 @@ export const alerting_post_alerting_rule_idDefinitions: KbApiDefinition[] = [
     description: 'Create a rule',
     method: 'POST',
     path: '/api/alerting/rule/{id}',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

@@ -18,6 +18,16 @@ import { Bytes, Host, Ip, Name, NodeRoles, TimeUnit, TransportAddress } from './
 export const SpecUtilsPipeSeparatedFlags = z.union([z.any(), z.string()]).meta({ id: 'SpecUtilsPipeSeparatedFlags' })
 export type SpecUtilsPipeSeparatedFlags = z.infer<typeof SpecUtilsPipeSeparatedFlags>
 
+/**
+ * Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior
+ * is used to capture this behavior while keeping the semantics of the field type.
+ *
+ * Depending on the target language, code generators can keep the union or remove it and leniently parse
+ * strings to the target type.
+ */
+export const SpecUtilsStringified = z.union([z.any(), z.string()]).meta({ id: 'SpecUtilsStringified' })
+export type SpecUtilsStringified = z.infer<typeof SpecUtilsStringified>
+
 export const SpecUtilsBaseNode = z.object({
   attributes: z.record(z.string(), z.string()),
   host: z.lazy(() => Host),
@@ -35,16 +45,6 @@ export type SpecUtilsBaseNode = z.infer<typeof SpecUtilsBaseNode>
  */
 export const SpecUtilsNullValue = z.null().meta({ id: 'SpecUtilsNullValue' })
 export type SpecUtilsNullValue = z.infer<typeof SpecUtilsNullValue>
-
-/**
- * Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior
- * is used to capture this behavior while keeping the semantics of the field type.
- *
- * Depending on the target language, code generators can keep the union or remove it and leniently parse
- * strings to the target type.
- */
-export const SpecUtilsStringified = z.union([z.any(), z.string()]).meta({ id: 'SpecUtilsStringified' })
-export type SpecUtilsStringified = z.infer<typeof SpecUtilsStringified>
 
 /**
  * `WithNullValue<T>` allows for explicit null assignments in contexts where `null` should be interpreted as an

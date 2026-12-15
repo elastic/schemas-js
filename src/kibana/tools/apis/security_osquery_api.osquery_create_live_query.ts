@@ -22,7 +22,7 @@ export const security_osquery_api_osquery_create_live_queryDefinitions: KbApiDef
     description: 'Create a live query',
     method: 'POST',
     path: '/api/osquery/live_queries',
-    destructive: false,
+    destructive: true,
     readOnly: false,
     input: _inputSchema,
   },

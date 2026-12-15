@@ -13,14 +13,14 @@ import type { ApiRegistry } from '../src/registry.ts'
 
 describe('spot-check known read-only classifications', () => {
   const cases: Array<[ApiRegistry, string, boolean]> = [
-    // es: GET/HEAD reads and search-style POSTs are read-only; writes, enrollment and
-    // point-in-time allocation are not.
+    // es: GET/HEAD reads, search-style POSTs and search-state lifecycle calls such as
+    // opening a point in time are read-only; writes and enrollment are not.
     [esRegistry, 'search', true],
     [esRegistry, 'indices.exists', true],
     [esRegistry, 'count', true],
     [esRegistry, 'sql.translate', true],
     [esRegistry, 'security.enroll_node', false],
-    [esRegistry, 'open_point_in_time', false],
+    [esRegistry, 'open_point_in_time', true],
     [esRegistry, 'bulk', false],
     [esRegistry, 'indices.delete', false],
     // cloud: list and search are read-only; partial update is not.

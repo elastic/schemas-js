@@ -6,13 +6,13 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
 
-import { AcknowledgedResponseBase, Duration, IndexName, Indices, Metadata, Name, VersionNumber, long } from './_types.js'
+import { AcknowledgedResponseBase, Duration, DurationString, IndexName, Indices, Metadata, Name, VersionNumber, long } from './_types.js'
 import { MappingTypeMapping } from './_types.mapping.js'
 import { IndicesAlias, IndicesDataStreamLifecycle, IndicesDataStreamVisibility, IndicesIndexSettings } from './indices.js'
 
 /** Template equivalent of FailureStoreLifecycle that allows nullable values. */
 export const IndicesFailureStoreLifecycleTemplate = z.object({
-  data_retention: z.union([z.lazy(() => Duration), z.null()]).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
+  data_retention: z.union([z.lazy(() => DurationString), z.null()]).describe('If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely.').optional(),
   enabled: z.boolean().describe('If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that\'s disabled (enabled: `false`) will have no effect on the data stream.').optional()
 }).meta({ id: 'IndicesFailureStoreLifecycleTemplate' })
 export type IndicesFailureStoreLifecycleTemplate = z.infer<typeof IndicesFailureStoreLifecycleTemplate>

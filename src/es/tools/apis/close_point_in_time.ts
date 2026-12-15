@@ -21,8 +21,8 @@ export const close_point_in_time_definitions: EsApiDefinition[] = [
     description: 'Close a point in time.',
     method: 'DELETE',
     path: '/_pit',
-    destructive: true,
-    readOnly: false,
+    destructive: false,
+    readOnly: true,
     input: _inputSchema,
   },
 ]

@@ -11,13 +11,13 @@
 
 import type { KbApiDefinition } from '../types.ts'
 
-export const security_entity_analytics_api_get_privileged_access_detection_package_statusDefinitions: KbApiDefinition[] = [
+export const security_detections_api_get_gap_auto_fill_schedulerDefinitions: KbApiDefinition[] = [
   {
-    name: 'get-privileged-access-detection-package-status',
-    namespace: 'security-entity-analytics-api',
-    description: 'Gets the status of the privileged access detection package for the Entity Analytics privileged user monitoring experience',
+    name: 'get-gap-auto-fill-scheduler',
+    namespace: 'security-detections-api',
+    description: 'Retrieve the gap auto fill scheduler',
     method: 'GET',
-    path: '/api/entity_analytics/privileged_user_monitoring/pad/status',
+    path: '/api/detection_engine/gap_auto_fill_scheduler',
     destructive: false,
     readOnly: true,
   },

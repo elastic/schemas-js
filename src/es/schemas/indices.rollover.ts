@@ -59,6 +59,13 @@ export type IndicesRolloverRolloverConditions = z.infer<typeof IndicesRolloverRo
  *
  * NOTE: A rollover creates a new index and is subject to the `wait_for_active_shards` setting.
  *
+ * **Security requirements for the new index and its aliases**
+ *
+ * If the request specifies the name of the new index, you also need the `create_index` index privilege on that name.
+ * If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases, on the rollover target, and on the name of the new index when the request specifies one.
+ * Your permissions on each alias must be a subset of your permissions on the rollover target.
+ * If the request body defines `aliases`, the request is rejected if the rollover target is restricted by document level security or field level security.
+ *
  * **Increment index names for an alias**
  *
  * When you roll over an index alias, you can specify a name for the new index.
