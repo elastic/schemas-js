@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.15.0](https://github.com/elastic/schemas-js/compare/v0.14.0...v0.15.0) (2026-12-15)
+
+
+### Features
+
+* add cloud connect schemas ([#157](https://github.com/elastic/schemas-js/issues/157)) ([731bb86](https://github.com/elastic/schemas-js/commit/731bb86328522c9d801911f7392a58bd12954b69))
+
+
+### Bug Fixes
+
+* **kibana:** add inputs for $ref params and array bodies on 12 endpoints ([#156](https://github.com/elastic/schemas-js/issues/156)) ([3b634e6](https://github.com/elastic/schemas-js/commit/3b634e6e76db88eac93cdb7d525084e63c63a2a8))
+
 ## [0.14.0](https://github.com/elastic/schemas-js/compare/v0.13.0...v0.14.0) (2026-12-07)
 
 
