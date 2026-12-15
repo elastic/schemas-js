@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/alerting.post-alerting-rules-backfill-schedule.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const alerting_post_alerting_rules_backfill_scheduleDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const alerting_post_alerting_rules_backfill_scheduleDefinitions: KbApiDef
     path: '/api/alerting/rules/backfill/_schedule',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]
