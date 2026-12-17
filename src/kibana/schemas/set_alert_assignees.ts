@@ -11,14 +11,7 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Security_Detections_API_AlertAssignees, Security_Detections_API_AlertIds } from './schemas/security.js'
-
-export const Security_Detections_API_SetAlertAssigneesByQuery = z.object({
-  assignees: Security_Detections_API_AlertAssignees,
-  conflicts: z.enum(['abort', 'proceed']).optional(),
-  query: z.record(z.string(), z.unknown())
-}).meta({ id: 'Security_Detections_API_SetAlertAssigneesByQuery' })
-export type Security_Detections_API_SetAlertAssigneesByQuery = z.infer<typeof Security_Detections_API_SetAlertAssigneesByQuery>
+import { Security_Detections_API_AlertAssignees, Security_Detections_API_AlertIds, Security_Detections_API_RuntimeFieldMapping } from './schemas/security.js'
 
 export const Security_Detections_API_SetAlertAssigneesByIds = z.object({
   assignees: Security_Detections_API_AlertAssignees,
@@ -26,11 +19,21 @@ export const Security_Detections_API_SetAlertAssigneesByIds = z.object({
 }).meta({ id: 'Security_Detections_API_SetAlertAssigneesByIds' })
 export type Security_Detections_API_SetAlertAssigneesByIds = z.infer<typeof Security_Detections_API_SetAlertAssigneesByIds>
 
+export const Security_Detections_API_SetAlertAssigneesByQuery = z.object({
+  assignees: Security_Detections_API_AlertAssignees,
+  conflicts: z.enum(['abort', 'proceed']).optional(),
+  query: z.record(z.string(), z.unknown()),
+  runtime_mappings: z.record(z.string(), Security_Detections_API_RuntimeFieldMapping).optional()
+}).meta({ id: 'Security_Detections_API_SetAlertAssigneesByQuery' })
+export type Security_Detections_API_SetAlertAssigneesByQuery = z.infer<typeof Security_Detections_API_SetAlertAssigneesByQuery>
+
 export const Security_Detections_API_SetAlertAssigneesBody = z.union([Security_Detections_API_SetAlertAssigneesByIds, Security_Detections_API_SetAlertAssigneesByQuery]).meta({ id: 'Security_Detections_API_SetAlertAssigneesBody' })
 export type Security_Detections_API_SetAlertAssigneesBody = z.infer<typeof Security_Detections_API_SetAlertAssigneesBody>
 
 export const SetAlertAssigneesResponse = z.record(z.string(), z.unknown()).meta({ id: 'SetAlertAssigneesResponse' })
 export type SetAlertAssigneesResponse = z.infer<typeof SetAlertAssigneesResponse>
 
+export { Security_Detections_API_RuntimeFieldMapping } from './schemas/security.js'
+export { Security_Detections_API_RuntimeFieldType } from './schemas/security.js'
 export { Security_Detections_API_AlertAssignees } from './schemas/security.js'
 export { Security_Detections_API_AlertIds } from './schemas/security.js'

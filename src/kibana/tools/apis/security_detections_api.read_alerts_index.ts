@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-detections-api.read-alerts-index.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_detections_api_read_alerts_indexDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_detections_api_read_alerts_indexDefinitions: KbApiDefiniti
     path: '/api/detection_engine/index',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

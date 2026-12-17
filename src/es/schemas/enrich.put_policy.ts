@@ -10,9 +10,9 @@ import { AcknowledgedResponseBase, Duration, Field, Fields, Indices, Name } from
 import { QueryDslQueryContainer } from './_types.query_dsl.js'
 
 export const EnrichPolicy = z.object({
-  enrich_fields: z.lazy(() => Fields),
-  indices: z.lazy(() => Indices),
-  match_field: z.lazy(() => Field),
+  enrich_fields: z.lazy(() => Fields).describe('The fields in the source indices that the enrich policy adds to incoming documents.'),
+  indices: z.lazy(() => Indices).describe('A list of one or more source indices that store enrich data as documents.'),
+  match_field: z.lazy(() => Field).describe('The field in the source indices that is used to match incoming documents.'),
   query: z.lazy(() => QueryDslQueryContainer).optional(),
   name: z.lazy(() => Name).optional(),
   elasticsearch_version: z.string().optional()

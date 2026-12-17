@@ -15,11 +15,11 @@ import type { CloudConnectApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
-export const rotation_of_api_keys_revokePendingClusterAPIKeysDefinitions: CloudConnectApiDefinition[] = [
+export const rotationOfApiKeys_revokePendingClusterAPIKeysDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'revoke-pending-cluster-api-keys',
     namespace: 'rotation-of-api-keys',
-    description: 'Revoke previously rotated Cluster API Keys',
+    description: 'Revoke API keys for this cluster that are pending revocation after a rotation operation.\nThe `_rotate` endpoint schedules revocation in 7 days; this endpoint revokes those pending keys immediately.',
     method: 'POST',
     path: '/api/v1/cloud-connected/clusters/{id}/apikey/_revoke-pending',
     destructive: true,

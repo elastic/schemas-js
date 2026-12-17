@@ -15,11 +15,11 @@ import type { CloudConnectApiDefinition } from '../types.ts'
 
 const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
-export const rotation_of_api_keys_rotateServiceAPIKeyDefinitions: CloudConnectApiDefinition[] = [
+export const rotationOfApiKeys_rotateServiceAPIKeyDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'rotate-service-api-key',
     namespace: 'rotation-of-api-keys',
-    description: 'Rotate a Cloud Connected service API Key',
+    description: 'Rotate the API key used by a Cloud Connected service for this cluster.\nA new key is returned, and the previous key is revoked after 7 days or when `_revoke-pending` is called.',
     method: 'POST',
     path: '/api/v1/cloud-connected/clusters/{id}/apikey/{service}/_rotate',
     destructive: true,

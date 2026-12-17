@@ -479,6 +479,9 @@ export const Security_Detections_API_RunScriptOsConfigValues = z.object({
 }).meta({ id: 'Security_Detections_API_RunScriptOsConfigValues' })
 export type Security_Detections_API_RunScriptOsConfigValues = z.infer<typeof Security_Detections_API_RunScriptOsConfigValues>
 
+export const Security_Detections_API_RuntimeFieldType = z.enum(['keyword', 'long', 'double', 'date', 'ip', 'boolean', 'geo_point']).meta({ id: 'Security_Detections_API_RuntimeFieldType' })
+export type Security_Detections_API_RuntimeFieldType = z.infer<typeof Security_Detections_API_RuntimeFieldType>
+
 export const Security_Detections_API_SavedObjectResolveAliasPurpose = z.enum(['savedObjectConversion', 'savedObjectImport']).meta({ id: 'Security_Detections_API_SavedObjectResolveAliasPurpose' })
 export type Security_Detections_API_SavedObjectResolveAliasPurpose = z.infer<typeof Security_Detections_API_SavedObjectResolveAliasPurpose>
 
@@ -1620,6 +1623,15 @@ export const Security_Detections_API_RunscriptParams = z.object({
   }).optional()
 }).meta({ id: 'Security_Detections_API_RunscriptParams' })
 export type Security_Detections_API_RunscriptParams = z.infer<typeof Security_Detections_API_RunscriptParams>
+
+export const Security_Detections_API_RuntimeFieldMapping = z.object({
+  format: z.string().optional(),
+  script: z.object({
+    source: z.string()
+  }).optional(),
+  type: Security_Detections_API_RuntimeFieldType
+}).meta({ id: 'Security_Detections_API_RuntimeFieldMapping' })
+export type Security_Detections_API_RuntimeFieldMapping = z.infer<typeof Security_Detections_API_RuntimeFieldMapping>
 
 export const Security_Detections_API_SavedQueryRuleRequiredFields = z.object({
   saved_id: Security_Detections_API_SavedQueryId,

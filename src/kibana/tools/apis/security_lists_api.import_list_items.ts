@@ -20,6 +20,6 @@ export const security_lists_api_import_list_itemsDefinitions: KbApiDefinition[] 
     path: '/api/lists/items/_import',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { list_id: { type: 'string', description: "List's id.", 'x-found-in': 'query' }, type: { type: 'string', description: 'Type of the importing list.', 'x-found-in': 'query' }, refresh: { type: 'string', description: 'Determines when changes made by the request are made visible to search.', 'x-found-in': 'query' }, file: { description: 'A `.txt` or `.csv` file containing newline separated list items.', 'x-found-in': 'body', type: 'string' } } },
+    input: { type: 'object', properties: { list_id: { type: 'string', description: "List's id.", 'x-found-in': 'query' }, type: { type: 'string', description: 'Type of the importing list.', 'x-found-in': 'query' }, refresh: { type: 'string', description: 'Determines when changes made by the request are made visible to search.', 'x-found-in': 'query' }, file: { description: 'A `.txt` or `.csv` file containing newline separated list items.', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } } },
   },
 ]

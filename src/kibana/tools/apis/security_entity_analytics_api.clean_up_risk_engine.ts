@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-entity-analytics-api.clean-up-risk-engine.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_entity_analytics_api_clean_up_risk_engineDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_entity_analytics_api_clean_up_risk_engineDefinitions: KbAp
     path: '/api/risk_score/engine/dangerously_delete_data',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

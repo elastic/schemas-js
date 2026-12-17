@@ -20,6 +20,6 @@ export const security_entity_analytics_api_upload_watchlist_csvDefinitions: KbAp
     path: '/api/entity_analytics/watchlists/{watchlist_id}/csv_upload',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { watchlist_id: { type: 'string', description: 'The ID of the watchlist to add entities to', 'x-found-in': 'path' }, file: { description: 'The CSV file to upload.', 'x-found-in': 'body', type: 'string' } }, required: ['watchlist_id', 'file'] },
+    input: { type: 'object', properties: { watchlist_id: { type: 'string', description: 'The ID of the watchlist to add entities to', 'x-found-in': 'path' }, file: { description: 'The CSV file to upload.', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } }, required: ['watchlist_id', 'file'] },
   },
 ]

@@ -19,7 +19,7 @@ export const clusters_deleteClusterDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'delete-cluster',
     namespace: 'clusters',
-    description: 'Disconnect a Cloud Connected cluster',
+    description: 'Disconnect a Cloud Connected cluster from Elastic Cloud.\nThis ends all Cloud Connect services for the cluster (AutoOps, EIS, and any later services).\nIf AutoOps is enabled (`services.auto_ops.enabled`), AutoOps metrics for this cluster are permanently deleted.\nWhen `If-Match` is provided, the request is only applied if the current ETag matches.',
     method: 'DELETE',
     path: '/api/v1/cloud-connected/clusters/{id}',
     destructive: true,

@@ -20,5 +20,6 @@ export const security_endpoint_management_api_endpoint_upload_actionDefinitions:
     path: '/api/endpoint/action/upload',
     destructive: true,
     readOnly: false,
+    input: { type: 'object', properties: { space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } } },
   },
 ]

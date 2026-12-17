@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/logstash.get-logstash-pipelines.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const logstash_get_logstash_pipelinesDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const logstash_get_logstash_pipelinesDefinitions: KbApiDefinition[] = [
     path: '/api/logstash/pipelines',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

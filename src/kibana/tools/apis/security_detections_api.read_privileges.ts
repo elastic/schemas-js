@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-detections-api.read-privileges.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_detections_api_read_privilegesDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_detections_api_read_privilegesDefinitions: KbApiDefinition
     path: '/api/detection_engine/privileges',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

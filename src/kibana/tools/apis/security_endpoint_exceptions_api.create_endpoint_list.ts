@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-endpoint-exceptions-api.create-endpoint-list.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_endpoint_exceptions_api_create_endpoint_listDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_endpoint_exceptions_api_create_endpoint_listDefinitions: K
     path: '/api/endpoint_list',
     destructive: false,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

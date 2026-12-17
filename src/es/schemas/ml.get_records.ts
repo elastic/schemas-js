@@ -70,6 +70,7 @@ export const MlAnomaly = z.object({
   initial_record_score: z.lazy(() => double).describe('A normalized score between 0-100, which is based on the probability of the anomalousness of this record. This is the initial value that was calculated at the time the bucket was processed.'),
   is_interim: z.boolean().describe('If true, this is an interim result. In other words, the results are calculated based on partial input data.'),
   job_id: z.string().describe('Identifier for the anomaly detection job.'),
+  multi_bucket_impact: z.lazy(() => double).describe('An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results.').optional(),
   over_field_name: z.string().describe('The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.').optional(),
   over_field_value: z.string().describe('The value of `over_field_name`.').optional(),
   partition_field_name: z.string().describe('The field used to segment the analysis. When you use this property, you have completely independent baselines for each value of this field.').optional(),

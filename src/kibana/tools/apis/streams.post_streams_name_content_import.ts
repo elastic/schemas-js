@@ -20,6 +20,6 @@ export const streams_post_streams_name_content_importDefinitions: KbApiDefinitio
     path: '/api/streams/{name}/content/import',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { name: { type: 'string', description: 'The name of the stream to import content into.', 'x-found-in': 'path' }, content: { description: '', 'x-found-in': 'body', type: 'string' }, include: { description: '', 'x-found-in': 'body', type: 'string' } }, required: ['name', 'content', 'include'] },
+    input: { type: 'object', properties: { name: { type: 'string', description: 'The name of the stream to import content into.', 'x-found-in': 'path' }, content: { description: '', 'x-found-in': 'body', type: 'string' }, include: { description: '', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } }, required: ['name', 'content', 'include'] },
   },
 ]

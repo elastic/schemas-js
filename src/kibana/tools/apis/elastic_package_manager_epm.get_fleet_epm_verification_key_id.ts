@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/elastic-package-manager-epm.get-fleet-epm-verification-key-id.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const elastic_package_manager_epm_get_fleet_epm_verification_key_idDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const elastic_package_manager_epm_get_fleet_epm_verification_key_idDefini
     path: '/api/fleet/epm/verification_key_id',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

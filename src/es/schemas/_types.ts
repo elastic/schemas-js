@@ -587,7 +587,24 @@ export const BulkIndexByScrollFailure = z.object({
 }).meta({ id: 'BulkIndexByScrollFailure' })
 export type BulkIndexByScrollFailure = z.infer<typeof BulkIndexByScrollFailure>
 
-export const BulkByPaginatedSearchFailure = z.union([BulkIndexByScrollFailure, ShardFailure]).meta({ id: 'BulkByPaginatedSearchFailure' })
+export const NodeId = z.string().meta({ id: 'NodeId' })
+export type NodeId = z.infer<typeof NodeId>
+
+/**
+ * A search failure of a delete by query, reindex or update by query request.
+ *
+ * The `index`, `node` and `shard` properties are absent when the failure has no shard information.
+ */
+export const PaginatedSearchFailure = z.object({
+  index: z.lazy(() => IndexName).optional(),
+  node: z.lazy(() => NodeId).optional(),
+  reason: z.lazy(() => ErrorCause),
+  shard: z.lazy(() => integer).optional(),
+  status: z.lazy(() => integer).describe('The HTTP status code of the failure.')
+}).meta({ id: 'PaginatedSearchFailure' })
+export type PaginatedSearchFailure = z.infer<typeof PaginatedSearchFailure>
+
+export const BulkByPaginatedSearchFailure = z.union([BulkIndexByScrollFailure, PaginatedSearchFailure]).meta({ id: 'BulkByPaginatedSearchFailure' })
 export type BulkByPaginatedSearchFailure = z.infer<typeof BulkByPaginatedSearchFailure>
 
 /**
@@ -665,9 +682,6 @@ export type SlicesCalculation = z.infer<typeof SlicesCalculation>
 /** Slices configuration used to parallelize a process. */
 export const Slices = z.union([z.lazy(() => integer), SlicesCalculation]).meta({ id: 'Slices' })
 export type Slices = z.infer<typeof Slices>
-
-export const NodeId = z.string().meta({ id: 'NodeId' })
-export type NodeId = z.infer<typeof NodeId>
 
 export const TaskFailure = z.object({
   task_id: z.lazy(() => long),

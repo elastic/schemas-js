@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/cases.find-case-connectors.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const cases_find_case_connectors_default_spaceDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const cases_find_case_connectors_default_spaceDefinitions: KbApiDefinitio
     path: '/api/cases/configure/connectors/_find',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

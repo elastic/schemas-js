@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-detections-api.delete-gap-auto-fill-scheduler.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_detections_api_delete_gap_auto_fill_schedulerDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_detections_api_delete_gap_auto_fill_schedulerDefinitions: 
     path: '/api/detection_engine/gap_auto_fill_scheduler',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

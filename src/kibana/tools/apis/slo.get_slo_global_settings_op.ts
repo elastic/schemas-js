@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/slo.get-slo-global-settings-op.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const slo_get_slo_global_settings_opDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const slo_get_slo_global_settings_opDefinitions: KbApiDefinition[] = [
     path: '/api/observability/slo_settings/global',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]
