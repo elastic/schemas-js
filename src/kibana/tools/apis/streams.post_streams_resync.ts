@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/streams.post-streams-resync.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const streams_post_streams_resyncDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const streams_post_streams_resyncDefinitions: KbApiDefinition[] = [
     path: '/api/streams/_resync',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

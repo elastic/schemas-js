@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/universal-profiling.post-profiling-setup-es-resources.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const universal_profiling_post_profiling_setup_es_resourcesDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const universal_profiling_post_profiling_setup_es_resourcesDefinitions: K
     path: '/api/profiling/setup/es_resources',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

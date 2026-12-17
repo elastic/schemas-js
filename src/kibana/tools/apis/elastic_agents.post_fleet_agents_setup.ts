@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/elastic-agents.post-fleet-agents-setup.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const elastic_agents_post_fleet_agents_setupDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const elastic_agents_post_fleet_agents_setupDefinitions: KbApiDefinition[
     path: '/api/fleet/agents/setup',
     destructive: true,
     readOnly: false,
+    input: _inputSchema,
   },
 ]

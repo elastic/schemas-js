@@ -11,25 +11,13 @@
 
 /* eslint-disable @typescript-eslint/no-redeclare */
 import { z } from 'zod'
-import { Security_Detections_API_AlertStatusExceptClosed, Security_Detections_API_Reason } from './schemas/security.js'
-
-export const Security_Detections_API_RuntimeFieldType = z.enum(['keyword', 'long', 'double', 'date', 'ip', 'boolean', 'geo_point']).meta({ id: 'Security_Detections_API_RuntimeFieldType' })
-export type Security_Detections_API_RuntimeFieldType = z.infer<typeof Security_Detections_API_RuntimeFieldType>
+import { Security_Detections_API_AlertStatusExceptClosed, Security_Detections_API_Reason, Security_Detections_API_RuntimeFieldMapping, Security_Detections_API_RuntimeFieldType } from './schemas/security.js'
 
 export const Security_Detections_API_SetAlertsStatusByIdsBase = z.object({
   signal_ids: z.array(z.string()),
   status: Security_Detections_API_AlertStatusExceptClosed
 }).meta({ id: 'Security_Detections_API_SetAlertsStatusByIdsBase' })
 export type Security_Detections_API_SetAlertsStatusByIdsBase = z.infer<typeof Security_Detections_API_SetAlertsStatusByIdsBase>
-
-export const Security_Detections_API_RuntimeFieldMapping = z.object({
-  format: z.string().optional(),
-  script: z.object({
-    source: z.string()
-  }).optional(),
-  type: Security_Detections_API_RuntimeFieldType
-}).meta({ id: 'Security_Detections_API_RuntimeFieldMapping' })
-export type Security_Detections_API_RuntimeFieldMapping = z.infer<typeof Security_Detections_API_RuntimeFieldMapping>
 
 export const Security_Detections_API_CloseAlertsByIds = z.object({
   reason: Security_Detections_API_Reason.optional(),
@@ -70,5 +58,7 @@ export const SetAlertsStatusResponse = z.record(z.string(), z.unknown()).meta({ 
 export type SetAlertsStatusResponse = z.infer<typeof SetAlertsStatusResponse>
 
 export { Security_Detections_API_AlertStatusExceptClosed } from './schemas/security.js'
+export { Security_Detections_API_RuntimeFieldMapping } from './schemas/security.js'
+export { Security_Detections_API_RuntimeFieldType } from './schemas/security.js'
 export { Security_Detections_API_Reason } from './schemas/security.js'
 export { Security_Detections_API_ReasonEnum } from './schemas/security.js'

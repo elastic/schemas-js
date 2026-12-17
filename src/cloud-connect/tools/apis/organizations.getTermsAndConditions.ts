@@ -19,7 +19,7 @@ export const organizations_getTermsAndConditionsDefinitions: CloudConnectApiDefi
   {
     name: 'get-terms-and-conditions',
     namespace: 'organizations',
-    description: 'Get acceptance info of terms and conditions',
+    description: 'Get terms and conditions acceptance information for an organization.',
     method: 'GET',
     path: '/api/v1/cloud-connected/organizations/{organization_id}/terms-and-conditions',
     destructive: false,

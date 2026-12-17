@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/fleet-remote-synced-integrations.get-fleet-remote-synced-integrations-status.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const fleet_remote_synced_integrations_get_fleet_remote_synced_integrations_statusDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const fleet_remote_synced_integrations_get_fleet_remote_synced_integratio
     path: '/api/fleet/remote_synced_integrations/status',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

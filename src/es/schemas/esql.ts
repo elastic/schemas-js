@@ -96,7 +96,8 @@ export const EsqlEsqlQuerySettings = z.object({
   unmapped_fields: EsqlEsqlUnmappedFields.describe('Determines how fields that are present in documents but not defined in the index mapping are treated. This is the request body equivalent of `SET unmapped_fields`, which is available in earlier versions. The values are case-insensitive.').optional(),
   wildcards_match_views: z.boolean().describe('Whether a wildcard in `FROM` also matches views. When `false`, a wildcard does not match a view, and a view is reached by its exact name. Other abstractions that a wildcard matches are unaffected.').optional(),
   wildcards_match_datasets: z.boolean().describe('Whether a wildcard in `FROM` also matches datasets. When `false`, a wildcard does not match a dataset, and a dataset is reached by its exact name. Other abstractions that a wildcard matches are unaffected.').optional(),
-  exemplars: EsqlEsqlExemplars.describe('When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.').optional()
+  exemplars: EsqlEsqlExemplars.describe('When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.').optional(),
+  param_any_value: z.string().describe('The value of a query parameter that stands for "Any", so that a condition that uses it matches everything. It must not be empty. Refer to the linked documentation for details on where it is applicable.').optional()
 }).meta({ id: 'EsqlEsqlQuerySettings' })
 export type EsqlEsqlQuerySettings = z.infer<typeof EsqlEsqlQuerySettings>
 

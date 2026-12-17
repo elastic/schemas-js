@@ -49,19 +49,19 @@ async function loadDefinitions (namespaceFile: string): Promise<CloudConnectApiD
     }
     case 'rotation-of-api-keys.revokePendingClusterAPIKeys': {
       const mod = await import('./apis/rotation-of-api-keys.revokePendingClusterAPIKeys.ts') as Record<string, unknown>
-      return mod['rotation_of_api_keys_revokePendingClusterAPIKeysDefinitions'] as CloudConnectApiDefinition[]
+      return mod['rotationOfApiKeys_revokePendingClusterAPIKeysDefinitions'] as CloudConnectApiDefinition[]
     }
     case 'rotation-of-api-keys.revokePendingServiceAPIKeys': {
       const mod = await import('./apis/rotation-of-api-keys.revokePendingServiceAPIKeys.ts') as Record<string, unknown>
-      return mod['rotation_of_api_keys_revokePendingServiceAPIKeysDefinitions'] as CloudConnectApiDefinition[]
+      return mod['rotationOfApiKeys_revokePendingServiceAPIKeysDefinitions'] as CloudConnectApiDefinition[]
     }
     case 'rotation-of-api-keys.rotateClusterAPIKey': {
       const mod = await import('./apis/rotation-of-api-keys.rotateClusterAPIKey.ts') as Record<string, unknown>
-      return mod['rotation_of_api_keys_rotateClusterAPIKeyDefinitions'] as CloudConnectApiDefinition[]
+      return mod['rotationOfApiKeys_rotateClusterAPIKeyDefinitions'] as CloudConnectApiDefinition[]
     }
     case 'rotation-of-api-keys.rotateServiceAPIKey': {
       const mod = await import('./apis/rotation-of-api-keys.rotateServiceAPIKey.ts') as Record<string, unknown>
-      return mod['rotation_of_api_keys_rotateServiceAPIKeyDefinitions'] as CloudConnectApiDefinition[]
+      return mod['rotationOfApiKeys_rotateServiceAPIKeyDefinitions'] as CloudConnectApiDefinition[]
     }
     default: return []
   }

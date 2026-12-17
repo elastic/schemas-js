@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/workflows.get-workflows-stats.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const workflows_get_workflows_statsDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const workflows_get_workflows_statsDefinitions: KbApiDefinition[] = [
     path: '/api/workflows/stats',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

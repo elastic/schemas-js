@@ -20,6 +20,6 @@ export const cases_add_case_file_default_spaceDefinitions: KbApiDefinition[] = [
     path: '/api/cases/{caseId}/files',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { caseId: { type: 'string', description: 'The identifier for the case. To retrieve case IDs, use the search cases (`_find)` API. All non-ASCII characters must be URL encoded.', 'x-found-in': 'path' }, file: { description: 'The file being attached to the case.', 'x-found-in': 'body', type: 'string' }, filename: { description: 'The desired name of the file being attached to the case, it can be different than the name of the file in the filesystem. **This should not include the file extension.**', 'x-found-in': 'body', type: 'string' } }, required: ['caseId', 'file'] },
+    input: { type: 'object', properties: { caseId: { type: 'string', description: 'The identifier for the case. To retrieve case IDs, use the search cases (`_find)` API. All non-ASCII characters must be URL encoded.', 'x-found-in': 'path' }, file: { description: 'The file being attached to the case.', 'x-found-in': 'body', type: 'string' }, filename: { description: 'The desired name of the file being attached to the case, it can be different than the name of the file in the filesystem. **This should not include the file extension.**', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } }, required: ['caseId', 'file'] },
   },
 ]

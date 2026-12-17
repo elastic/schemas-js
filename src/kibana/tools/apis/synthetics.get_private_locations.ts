@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/synthetics.get-private-locations.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const synthetics_get_private_locationsDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const synthetics_get_private_locationsDefinitions: KbApiDefinition[] = [
     path: '/api/synthetics/private_locations',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-detections-api.read-prebuilt-rules-and-timelines-status.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_detections_api_read_prebuilt_rules_and_timelines_statusDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_detections_api_read_prebuilt_rules_and_timelines_statusDef
     path: '/api/detection_engine/rules/prepackaged/_status',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

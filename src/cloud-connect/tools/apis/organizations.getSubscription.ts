@@ -19,7 +19,7 @@ export const organizations_getSubscriptionDefinitions: CloudConnectApiDefinition
   {
     name: 'get-subscription',
     namespace: 'organizations',
-    description: 'Get subscription state',
+    description: 'Get the Cloud Connected subscription state for an organization.',
     method: 'GET',
     path: '/api/v1/cloud-connected/organizations/{organization_id}/subscription',
     destructive: false,

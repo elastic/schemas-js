@@ -20,6 +20,6 @@ export const security_entity_analytics_api_privmon_bulk_upload_users_csvDefiniti
     path: '/api/entity_analytics/monitoring/users/_csv',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { file: { description: 'The CSV file to upload.', 'x-found-in': 'body', type: 'string' } }, required: ['file'] },
+    input: { type: 'object', properties: { file: { description: 'The CSV file to upload.', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } }, required: ['file'] },
   },
 ]

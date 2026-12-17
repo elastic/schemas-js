@@ -19,7 +19,7 @@ export const clusters_listClustersDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'list-clusters',
     namespace: 'clusters',
-    description: 'Get Cloud Connected clusters',
+    description: 'Fetches a list of Cloud Connected clusters.',
     method: 'GET',
     path: '/api/v1/cloud-connected/clusters',
     destructive: false,

@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/data-views.get-default-data-view-default.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const data_views_get_default_data_view_defaultDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const data_views_get_default_data_view_defaultDefinitions: KbApiDefinitio
     path: '/api/data_views/default',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

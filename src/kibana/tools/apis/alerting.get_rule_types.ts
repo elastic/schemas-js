@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/alerting.get-rule-types.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const alerting_get_rule_typesDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const alerting_get_rule_typesDefinitions: KbApiDefinition[] = [
     path: '/api/alerting/rule_types',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

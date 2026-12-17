@@ -3424,6 +3424,10 @@ export type Kibana_HTTP_APIs_kbn_dashboard_panel_type_slo_error_budget = z.infer
 export const Kibana_HTTP_APIs_SLOGlobalSettingsResponse = z.object({
   sliIndexRounding: z.object({
     rounding: z.enum(['monthly', 'weekly', 'daily']),
+    schedule: z.array(z.object({
+      from: z.string().nullable(),
+      rounding: z.enum(['legacy', 'monthly', 'weekly', 'daily'])
+    })).nullable(),
     source: z.enum(['default', 'settings']),
     updatedAt: z.string().nullable()
   }).passthrough(),

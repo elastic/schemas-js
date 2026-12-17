@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/security-ai-assistant-api.get-knowledge-base.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const security_ai_assistant_api_get_knowledge_baseDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const security_ai_assistant_api_get_knowledge_baseDefinitions: KbApiDefin
     path: '/api/security_ai_assistant/knowledge_base',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

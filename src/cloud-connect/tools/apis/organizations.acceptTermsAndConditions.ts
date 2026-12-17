@@ -19,7 +19,7 @@ export const organizations_acceptTermsAndConditionsDefinitions: CloudConnectApiD
   {
     name: 'accept-terms-and-conditions',
     namespace: 'organizations',
-    description: 'Accept terms and conditions',
+    description: 'Accept Cloud Connected terms and conditions for an organization.',
     method: 'POST',
     path: '/api/v1/cloud-connected/organizations/{organization_id}/terms-and-conditions/_accept',
     destructive: true,

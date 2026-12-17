@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/connectors.get-actions-connector-oauth-callback-script.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const connectors_get_actions_connector_oauth_callback_scriptDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const connectors_get_actions_connector_oauth_callback_scriptDefinitions: 
     path: '/api/actions/connector/_oauth_callback_script',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]

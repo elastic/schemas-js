@@ -9,7 +9,11 @@
  * and elastic/elastic-client-generator-js to regenerate this file again.
  */
 
+import type { JsonSchemaObject } from '../../../json-schema.ts'
+import _inputSchemaRaw from '../../../kibana/json/model-management.get-model-management-feature-settings.request.json' with { type: 'json' }
 import type { KbApiDefinition } from '../types.ts'
+
+const _inputSchema = _inputSchemaRaw as unknown as JsonSchemaObject
 
 export const model_management_get_model_management_feature_settingsDefinitions: KbApiDefinition[] = [
   {
@@ -20,5 +24,6 @@ export const model_management_get_model_management_feature_settingsDefinitions: 
     path: '/api/model_management/feature_settings',
     destructive: false,
     readOnly: true,
+    input: _inputSchema,
   },
 ]
