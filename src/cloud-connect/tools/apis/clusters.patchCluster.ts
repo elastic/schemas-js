@@ -19,7 +19,7 @@ export const clusters_patchClusterDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'patch-cluster',
     namespace: 'clusters',
-    description: 'Update a Cloud Connected cluster',
+    description: 'Partially update a Cloud Connected cluster.\nOnly fields included in the request body are modified.\nWhen `If-Match` is provided, the request is only applied if the current ETag matches.',
     method: 'PATCH',
     path: '/api/v1/cloud-connected/clusters/{id}',
     destructive: true,

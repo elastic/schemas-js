@@ -19,7 +19,7 @@ export const clusters_createClusterDefinitions: CloudConnectApiDefinition[] = [
   {
     name: 'create-cluster',
     namespace: 'clusters',
-    description: 'Create a Cloud Connected cluster.',
+    description: 'Create a Cloud Connected cluster to onboard a self-managed cluster.',
     method: 'POST',
     path: '/api/v1/cloud-connected/clusters',
     destructive: false,
