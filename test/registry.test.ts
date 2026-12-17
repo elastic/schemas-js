@@ -48,6 +48,40 @@ const bulkDef: ApiRegistryDefinition = {
 }
 
 describe('buildRequest', () => {
+  const spaceDef: ApiRegistryDefinition = {
+    name: 'get-thing',
+    description: 'Get thing',
+    method: 'GET',
+    path: '/api/thing/{id}',
+    input: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', 'x-found-in': 'path' },
+        space_id: { type: 'string', 'x-found-in': 'space' },
+      },
+    },
+    destructive: false,
+    readOnly: true,
+  }
+
+  it('prefixes the path with /s/<space> for a non-default space', () => {
+    const req = buildRequest(spaceDef, { id: '1', space_id: 'my space' })
+    expect(req.path).toBe('/s/my%20space/api/thing/1')
+    expect(req.querystring).toBeUndefined()
+  })
+
+  it('encodes path delimiters in the space', () => {
+    expect(buildRequest(spaceDef, { id: '1', space_id: 'a/b?c#d' }).path).toBe('/s/a%2Fb%3Fc%23d/api/thing/1')
+  })
+
+  it.each(['default', '', null, undefined])('adds no prefix or querystring for space %j', (space) => {
+    expect(buildRequest(spaceDef, { id: '1', space_id: space })).toEqual({ method: 'GET', path: '/api/thing/1' })
+  })
+
+  it('adds no prefix when space is omitted', () => {
+    expect(buildRequest(spaceDef, { id: '1' }).path).toBe('/api/thing/1')
+  })
+
   const catIndicesDef: ApiRegistryDefinition = {
     name: 'indices',
     namespace: 'cat',

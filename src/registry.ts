@@ -85,6 +85,7 @@ export function buildRequest (
   const headers: Record<string, unknown> = {}
   const body: Record<string, unknown> = {}
   let rootBody: unknown
+  let space: string | undefined
 
   const props = (definition.input?.properties ?? {}) as Record<string, Record<string, unknown>>
 
@@ -95,6 +96,8 @@ export function buildRequest (
 
     if (foundIn === 'path') {
       path = path.replace(`{${key}}`, encodeURIComponent(String(value)))
+    } else if (foundIn === 'space') {
+      if (value !== null) space = String(value)
     } else if (foundIn === 'query') {
       querystring[key] = value
     } else if (foundIn === 'header') {
@@ -107,6 +110,9 @@ export function buildRequest (
       querystring[key] = value
     }
   }
+
+  // Kibana addresses non-default spaces with a `/s/<space>` path prefix
+  if (space != null && space !== '' && space !== 'default') path = `/s/${encodeURIComponent(space)}${path}`
 
   const result: {
     method: string
