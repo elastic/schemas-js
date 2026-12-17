@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.17.0](https://github.com/elastic/schemas-js/compare/v0.16.0...v0.17.0) (2026-12-17)
+
+
+### Features
+
+* **es:** add multi_bucket_impact field to ml.get_records anomaly records ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* **es:** add PaginatedSearchFailure type with index, node, shard, reason, and status fields to _types, used in place of ShardFailure in BulkByPaginatedSearchFailure ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* **es:** add param_any_value field to esql query settings ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* **kibana:** add optional runtime_mappings field to security set_alert_assignees by-query request ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* **kibana:** add optional schedule field to kibana SLOGlobalSettingsResponse sliIndexRounding ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* **kibana:** add support for a space_id parameter to Kibana APIs that run within a space ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+* support x-found-in: space in buildRequest ([#166](https://github.com/elastic/schemas-js/issues/166)) ([d948133](https://github.com/elastic/schemas-js/commit/d948133b751d2471129ccc7420eb77a8c516bd5f))
+
+
+### Bug Fixes
+
+* **es:** clarify descriptions for indices.put_mapping dense_vector similarity defaults, enrich.put_policy field descriptions, and ml.reset_job preconditions ([4a6c41f](https://github.com/elastic/schemas-js/commit/4a6c41fb2ab1a74b90be692b630adef5a0e77fb5))
+
 ## [0.16.0](https://github.com/elastic/schemas-js/compare/v0.15.0...v0.16.0) (2026-12-15)
 
 
