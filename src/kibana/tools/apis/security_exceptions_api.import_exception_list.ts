@@ -20,6 +20,6 @@ export const security_exceptions_api_import_exception_listDefinitions: KbApiDefi
     path: '/api/exception_lists/_import',
     destructive: true,
     readOnly: false,
-    input: { type: 'object', properties: { overwrite: { type: 'boolean', description: 'Determines whether existing exception lists with the same `list_id` are overwritten.', 'x-found-in': 'query' }, as_new_list: { type: 'boolean', description: 'Determines whether the list being imported will have a new `list_id` generated.', 'x-found-in': 'query' }, file: { description: 'A `.ndjson` file containing the exception list', 'x-found-in': 'body', type: 'string' }, space_id: { type: 'string', description: 'The Kibana space to run the request in. Defaults to the default space.', 'x-found-in': 'space' } } },
+    input: { type: 'object', properties: { overwrite: { type: 'boolean', description: 'Determines whether existing exception lists with the same `list_id` are overwritten.', 'x-found-in': 'query' }, as_new_list: { type: 'boolean', description: 'Determines whether the list being imported will have a new `list_id` generated.', 'x-found-in': 'query' }, file: { description: 'A `.ndjson` file containing the exception list', 'x-found-in': 'body', type: 'string' } } },
   },
 ]
