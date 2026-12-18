@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/elastic/schemas-js/compare/v0.17.0...v0.17.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **kibana:** omit space_id on x-space-isolated: false operations ([#169](https://github.com/elastic/schemas-js/issues/169)) ([045f4e7](https://github.com/elastic/schemas-js/commit/045f4e7b507d803296b6d4765e3f27aae0697487))
+
 ## [0.17.0](https://github.com/elastic/schemas-js/compare/v0.16.0...v0.17.0) (2026-12-17)
 
 
