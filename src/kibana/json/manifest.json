@@ -11379,6 +11379,25 @@
     }
   },
   {
+    "id": "security-timeline-api.bulk-create-alert-notes",
+    "name": "bulk-create-alert-notes",
+    "namespace": "security-timeline-api",
+    "description": "Add notes to many alerts",
+    "namespaceFile": "security-timeline-api.bulk-create-alert-notes",
+    "destructive": true,
+    "readOnly": false,
+    "availability": {
+      "stack": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      },
+      "serverless": {
+        "stability": "tech_preview",
+        "since": "9.7.0"
+      }
+    }
+  },
+  {
     "id": "security-timeline-api.clean-draft-timelines",
     "name": "clean-draft-timelines",
     "namespace": "security-timeline-api",

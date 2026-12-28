@@ -3519,8 +3519,13 @@ export const Kibana_HTTP_APIs_apiMonitorFields = z.object({
   }).passthrough(), z.string()])).optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   source: Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
@@ -3576,8 +3581,13 @@ export const Kibana_HTTP_APIs_browserMonitorFields = z.object({
   }).passthrough(), z.string()])).optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   screenshots: Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
@@ -3649,8 +3659,13 @@ export const Kibana_HTTP_APIs_httpMonitorFields = z.object({
   'response.include_headers': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   spaces: z.array(z.string()).optional(),
@@ -3699,8 +3714,13 @@ export const Kibana_HTTP_APIs_icmpMonitorFields = z.object({
   }).passthrough(), z.string()])).optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   spaces: z.array(z.string()).optional(),
@@ -3746,8 +3766,13 @@ export const Kibana_HTTP_APIs_tcpMonitorFields = z.object({
   proxy_use_local_resolver: Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   spaces: z.array(z.string()).optional(),

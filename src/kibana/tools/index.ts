@@ -2611,6 +2611,10 @@ async function loadDefinitions (namespaceFile: string): Promise<KbApiDefinition[
       const mod = await import('./apis/security_solution_initialization_api.initialize_security_solution.ts') as Record<string, unknown>
       return mod['security_solution_initialization_api_initialize_security_solutionDefinitions'] as KbApiDefinition[]
     }
+    case 'security_timeline_api.bulk_create_alert_notes': {
+      const mod = await import('./apis/security_timeline_api.bulk_create_alert_notes.ts') as Record<string, unknown>
+      return mod['security_timeline_api_bulk_create_alert_notesDefinitions'] as KbApiDefinition[]
+    }
     case 'security_timeline_api.clean_draft_timelines': {
       const mod = await import('./apis/security_timeline_api.clean_draft_timelines.ts') as Record<string, unknown>
       return mod['security_timeline_api_clean_draft_timelinesDefinitions'] as KbApiDefinition[]

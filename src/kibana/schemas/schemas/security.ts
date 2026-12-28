@@ -1189,6 +1189,13 @@ export const Security_Timeline_API_PinnedEventCreatedAndUpdatedMetadata = z.obje
 }).meta({ id: 'Security_Timeline_API_PinnedEventCreatedAndUpdatedMetadata' })
 export type Security_Timeline_API_PinnedEventCreatedAndUpdatedMetadata = z.infer<typeof Security_Timeline_API_PinnedEventCreatedAndUpdatedMetadata>
 
+export const Security_Timeline_API_PlatformErrorResponse = z.object({
+  error: z.string(),
+  message: z.string(),
+  statusCode: z.number()
+}).meta({ id: 'Security_Timeline_API_PlatformErrorResponse' })
+export type Security_Timeline_API_PlatformErrorResponse = z.infer<typeof Security_Timeline_API_PlatformErrorResponse>
+
 export const Security_Timeline_API_QueryMatchResult = z.object({
   displayField: z.string().nullable().optional(),
   displayValue: z.string().nullable().optional(),
@@ -1214,6 +1221,12 @@ export const Security_Timeline_API_SerializedFilterQueryResult = z.object({
   }).nullable().optional()
 }).meta({ id: 'Security_Timeline_API_SerializedFilterQueryResult' })
 export type Security_Timeline_API_SerializedFilterQueryResult = z.infer<typeof Security_Timeline_API_SerializedFilterQueryResult>
+
+export const Security_Timeline_API_SiemErrorResponse = z.object({
+  message: z.string(),
+  status_code: z.number()
+}).meta({ id: 'Security_Timeline_API_SiemErrorResponse' })
+export type Security_Timeline_API_SiemErrorResponse = z.infer<typeof Security_Timeline_API_SiemErrorResponse>
 
 export const Security_Timeline_API_SortFieldTimeline = z.enum(['title', 'description', 'updated', 'created']).meta({ id: 'Security_Timeline_API_SortFieldTimeline' })
 export type Security_Timeline_API_SortFieldTimeline = z.infer<typeof Security_Timeline_API_SortFieldTimeline>

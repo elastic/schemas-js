@@ -1309,6 +1309,8 @@ export const kibanaJsonManifest: readonly string[] = [
   'security-osquery-api.osquery-update-saved-query.response.json',
   'security-solution-initialization-api.initialize-security-solution.request.json',
   'security-solution-initialization-api.initialize-security-solution.response.json',
+  'security-timeline-api.bulk-create-alert-notes.request.json',
+  'security-timeline-api.bulk-create-alert-notes.response.json',
   'security-timeline-api.clean-draft-timelines.request.json',
   'security-timeline-api.clean-draft-timelines.response.json',
   'security-timeline-api.copy-timeline.request.json',
