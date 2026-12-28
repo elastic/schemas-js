@@ -745,7 +745,8 @@ export const Cases_template_v2_response = z.object({
 export type Cases_template_v2_response = z.infer<typeof Cases_template_v2_response>
 
 export const Cases_template_write_request = z.object({
-  definition: z.string(),
+  definition: z.union([z.string(), z.record(z.string(), z.unknown())]).optional(),
+  definitionString: z.string().optional(),
   description: z.string().optional(),
   isEnabled: z.boolean().optional(),
   name: z.string().optional(),

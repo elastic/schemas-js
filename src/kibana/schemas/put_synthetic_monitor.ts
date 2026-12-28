@@ -73,8 +73,13 @@ export const Kibana_HTTP_APIs_editMonitorRequest = z.object({
   'response.include_headers': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   retest_on_failure: z.boolean().optional(),
   schedule: z.union([z.object({
+    cron: z.string().optional(),
     number: z.union([z.string(), z.number()]),
+    timezone: z.string().optional(),
     unit: z.enum(['m', 's'])
+  }), z.object({
+    cron: z.string(),
+    timezone: z.string().optional()
   }), z.number()]).optional(),
   screenshots: Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
   'service.name': Kibana_HTTP_APIs_syntheticsJsonValue.optional(),
